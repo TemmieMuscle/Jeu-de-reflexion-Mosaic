@@ -1,6 +1,6 @@
 # mosaic-a19
 Erwan RAZE : check
-
+Leonard BETTCHER : check
 
 ## Getting started
 
