@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 2.6)
+project(game_text C)
+
+link_directories(${CMAKE_SOURCE_DIR})
+
+set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
+
+add_executable(game_text game_text.c)
+
+target_link_libraries(game_text game)
