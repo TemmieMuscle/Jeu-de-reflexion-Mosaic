@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-bool test_dummy(){
+bool test_dummy(void){
     return true;
 }
 
