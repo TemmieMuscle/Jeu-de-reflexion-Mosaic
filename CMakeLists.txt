@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 2.6)
 project(game_text C)
 
+include(CTest)
+enable_testing()
+
 link_directories(${CMAKE_SOURCE_DIR})
 
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
@@ -8,3 +11,11 @@ set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
 add_executable(game_text game_text.c)
 
 target_link_libraries(game_text game)
+
+add_executable(game_test_eraze game_test_eraze.c)
+add_executable(game_test_yblothiaux game_test_yblothiaux.c)
+add_executable(game_test_lbettcher game_test_lbettcher.c)
+
+add_test(test_eraze_dummy ./game_test_eraze dummy)
+add_test(test_yblothiaux_dummy ./game_test_yblothiaux dummy)
+add_test(test_lbettcher_dummy ./game_test_lbettcher dummy)
