@@ -20,7 +20,5 @@ int main(int argc,char*argv[]){
     if(ok==true){
         return EXIT_SUCCESS;
     }
-    else{
-        return EXIT_FAILURE;
-    }
+    return EXIT_FAILURE;
 }
