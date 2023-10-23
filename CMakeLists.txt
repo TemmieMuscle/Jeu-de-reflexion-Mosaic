@@ -16,6 +16,12 @@ add_executable(game_test_eraze game_test_eraze.c)
 add_executable(game_test_yblothiaux game_test_yblothiaux.c)
 add_executable(game_test_lbettcher game_test_lbettcher.c)
 
+target_link_libraries(game_test_lbettcher game)
+
+
 add_test(test_eraze_dummy ./game_test_eraze dummy)
 add_test(test_yblothiaux_dummy ./game_test_yblothiaux dummy)
 add_test(test_lbettcher_dummy ./game_test_lbettcher dummy)
+add_test(test_lbettcher_game_test_lbettcher ./game_test_lbettcher game_new_empty)
+
+
