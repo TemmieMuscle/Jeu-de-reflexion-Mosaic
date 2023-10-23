@@ -10,6 +10,8 @@ bool test_dummy(void){
     return true;
 }
 
+/**************************************************************************************/
+
 bool test_game_copy(void){
     game g =game_default();
     game g_copy = game_copy(g);
@@ -24,12 +26,16 @@ bool test_game_copy(void){
     return true;
 }
 
+/**************************************************************************************/
+
 bool test_game_equal(void){
     game g1 = game_default();
     game g2 = game_copy(g1);
     game g3 = game_new_empty();
     return ((game_equal(g1,g2)==true) && (game_equal(g1,g3)==false));
 }
+
+/**************************************************************************************/
 
 bool test_game_default_solution(void){
     int constraint_size= DEFAULT_SIZE * DEFAULT_SIZE;
@@ -40,7 +46,7 @@ bool test_game_default_solution(void){
                       BLACK, BLACK, WHITE, WHITE, WHITE,
                       BLACK, BLACK, BLACK, BLACK, WHITE};
     for (int i =0; i<constraint_size;i++){
-        constraints[i] = UNCONSTRAINED;
+    constraints[i] = UNCONSTRAINED;
     }
     constraints[0] = 0;
     constraints[3] = 3;
@@ -54,7 +60,20 @@ bool test_game_default_solution(void){
     return (game_equal(game_default_solution(), soluce));
 }
 
+/**************************************************************************************/
 
+bool test_game_get_color(void){
+    game g =game_default();
+    game_set_color(g, 2 ,2 ,WHITE);
+    return (game_get_color(g,2,2) == WHITE);
+}
+
+/**************************************************************************************/
+
+bool test_game_nb_neighbors(void){
+    game g=game_default_solution();
+    return ((game_nb_neighbors(g,1,1,WHITE) == 4) && (game_nb_neighbors(g,1,1,BLACK) == 5));
+}
 
 int main(int argc, char *argv[]){
     if (argc == 1){
@@ -72,6 +91,11 @@ int main(int argc, char *argv[]){
         ok = test_game_equal();
     if (strcmp("game_default_solution", argv[1]) == 0)
         ok = test_game_default_solution();
+    if (strcmp("game_get_color", argv[1]) == 0)
+        ok = test_game_get_color();
+    if (strcmp("game_nb_neighbors", argv[1]) == 0)
+        ok = test_game_nb_neighbors();
+
 
     if (ok==true)
     {
