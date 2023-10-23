@@ -75,6 +75,19 @@ bool test_game_nb_neighbors(void){
     return ((game_nb_neighbors(g,1,1,WHITE) == 4) && (game_nb_neighbors(g,1,1,BLACK) == 5));
 }
 
+/**************************************************************************************/
+
+bool test_game_restart(void){
+    game g = game_default();
+    game g2 = game_default();
+    game_play_move(g2,1,1,WHITE);
+    game_restart(g2);
+    return game_equal(g2, g);
+}
+
+
+/**************************************************************************************/
+
 int main(int argc, char *argv[]){
     if (argc == 1){
         fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
@@ -95,7 +108,8 @@ int main(int argc, char *argv[]){
         ok = test_game_get_color();
     if (strcmp("game_nb_neighbors", argv[1]) == 0)
         ok = test_game_nb_neighbors();
-
+    if (strcmp("game_restart", argv[1]) == 0)
+        ok = test_game_restart();
 
     if (ok==true)
     {
