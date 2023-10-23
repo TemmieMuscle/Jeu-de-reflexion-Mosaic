@@ -31,6 +31,28 @@ bool test_game_equal(void){
     return ((game_equal(g1,g2)==true) && (game_equal(g1,g3)==false));
 }
 
+bool test_game_default_solution(void){
+    int constraint_size= DEFAULT_SIZE * DEFAULT_SIZE;
+    constraint constraints[constraint_size];
+    color colors[] = {WHITE, WHITE, BLACK, WHITE, WHITE,
+                      WHITE, WHITE, BLACK, WHITE, BLACK,
+                      BLACK, BLACK, BLACK, WHITE, WHITE,
+                      BLACK, BLACK, WHITE, WHITE, WHITE,
+                      BLACK, BLACK, BLACK, BLACK, WHITE};
+    for (int i =0; i<constraint_size;i++){
+        constraints[i] = UNCONSTRAINED;
+    }
+    constraints[0] = 0;
+    constraints[3] = 3;
+    constraints[6] = 5;
+    constraints[12] = 4;
+    constraints[14] = 1;
+    constraints[15] = 6;
+    constraints[17] = 6;
+    constraints[18] = 3;
+    game soluce=game_new(constraints,colors);
+    return (game_equal(game_default_solution(), soluce));
+}
 
 
 
@@ -48,6 +70,8 @@ int main(int argc, char *argv[]){
         ok = test_game_copy();
     if (strcmp("game_equal", argv[1]) == 0)
         ok = test_game_equal();
+    if (strcmp("game_default_solution", argv[1]) == 0)
+        ok = test_game_default_solution();
 
     if (ok==true)
     {

@@ -29,6 +29,7 @@ add_test(test_eraze_game_play_move ./game_test_eraze game_play_move)
 add_test(test_yblothiaux_dummy ./game_test_yblothiaux dummy)
 add_test(test_yblothiaux_game_copy ./game_test_yblothiaux game_copy)
 add_test(test_yblothiaux_game_equal ./game_test_yblothiaux game_equal)
+add_test(test_yblothiaux_game_default_solution ./game_test_yblothiaux game_default_solution)
 
 add_test(test_lbettcher_dummy ./game_test_lbettcher dummy)
 add_test(test_lbettcher_game_test_lbettcher ./game_test_lbettcher game_new_empty)
