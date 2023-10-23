@@ -24,6 +24,16 @@ bool test_game_copy(void){
     return true;
 }
 
+bool test_game_equal(void){
+    game g1 = game_default();
+    game g2 = game_copy(g1);
+    game g3 = game_new_empty();
+    return ((game_equal(g1,g2)==true) && (game_equal(g1,g3)==false));
+}
+
+
+
+
 int main(int argc, char *argv[]){
     if (argc == 1){
         fprintf(stderr, "Error: test \"%s\" not found!\n", argv[1]);
@@ -36,6 +46,8 @@ int main(int argc, char *argv[]){
         ok = test_dummy();
     if (strcmp("game_copy", argv[1]) == 0)
         ok = test_game_copy();
+    if (strcmp("game_equal", argv[1]) == 0)
+        ok = test_game_equal();
 
     if (ok==true)
     {
