@@ -3,7 +3,24 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "game.h"
+#include "game_aux.h"
+
 bool test_dummy(void){
+    return true;
+}
+
+bool test_game_copy(void){
+    game g =game_default();
+    game g_copy = game_copy(g);
+
+    for (int i = 0; i<DEFAULT_SIZE; i++){
+        for (int j = 0; j<DEFAULT_SIZE; j++){
+            if (game_get_status(g,i,j) != game_get_status(g_copy,i,j)){
+                return false;
+            }
+        }
+    }
     return true;
 }
 
@@ -17,7 +34,8 @@ int main(int argc, char *argv[]){
     bool ok = false;
     if (strcmp("dummy", argv[1]) == 0)
         ok = test_dummy();
-
+    if (strcmp("game_copy", argv[1]) == 0)
+        ok = test_game_copy();
 
     if (ok==true)
     {
