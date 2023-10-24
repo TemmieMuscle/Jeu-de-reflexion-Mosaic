@@ -27,6 +27,8 @@ add_test(test_eraze_dummy ./game_test_eraze dummy)
 add_test(test_eraze_game_play_move ./game_test_eraze game_play_move)
 add_test(test_eraze_game_get_next_square ./game_test_eraze game_get_next_square)
 add_test(test_eraze_game_set_color ./game_test_eraze game_set_color)
+add_test(test_eraze_game_delete ./game_test_eraze game_delete)
+add_test(test_eraze_game_print ./game_test_eraze game_print)
 
 add_test(test_yblothiaux_dummy ./game_test_yblothiaux dummy)
 add_test(test_yblothiaux_game_copy ./game_test_yblothiaux game_copy)

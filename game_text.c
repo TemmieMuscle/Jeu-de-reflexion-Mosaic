@@ -30,6 +30,8 @@ int main(void) {
     game g;
     g=game_default();
     game_print(g);
+    printf("ess");
+    game_print(g);
     char userInput;
     int i,j,c;
     while (game_won(g)==false) {

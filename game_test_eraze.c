@@ -51,6 +51,24 @@ int test_game_set_color(void){
     return EXIT_FAILURE;
 }
 
+int test_game_delete(void){
+    game g;
+    g=game_default();
+    game_delete(g);
+        if(g){
+        return EXIT_SUCCESS;
+    }
+    return EXIT_FAILURE;
+}
+
+int test_game_print(void){
+    game g;
+    g=game_default();
+    game_print(g);
+    game_delete(g);
+    return EXIT_SUCCESS;
+}
+
 int main(int argc, char *argv[]){
     if (argc !=2){
         return EXIT_FAILURE;
@@ -69,6 +87,14 @@ int main(int argc, char *argv[]){
     }
     if (strcmp("game_set_color", argv[1]) == 0) {
             int result=test_game_set_color();
+        return result;
+    }
+    if (strcmp("game_delete", argv[1]) == 0) {
+            int result=test_game_delete();
+        return result;
+    }
+    if (strcmp("game_print", argv[1]) == 0) {
+            int result=test_game_print();
         return result;
     }
     return EXIT_FAILURE;
