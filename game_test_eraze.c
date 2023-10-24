@@ -69,6 +69,23 @@ int test_game_print(void){
     return EXIT_SUCCESS;
 }
 
+int test_game_new(void){
+    game g;
+    game g2;
+    g2=game_default();
+    constraint constraints[25] = {0, UNCONSTRAINED, UNCONSTRAINED, 3, UNCONSTRAINED,UNCONSTRAINED,5,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,4,UNCONSTRAINED,1,6,UNCONSTRAINED,6,3,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED};
+    color colors[25] = {EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY};
+    g = game_new(constraints, colors);
+    if(game_equal(g,g2)){
+        game_delete(g);
+        game_delete(g2);
+        return EXIT_SUCCESS;
+    }
+    game_delete(g);
+    game_delete(g2);
+    return EXIT_FAILURE;
+}
+
 int main(int argc, char *argv[]){
     if (argc !=2){
         return EXIT_FAILURE;
@@ -95,6 +112,10 @@ int main(int argc, char *argv[]){
     }
     if (strcmp("game_print", argv[1]) == 0) {
             int result=test_game_print();
+        return result;
+    }
+    if (strcmp("game_new", argv[1]) == 0) {
+            int result=test_game_new();
         return result;
     }
     return EXIT_FAILURE;
