@@ -15,10 +15,41 @@ int test_game_play_move(void){
     g=game_default();
     game_play_move(g,1,1,WHITE);
     if(game_get_color(g,1,1)==WHITE){
+        game_delete(g);
         return EXIT_SUCCESS;
     }
+    game_delete(g);
     return EXIT_FAILURE;
+}
+
+int test_game_get_next_square(void){
+    game g;
+    g=game_default();
+    unsigned int *pi_next = malloc(sizeof(unsigned int));
+    unsigned int *pj_next = malloc(sizeof(unsigned int));
+    if(game_get_next_square(g,1,1,RIGHT,pi_next,pj_next)==true && game_get_next_square(g,DEFAULT_SIZE-1,DEFAULT_SIZE-1,RIGHT,pi_next,pj_next)==false ){
+        free(pi_next);
+        free(pj_next);
+        game_delete(g);
+        return EXIT_SUCCESS;
     }
+    free(pi_next);
+    free(pj_next);
+    game_delete(g);
+    return EXIT_FAILURE;
+}
+
+int test_game_set_color(void){
+    game g;
+    g=game_default();
+    game_set_color(g,1,1,WHITE);
+    if(game_get_color(g,1,1)==WHITE){
+        game_delete(g);
+        return EXIT_SUCCESS;
+    }
+    game_delete(g);
+    return EXIT_FAILURE;
+}
 
 int main(int argc, char *argv[]){
     if (argc !=2){
@@ -30,6 +61,14 @@ int main(int argc, char *argv[]){
     }
     if (strcmp("game_play_move", argv[1]) == 0) {
             int result=test_game_play_move();
+        return result;
+    }
+    if (strcmp("game_get_next_square", argv[1]) == 0) {
+            int result=test_game_get_next_square();
+        return result;
+    }
+    if (strcmp("game_set_color", argv[1]) == 0) {
+            int result=test_game_set_color();
         return result;
     }
     return EXIT_FAILURE;
