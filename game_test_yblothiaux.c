@@ -3,8 +3,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "game.h"
 #include "game_aux.h"
+#include "game.h"
+
 
 bool test_dummy(void){
     return true;
@@ -101,7 +102,6 @@ bool test_game_restart(void){
     game_delete(g2);
     return result;
 }
-
 
 /**************************************************************************************/
 
