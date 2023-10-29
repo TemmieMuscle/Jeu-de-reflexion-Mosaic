@@ -40,4 +40,7 @@ add_test(test_yblothiaux_game_nb_neighbors ./game_test_yblothiaux game_nb_neighb
 add_test(test_yblothiaux_game_restart ./game_test_yblothiaux game_restart)
 
 add_test(test_lbettcher_dummy ./game_test_lbettcher dummy)
-add_test(test_lbettcher_game_test_lbettcher ./game_test_lbettcher game_new_empty)
+add_test(test_lbettcher_game_new_empty ./game_test_lbettcher game_new_empty)
+add_test(test_lbettcher_game_default ./game_test_lbettcher game_default)
+add_test(test_lbettcher_game_get_status ./game_test_lbettcher game_get_status)
+add_test(test_lbettcher_game_get_constraint ./game_test_lbettcher game_get_constraint)
