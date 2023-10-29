@@ -19,10 +19,14 @@ bool test_game_copy(void){
     for (int i = 0; i<DEFAULT_SIZE; i++){
         for (int j = 0; j<DEFAULT_SIZE; j++){
             if (game_get_status(g,i,j) != game_get_status(g_copy,i,j)){
+                game_delete(g);
+                game_delete(g_copy);
                 return false;
             }
         }
     }
+    game_delete(g);
+    game_delete(g_copy);
     return true;
 }
 
@@ -32,7 +36,11 @@ bool test_game_equal(void){
     game g1 = game_default();
     game g2 = game_copy(g1);
     game g3 = game_new_empty();
-    return ((game_equal(g1,g2)==true) && (game_equal(g1,g3)==false));
+    bool result  = (game_equal(g1,g2)==true) && (game_equal(g1,g3)==false);
+    game_delete(g1);
+    game_delete(g2);
+    game_delete(g3);
+    return (result);
 }
 
 /**************************************************************************************/
@@ -57,7 +65,9 @@ bool test_game_default_solution(void){
     constraints[17] = 6;
     constraints[18] = 3;
     game soluce=game_new(constraints,colors);
-    return (game_equal(game_default_solution(), soluce));
+    bool result = game_equal(game_default_solution(), soluce);
+    game_delete(soluce);
+    return (result);
 }
 
 /**************************************************************************************/
@@ -65,14 +75,18 @@ bool test_game_default_solution(void){
 bool test_game_get_color(void){
     game g =game_default();
     game_set_color(g, 2 ,2 ,WHITE);
-    return (game_get_color(g,2,2) == WHITE);
+    bool result= game_get_color(g,2,2) == WHITE;
+    game_delete(g);
+    return (result);
 }
 
 /**************************************************************************************/
 
 bool test_game_nb_neighbors(void){
     game g=game_default_solution();
-    return ((game_nb_neighbors(g,1,1,WHITE) == 4) && (game_nb_neighbors(g,1,1,BLACK) == 5));
+    bool result = (game_nb_neighbors(g,1,1,WHITE) == 4) && (game_nb_neighbors(g,1,1,BLACK) == 5);
+    game_delete(g);
+    return (result);
 }
 
 /**************************************************************************************/
@@ -82,7 +96,10 @@ bool test_game_restart(void){
     game g2 = game_default();
     game_play_move(g2,1,1,WHITE);
     game_restart(g2);
-    return game_equal(g2, g);
+    bool result = game_equal(g2, g);
+    game_delete(g);
+    game_delete(g2);
+    return result;
 }
 
 
