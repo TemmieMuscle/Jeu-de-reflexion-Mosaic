@@ -79,6 +79,20 @@ bool test_game_get_constraint(){
     return true;
 }
 
+bool test_game_set_constraint(){
+    game g=game_new_empty();
+    game_set_constraint(g,0,0,0);
+    if(game_get_constraint(g,0,0)!=0){return false;}
+    game_set_constraint(g,0,0,-1);
+    if(game_get_constraint(g,0,0)!=-1){return false;}
+    return true;
+}
+
+bool test_game_won(){
+    game g=game_default_solution();
+    return game_won(g);
+}
+
 int main(int argc,char*argv[]){
     if(argc==1){
         return EXIT_FAILURE;
@@ -99,6 +113,12 @@ int main(int argc,char*argv[]){
     }
     if(strcmp(argv[1],"game_get_constraint")==0){
         ok=test_game_get_constraint();
+    }
+    if(strcmp(argv[1],"game_set_constraint")==0){
+        ok=test_game_set_constraint();
+    }
+    if(strcmp(argv[1],"game_won")==0){
+        ok=test_game_won();
     }
     if(ok==true){
         return EXIT_SUCCESS;
