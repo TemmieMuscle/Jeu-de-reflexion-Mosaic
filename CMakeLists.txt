@@ -15,6 +15,7 @@ target_link_libraries(game_text game)
 add_executable(game_test_eraze game_test_eraze.c)
 add_executable(game_test_yblothiaux game_test_yblothiaux.c)
 add_executable(game_test_lbettcher game_test_lbettcher.c)
+
 target_link_libraries(game_test_eraze game)
 
 

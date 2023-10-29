@@ -120,6 +120,7 @@ int main(int argc,char*argv[]){
     if(strcmp(argv[1],"game_won")==0){
         ok=test_game_won();
     }
+    
     if(ok==true){
         return EXIT_SUCCESS;
     }
