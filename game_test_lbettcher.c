@@ -11,14 +11,16 @@ bool test_dummy(){
 }
 
 bool test_game_new_empty(){
-    cgame g=game_new_empty();
+    game g=game_new_empty();
     for(int x=0;x<DEFAULT_SIZE;x++){
         for(int y=0;y<DEFAULT_SIZE;y++){
             if(game_get_color(g,x,y)!=EMPTY || game_get_constraint(g,x,y)!=UNCONSTRAINED){
+                game_delete(g);
                 return false;
             }
         }
     }
+    game_delete(g);
     return true;
 }
 
@@ -26,36 +28,37 @@ bool test_game_default(){
     game g=game_default();
     for(int x=0;x<DEFAULT_SIZE;x++){
         for(int y=0;y<DEFAULT_SIZE;y++){
-            if(game_get_color(g,x,y)!=EMPTY){return false;}
+            if(game_get_color(g,x,y)!=EMPTY){game_delete(g);return false;}
             if(x==0 && y==0){ 
-                if(game_get_constraint(g,x,y)!=0){return false;}
+                if(game_get_constraint(g,x,y)!=0){game_delete(g);return false;}
             }
             else if(x==0 && y==3){ 
-                if(game_get_constraint(g,x,y)!=3){return false;}
+                if(game_get_constraint(g,x,y)!=3){game_delete(g);return false;}
             }
             else if(x==1 && y==1){ 
-                if(game_get_constraint(g,x,y)!=5){return false;}
+                if(game_get_constraint(g,x,y)!=5){game_delete(g);return false;}
             }
             else if(x==2 && y==2){ 
-                if(game_get_constraint(g,x,y)!=4){return false;}
+                if(game_get_constraint(g,x,y)!=4){game_delete(g);return false;}
             }
             else if(x==2 && y==4){ 
-                if(game_get_constraint(g,x,y)!=1){return false;}
+                if(game_get_constraint(g,x,y)!=1){game_delete(g);return false;}
             }
             else if(x==3 && y==0){ 
-                if(game_get_constraint(g,x,y)!=6){return false;}
+                if(game_get_constraint(g,x,y)!=6){game_delete(g);return false;}
             }
             else if(x==3 && y==2){ 
-                if(game_get_constraint(g,x,y)!=6){return false;}
+                if(game_get_constraint(g,x,y)!=6){game_delete(g);return false;}
             }
             else if(x==3 && y==3){ 
-                if(game_get_constraint(g,x,y)!=3){return false;}
+                if(game_get_constraint(g,x,y)!=3){game_delete(g);return false;}
             }
             else{
-                if(game_get_constraint(g,x,y)!=-1){return false;}
+                if(game_get_constraint(g,x,y)!=-1){game_delete(g);return false;}
             }      
         }
     }
+    game_delete(g);
     return true;
 }
 
@@ -65,32 +68,43 @@ bool test_game_get_status(){
     game_set_color(g,0,1,WHITE);
     game_set_color(g,1,0,WHITE);
     game_set_color(g,1,1,WHITE);
-    if(game_get_status(g,0,0)!=SATISFIED){return false;}
+    if(game_get_status(g,0,0)!=SATISFIED){game_delete(g);return false;}
     game_set_color(g,0,1,BLACK);
-    if(game_get_status(g,0,0)!=ERROR){return false;}
-    if(game_get_status(g,3,3)!=UNSATISFIED){return false;}
+    if(game_get_status(g,0,0)!=ERROR){game_delete(g);return false;}
+    if(game_get_status(g,3,3)!=UNSATISFIED){game_delete(g);return false;}
+    game_delete(g);
     return true;
 }
 
 bool test_game_get_constraint(){
     game g=game_default();
-    if(game_get_constraint(g,0,0)!=0){return false;}
-    if(game_get_constraint(g,0,1)!=-1){return false;}
+    if(game_get_constraint(g,0,0)!=0){game_delete(g);return false;}
+    if(game_get_constraint(g,0,1)!=-1){game_delete(g);return false;}
+    game_delete(g);
     return true;
 }
 
 bool test_game_set_constraint(){
     game g=game_new_empty();
     game_set_constraint(g,0,0,0);
-    if(game_get_constraint(g,0,0)!=0){return false;}
+    if(game_get_constraint(g,0,0)!=0){game_delete(g);return false;}
     game_set_constraint(g,0,0,-1);
-    if(game_get_constraint(g,0,0)!=-1){return false;}
+    if(game_get_constraint(g,0,0)!=-1){game_delete(g);return false;}
+    game_delete(g);
     return true;
 }
 
 bool test_game_won(){
     game g=game_default_solution();
-    return game_won(g);
+    if(game_won(g)!=true){
+        game_delete(g);
+        return false;
+    }
+    game_delete(g);
+    g=game_default();
+    if(game_won(g)!=false){game_delete(g);return false;}
+    game_delete(g);
+    return true;
 }
 
 int main(int argc,char*argv[]){
@@ -120,7 +134,7 @@ int main(int argc,char*argv[]){
     if(strcmp(argv[1],"game_won")==0){
         ok=test_game_won();
     }
-    
+
     if(ok==true){
         return EXIT_SUCCESS;
     }
