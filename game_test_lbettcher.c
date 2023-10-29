@@ -106,7 +106,8 @@ bool test_game_won(){
         for(int y=0;y<DEFAULT_SIZE;y++){
            game_set_color(gg,x,y,WHITE);
         }
-    } 
+    }
+    
     game_set_color(gg,1,1,BLACK);
     game_set_constraint(gg,1,1,6);
     if(game_won(gg)!=false){game_delete(gg);return false;}
