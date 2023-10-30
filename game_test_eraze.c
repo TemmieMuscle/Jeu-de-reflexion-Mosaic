@@ -27,7 +27,7 @@ int test_game_get_next_square(void){
     g=game_default();
     unsigned int *pi_next = malloc(sizeof(unsigned int));
     unsigned int *pj_next = malloc(sizeof(unsigned int));
-    if(game_get_next_square(g,1,1,RIGHT,pi_next,pj_next)==true && game_get_next_square(g,DEFAULT_SIZE-1,DEFAULT_SIZE-1,RIGHT,pi_next,pj_next)==false ){
+    if(game_get_next_square(g,1,1,DOWN,pi_next,pj_next)==true && game_get_next_square(g,1,1,UP,pi_next,pj_next)==true && game_get_next_square(g,1,1,LEFT,pi_next,pj_next)==true && game_get_next_square(g,1,1,RIGHT,pi_next,pj_next)==true && game_get_next_square(g,0,0,UP,pi_next,pj_next)==false && game_get_next_square(g,0,0,LEFT,pi_next,pj_next)==false && game_get_next_square(g,DEFAULT_SIZE-1,DEFAULT_SIZE-1,DOWN,pi_next,pj_next)==false && game_get_next_square(g,DEFAULT_SIZE-1,DEFAULT_SIZE-1,RIGHT,pi_next,pj_next)==false ){
         free(pi_next);
         free(pj_next);
         game_delete(g);
@@ -58,6 +58,7 @@ int test_game_delete(void){
         if(g){
         return EXIT_SUCCESS;
     }
+    free(g);
     return EXIT_FAILURE;
 }
 
