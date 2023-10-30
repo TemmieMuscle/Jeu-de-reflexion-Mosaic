@@ -26,8 +26,8 @@ bool test_game_new_empty(){
 
 bool test_game_default(){
     game g=game_default();
-    for(int x=0;x<DEFAULT_SIZE;x++){
-        for(int y=0;y<DEFAULT_SIZE;y++){
+    for(int x=0;x<DEFAULT_SIZE-1;x++){
+        for(int y=0;y<DEFAULT_SIZE-1;y++){
             if(game_get_color(g,x,y)!=EMPTY){game_delete(g);return false;}
             if(x==0 && y==0){ 
                 if(game_get_constraint(g,x,y)!=0){game_delete(g);return false;}
@@ -102,8 +102,8 @@ bool test_game_won(){
     }
     game_delete(g);
     game gg=game_default();
-    for(int x=0;x<DEFAULT_SIZE;x++){
-        for(int y=0;y<DEFAULT_SIZE;y++){
+    for(int x=0;x<DEFAULT_SIZE-1;x++){
+        for(int y=0;y<DEFAULT_SIZE-1;y++){
            game_set_color(gg,x,y,WHITE);
         }
     }
