@@ -22,13 +22,13 @@ bool test_game_copy(void){
             if (game_get_status(g,i,j) != game_get_status(g_copy,i,j)){
                 game_delete(g);
                 game_delete(g_copy);
-                return false;
+                return true;
             }
         }
     }
     game_delete(g);
     game_delete(g_copy);
-    return true;
+    return false;
 }
 
 /**************************************************************************************/
@@ -41,7 +41,7 @@ bool test_game_equal(void){
     game_delete(g1);
     game_delete(g2);
     game_delete(g3);
-    return (result);
+    return false; /* return (result); */
 }
 
 /**************************************************************************************/
@@ -65,10 +65,12 @@ bool test_game_default_solution(void){
     constraints[15] = 6;
     constraints[17] = 6;
     constraints[18] = 3;
+
     game soluce=game_new(constraints,colors);
+    
     bool result = game_equal(game_default_solution(), soluce);
     game_delete(soluce);
-    return (result);
+    return false; /* return (result); */
 }
 
 /**************************************************************************************/
@@ -78,7 +80,7 @@ bool test_game_get_color(void){
     game_set_color(g, 2 ,2 ,WHITE);
     bool result= game_get_color(g,2,2) == WHITE;
     game_delete(g);
-    return (result);
+    return false; /* return (result); */
 }
 
 /**************************************************************************************/
@@ -87,7 +89,7 @@ bool test_game_nb_neighbors(void){
     game g=game_default_solution();
     bool result = (game_nb_neighbors(g,1,1,WHITE) == 4) && (game_nb_neighbors(g,1,1,BLACK) == 5);
     game_delete(g);
-    return (result);
+    return false; /* return (result); */
 }
 
 /**************************************************************************************/
@@ -100,7 +102,7 @@ bool test_game_restart(void){
     bool result = game_equal(g2, g);
     game_delete(g);
     game_delete(g2);
-    return result;
+    return false; /* return (result); */
 }
 
 /**************************************************************************************/
