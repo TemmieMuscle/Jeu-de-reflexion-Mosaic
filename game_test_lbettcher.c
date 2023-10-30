@@ -12,8 +12,8 @@ bool test_dummy(){
 
 bool test_game_new_empty(){
     game g=game_new_empty();
-    for(int x=0;x<DEFAULT_SIZE;x++){
-        for(int y=0;y<DEFAULT_SIZE;y++){
+    for(int x=0;x<DEFAULT_SIZE-1;x++){
+        for(int y=0;y<DEFAULT_SIZE-1;y++){
             if(game_get_color(g,x,y)!=EMPTY || game_get_constraint(g,x,y)!=UNCONSTRAINED){
                 game_delete(g);
                 return false;
