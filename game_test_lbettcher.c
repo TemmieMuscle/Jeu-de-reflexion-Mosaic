@@ -26,19 +26,41 @@ bool test_game_new_empty(){
 
 bool test_game_default(){
     game g=game_default();
-    constraint constraints[25] = {0, UNCONSTRAINED, UNCONSTRAINED, 3, UNCONSTRAINED,UNCONSTRAINED,5,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,4,UNCONSTRAINED,1,6,UNCONSTRAINED,6,3,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED};
-    color colors[25] = {EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY};
-    game g2 = game_new(constraints, colors);
-    if(game_equal(g,g2)){
-        game_delete(g);
-        game_delete(g2);
-        return EXIT_SUCCESS;
+    for(int x=0;x<DEFAULT_SIZE;x++){
+        for(int y=0;y<DEFAULT_SIZE;y++){
+            if(game_get_color(g,x,y)!=EMPTY){game_delete(g);return false;}
+            if(x==0 && y==0){ 
+                if(game_get_constraint(g,x,y)!=0){game_delete(g);return false;}
+            }
+            else if(x==0 && y==3){ 
+                if(game_get_constraint(g,x,y)!=3){game_delete(g);return false;}
+            }
+            else if(x==1 && y==1){ 
+                if(game_get_constraint(g,x,y)!=5){game_delete(g);return false;}
+            }
+            else if(x==2 && y==2){ 
+                if(game_get_constraint(g,x,y)!=4){game_delete(g);return false;}
+            }
+            else if(x==2 && y==4){ 
+                if(game_get_constraint(g,x,y)!=1){game_delete(g);return false;}
+            }
+            else if(x==3 && y==0){ 
+                if(game_get_constraint(g,x,y)!=6){game_delete(g);return false;}
+            }
+            else if(x==3 && y==2){ 
+                if(game_get_constraint(g,x,y)!=6){game_delete(g);return false;}
+            }
+            else if(x==3 && y==3){ 
+                if(game_get_constraint(g,x,y)!=3){game_delete(g);return false;}
+            }
+            else{
+                if(game_get_constraint(g,x,y)!=-1){game_delete(g);return false;}
+            }      
+        }
     }
     game_delete(g);
-    game_delete(g2);
-    return EXIT_FAILURE;
+    return true;
 }
-
 
 bool test_game_get_status(){
     game g=game_default();
