@@ -60,7 +60,7 @@ int test_game_delete(void){
     }
     free(g);
     return EXIT_FAILURE;
-}
+} 
 
 int test_game_print(void){
     game g;
