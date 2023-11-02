@@ -7,8 +7,8 @@ void print_help(){
     printf("- press 'w <i> <j>' to set square (i,j) white\n");
     printf("- press 'b <i> <j>' to set square (i,j) black\n");
     printf("- press 'e <i> <j>' to set square (i,j) empty\n");
-    printf("- press 'r' to restart");
-    printf("- press 'q' to quit");
+    printf("- press 'r' to restart\n");
+    printf("- press 'q' to quit\n");
 }
 
 void print_error(game g){
