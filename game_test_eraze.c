@@ -18,7 +18,7 @@ int test_game_play_move(void){
         game_delete(g);
         return EXIT_SUCCESS;
     }
-    game_delete(g);
+    //game_delete(g);
     return EXIT_FAILURE;
 }
 
@@ -35,7 +35,7 @@ int test_game_get_next_square(void){
     }
     free(pi_next);
     free(pj_next);
-    game_delete(g);
+    //game_delete(g);
     return EXIT_FAILURE;
 }
 
@@ -47,7 +47,7 @@ int test_game_set_color(void){
         game_delete(g);
         return EXIT_SUCCESS;
     }
-    game_delete(g);
+    //game_delete(g);
     return EXIT_FAILURE;
 }
 
@@ -55,11 +55,6 @@ int test_game_delete(void){
     game g;
     g=game_default();
     game_delete(g);
-    /*if(g){
-        free(g);
-        return EXIT_FAILURE;
-    }
-    */
     return EXIT_SUCCESS;
 }
 
@@ -67,7 +62,7 @@ int test_game_print(void){
     game g;
     g=game_default();
     game_print(g);
-    game_delete(g);
+    //game_delete(g);
     return EXIT_SUCCESS;
 }
 
@@ -83,8 +78,8 @@ int test_game_new(void){
         game_delete(g2);
         return EXIT_SUCCESS;
     }
-    game_delete(g);
-    game_delete(g2);
+    //game_delete(g);
+    //game_delete(g2);
     return EXIT_FAILURE;
 }
 
