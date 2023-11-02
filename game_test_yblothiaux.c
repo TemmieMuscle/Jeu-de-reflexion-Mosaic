@@ -57,6 +57,7 @@ int test_game_equal(void){
 /**************************************************************************************/
 
 bool test_game_default_solution(void){
+    game perfect=game_default_solution();
     int constraint_size= DEFAULT_SIZE * DEFAULT_SIZE;
     constraint constraints[constraint_size];
     color colors[] = {WHITE, WHITE, BLACK, WHITE, WHITE,
@@ -65,7 +66,7 @@ bool test_game_default_solution(void){
                       BLACK, BLACK, WHITE, WHITE, WHITE,
                       BLACK, BLACK, BLACK, BLACK, WHITE};
     for (int i =0; i<constraint_size;i++){
-    constraints[i] = UNCONSTRAINED;
+        constraints[i] = UNCONSTRAINED;
     }
     constraints[0] = 0;
     constraints[3] = 3;
@@ -76,8 +77,9 @@ bool test_game_default_solution(void){
     constraints[17] = 6;
     constraints[18] = 3;
     game soluce=game_new(constraints,colors);
-    bool result = game_equal(game_default_solution(), soluce);
+    bool result = game_equal(perfect, soluce);
     game_delete(soluce);
+    game_delete(perfect);
     return (result);
 }
 
