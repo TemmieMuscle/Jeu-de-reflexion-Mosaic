@@ -35,14 +35,14 @@ int test_game_equal(void){
     bool temp=true;
     for (int i = 0; i<DEFAULT_SIZE; i++){
         for (int j = 0; j<DEFAULT_SIZE; j++){
-            if (game_get_status(g,i,j) != game_get_status(g2,i,j) || game_get_color(g,i,j) != game_get_color(g2,i,j)){
-                game_delete(g);
+            if (game_get_status(g1,i,j) != game_get_status(g2,i,j) || game_get_color(g1,i,j) != game_get_color(g2,i,j)){
+                game_delete(g1);
                 game_delete(g2);
                 temp=false;
             }
         }
     }
-    if(game_equal(g1,g2)==temp && game_equal(g1,g3)==false){
+    if(game_equal(g1,g2)==temp && game_equal(g1,g3)==true){
         game_delete(g1);
         game_delete(g2);
         game_delete(g3);
