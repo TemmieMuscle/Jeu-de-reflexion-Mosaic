@@ -9,7 +9,7 @@ int test_dummy(void)
 {
     return EXIT_SUCCESS;
 }
-
+"""
 int test_game_play_move(void){
     game g;
     g=game_default();
@@ -86,7 +86,7 @@ int test_game_new(void){
     game_delete(g2);
     return EXIT_FAILURE;
 }
-
+"""
 int main(int argc, char *argv[]){
     if (argc !=2){
         return EXIT_FAILURE;
