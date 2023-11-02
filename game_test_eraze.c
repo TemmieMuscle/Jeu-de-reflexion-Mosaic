@@ -55,15 +55,15 @@ int test_game_delete(void){
     game g;
     g=game_default();
     game_delete(g);
-    """
+    /*
     if(g){
         return EXIT_SUCCESS;
     }
     free(g);
     return EXIT_FAILURE;
-    """
+    */
     free(g);
-    EXIT_SUCCESS
+    return EXIT_SUCCESS;
 }
 
 int test_game_print(void){
