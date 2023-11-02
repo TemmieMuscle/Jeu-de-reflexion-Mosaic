@@ -20,16 +20,7 @@ bool test_game_copy(void){
         game_delete(g);
     game_delete(g_copy);
     return true;
-    }/*
-    for (int i = 0; i<DEFAULT_SIZE; i++){
-        for (int j = 0; j<DEFAULT_SIZE; j++){
-            if (game_get_status(g,i,j) != game_get_status(g_copy,i,j)){
-                game_delete(g);
-                game_delete(g_copy);
-                return false;
-            }
-        }
-    }*/
+    }
     game_delete(g);
     game_delete(g_copy);
     return false;
@@ -37,15 +28,30 @@ bool test_game_copy(void){
 
 /**************************************************************************************/
 
-bool test_game_equal(void){
+int test_game_equal(void){
     game g1 = game_default();
     game g2 = game_copy(g1);
     game g3 = game_new_empty();
-    bool result  = (game_equal(g1,g2)==true) && (game_equal(g1,g3)==false);
+    bool temp=true;
+    for (int i = 0; i<DEFAULT_SIZE; i++){
+        for (int j = 0; j<DEFAULT_SIZE; j++){
+            if (game_get_status(g,i,j) != game_get_status(g2,i,j) || game_get_color(g,i,j) != game_get_color(g2,i,j)){
+                game_delete(g);
+                game_delete(g_copy);
+                temp=false;
+            }
+        }
+    }
+    if(game_equal(g1,g2)==temp && game_equal(g1,g3)==false){
+        game_delete(g1);
+        game_delete(g2);
+        game_delete(g3);
+        return EXIT_SUCCESS;
+    }
     game_delete(g1);
     game_delete(g2);
     game_delete(g3);
-    return (result);
+    return EXIT_FAILURE;
 }
 
 /**************************************************************************************/
