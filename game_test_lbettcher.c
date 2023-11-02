@@ -24,11 +24,11 @@ bool test_game_new_empty(){
     return true;
 }
 
-int test_game_default(){
+bool test_game_default(){
     game g=game_default();
     constraint constraints[25] = {0, UNCONSTRAINED, UNCONSTRAINED, 3, UNCONSTRAINED,UNCONSTRAINED,5,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,4,UNCONSTRAINED,1,6,UNCONSTRAINED,6,3,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED};
     color colors[25] = {EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY,EMPTY};
-    game g2 = game_new(constraints, colors);
+    g = game_new(constraints, colors);
     if(game_equal(g,g2)){
         game_delete(g);
         game_delete(g2);
@@ -39,9 +39,9 @@ int test_game_default(){
     return EXIT_FAILURE;
 }
 
+
 bool test_game_get_status(){
     game g=game_default();
-    if(game_get_status(g,0,0)!=SATISFIED||game_get_status(g,0,0)!=ERROR){game_delete(g);return false;}
     game_set_color(g,0,0,WHITE);
     game_set_color(g,0,1,WHITE);
     game_set_color(g,1,0,WHITE);
@@ -85,6 +85,9 @@ bool test_game_won(){
            game_set_color(gg,x,y,WHITE);
         }
     }
+    
+    game_set_color(gg,1,1,BLACK);
+    game_set_constraint(gg,1,1,6);
     if(game_won(gg)!=false){game_delete(gg);return false;}
     game_delete(gg);
     return true;
