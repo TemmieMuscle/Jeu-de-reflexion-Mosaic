@@ -16,7 +16,11 @@ bool test_dummy(void){
 bool test_game_copy(void){
     game g =game_default();
     game g_copy = game_copy(g);
-
+    if(game_equal(g,g_copy)){
+        game_delete(g);
+    game_delete(g_copy);
+    return true;
+    }/*
     for (int i = 0; i<DEFAULT_SIZE; i++){
         for (int j = 0; j<DEFAULT_SIZE; j++){
             if (game_get_status(g,i,j) != game_get_status(g_copy,i,j)){
@@ -25,10 +29,10 @@ bool test_game_copy(void){
                 return false;
             }
         }
-    }
+    }*/
     game_delete(g);
     game_delete(g_copy);
-    return true;
+    return false;
 }
 
 /**************************************************************************************/
