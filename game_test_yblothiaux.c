@@ -37,7 +37,7 @@ int test_game_equal(void){
         for (int j = 0; j<DEFAULT_SIZE; j++){
             if (game_get_status(g,i,j) != game_get_status(g2,i,j) || game_get_color(g,i,j) != game_get_color(g2,i,j)){
                 game_delete(g);
-                game_delete(g_copy);
+                game_delete(g2);
                 temp=false;
             }
         }
