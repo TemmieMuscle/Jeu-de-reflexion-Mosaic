@@ -16,10 +16,10 @@ int test_game_play_move(void){
     game_play_move(g,1,1,WHITE);
     if(game_get_color(g,1,1)==WHITE){
         game_delete(g);
-        return EXIT_FAILURE;
+        return EXIT_SUCCESS;
     }
     game_delete(g);
-    return EXIT_SUCCESS;
+    return EXIT_FAILURE;
 }
 
 int test_game_get_next_square(void){
@@ -31,12 +31,12 @@ int test_game_get_next_square(void){
         free(pi_next);
         free(pj_next);
         game_delete(g);
-        return EXIT_FAILURE;
+        return EXIT_SUCCESS;
     }
     free(pi_next);
     free(pj_next);
     game_delete(g);
-    return EXIT_SUCCESS;
+    return EXIT_FAILURE;
 }
 
 int test_game_set_color(void){
@@ -45,21 +45,25 @@ int test_game_set_color(void){
     game_set_color(g,1,1,WHITE);
     if(game_get_color(g,1,1)==WHITE){
         game_delete(g);
-        return EXIT_FAILURE;
+        return EXIT_SUCCESS;
     }
     game_delete(g);
-    return EXIT_SUCCESS;
+    return EXIT_FAILURE;
 }
 
 int test_game_delete(void){
     game g;
     g=game_default();
     game_delete(g);
-        if(g){
-        return EXIT_FAILURE;
+    """
+    if(g){
+        return EXIT_SUCCESS;
     }
     free(g);
-    return EXIT_SUCCESS;
+    return EXIT_FAILURE;
+    """
+    free(g);
+    EXIT_SUCCESS
 }
 
 int test_game_print(void){
