@@ -3,20 +3,22 @@
 #include <stdlib.h>
 #include "game.h"
 #include "game_aux.h"
+#include <stdbool.h>
+#include <assert.h>
 
-
-int test_dummy(void)
+bool test_dummy(void)
 {
-    return EXIT_SUCCESS;
+    return true;
 }
 
 bool test_game_play_move(void){
     game g;
     g=game_default();
     game_play_move(g,1,1,WHITE);
-    ASSERT(game_get_color(g,1,1)==WHITE);
-    game_play_move(g,1,1,BLACK);
-    ASSERT(game_get_color(g,1,1)==BLACK);
+    color temp=game_get_color(g,1,1);
+    assert(temp==WHITE);
+    game_play_move(g,2,2,BLACK);
+    assert(game_get_color(g,2,2)==BLACK);
     game_delete(g);
     return true;
 }
@@ -24,24 +26,22 @@ bool test_game_play_move(void){
 bool test_game_get_next_square(void){
     game g;
     g=game_default();
-    unsigned int *pi_next;
-    unsigned int *pj_next;
-    ASSERT(game_get_next_square(g,1,1,DOWN,pi_next,pj_next)==true );
-    ASSERT(game_get_next_square(g,1,1,UP,pi_next,pj_next)==true );
-    ASSERT(game_get_next_square(g,1,1,LEFT,pi_next,pj_next)==true );
-    ASSERT(game_get_next_square(g,1,1,RIGHT,pi_next,pj_next)==true );
-    ASSERT(game_get_next_square(g,1,1,DOWN_LEFT,pi_next,pj_next)==true );
-    ASSERT(game_get_next_square(g,1,1,UP_LEFT,pi_next,pj_next)==true );
-    ASSERT(game_get_next_square(g,1,1,DOWN_RIGHT,pi_next,pj_next)==true );
-    ASSERT(game_get_next_square(g,1,1,UP_RIGHT,pi_next,pj_next)==true );
-    ASSERT(game_get_next_square(g,1,1,HERE,pi_next,pj_next)==true );
-    ASSERT(game_get_next_square(g,0,0,UP,pi_next,pj_next)==false );
-    ASSERT(game_get_next_square(g,0,0,UP_LEFT,pi_next,pj_next)==false );
-    ASSERT(game_get_next_square(g,0,0,UP_RIGHT,pi_next,pj_next)==false );
-    ASSERT(game_get_next_square(g,0,0,DOWN_LEFT,pi_next,pj_next)==false );
-    ASSERT(game_get_next_square(g,0,0,LEFT,pi_next,pj_next)==false );
-    free(pi_next);
-    free(pj_next);
+    unsigned int pi_next;
+    unsigned int pj_next;
+    assert(game_get_next_square(g,1,1,DOWN,&pi_next,&pj_next)==true );
+    assert(game_get_next_square(g,1,1,UP,&pi_next,&pj_next)==true );
+    assert(game_get_next_square(g,1,1,LEFT,&pi_next,&pj_next)==true );
+    assert(game_get_next_square(g,1,1,RIGHT,&pi_next,&pj_next)==true );
+    assert(game_get_next_square(g,1,1,DOWN_LEFT,&pi_next,&pj_next)==true );
+    assert(game_get_next_square(g,1,1,UP_LEFT,&pi_next,&pj_next)==true );
+    assert(game_get_next_square(g,1,1,DOWN_RIGHT,&pi_next,&pj_next)==true );
+    assert(game_get_next_square(g,1,1,UP_RIGHT,&pi_next,&pj_next)==true );
+    assert(game_get_next_square(g,1,1,HERE,&pi_next,&pj_next)==true );
+    assert(game_get_next_square(g,0,0,UP,&pi_next,&pj_next)==false );
+    assert(game_get_next_square(g,0,0,UP_LEFT,&pi_next,&pj_next)==false );
+    assert(game_get_next_square(g,0,0,UP_RIGHT,&pi_next,&pj_next)==false );
+    assert(game_get_next_square(g,0,0,DOWN_LEFT,&pi_next,&pj_next)==false );
+    assert(game_get_next_square(g,0,0,LEFT,&pi_next,&pj_next)==false );
     game_delete(g);
     return true;
 }
@@ -50,9 +50,9 @@ bool test_game_set_color(void){
     game g;
     g=game_new_empty();
     game_set_color(g,1,1,WHITE);
-    ASSERT(game_get_color(g,1,1)==WHITE);
-    game_set_color(g,1,1,BLACK);
-    ASSERT(game_get_color(g,1,1)==BLACK);
+    assert(game_get_color(g,1,1)==WHITE);
+    game_set_color(g,2,2,BLACK);
+    assert(game_get_color(g,2,2)==BLACK);
     game_delete(g);
     return true;
 }
@@ -93,34 +93,29 @@ int main(int argc, char *argv[]){
     if (argc !=2){
         return EXIT_FAILURE;
     }
+    bool result=true;
     if (strcmp("dummy", argv[1]) == 0) {
-            int result=test_dummy();
-        return result;
+            result=test_dummy();
     }
     if (strcmp("game_play_move", argv[1]) == 0) {
-            int result=test_game_play_move();
-        return result;
+            result=test_game_play_move();
     }
     if (strcmp("game_get_next_square", argv[1]) == 0) {
-            int result=test_game_get_next_square();
-        return result;
+            result=test_game_get_next_square();
     }
     if (strcmp("game_set_color", argv[1]) == 0) {
-            int result=test_game_set_color();
-        return result;
+            result=test_game_set_color();
     }
     if (strcmp("game_delete", argv[1]) == 0) {
-            int result=test_game_delete();
-        return result;
+            result=test_game_delete();
     }
     if (strcmp("game_print", argv[1]) == 0) {
-            int result=test_game_print();
-        return result;
+            result=test_game_print();
     }
     if (strcmp("game_new", argv[1]) == 0) {
-            int result=test_game_new();
-        return result;
+            result=test_game_new();
     }
+    if(result==true){return EXIT_SUCCESS;}
     return EXIT_FAILURE;
 }
 

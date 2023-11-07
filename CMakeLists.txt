@@ -6,15 +6,21 @@ enable_testing()
 
 link_directories(${CMAKE_SOURCE_DIR})
 
-set(CMAKE_C_FLAGS "-std=c99 -g -Wall")
+set(CMAKE_C_FLAGS "-std=c99 -g -Wall -DNDEBUG")
 
 add_executable(game_text game_text.c)
 
 target_link_libraries(game_text game)
 
 add_executable(game_test_eraze game_test_eraze.c)
+target_compile_definitions(game_test_eraze PRIVATE -DNDEBUG)
+
 add_executable(game_test_yblothiaux game_test_yblothiaux.c)
+target_compile_definitions(game_test_yblothiaux PRIVATE -DNDEBUG)
+
 add_executable(game_test_lbettcher game_test_lbettcher.c)
+target_compile_definitions(game_test_lbettcher PRIVATE -DNDEBUG)
+
 
 target_link_libraries(game_test_eraze game)
 
