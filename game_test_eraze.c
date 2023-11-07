@@ -10,63 +10,69 @@ int test_dummy(void)
     return EXIT_SUCCESS;
 }
 
-int test_game_play_move(void){
+bool test_game_play_move(void){
     game g;
     g=game_default();
     game_play_move(g,1,1,WHITE);
-    if(game_get_color(g,1,1)==WHITE){
-        game_delete(g);
-        return EXIT_SUCCESS;
-    }
+    ASSERT(game_get_color(g,1,1)==WHITE);
+    game_play_move(g,1,1,BLACK);
+    ASSERT(game_get_color(g,1,1)==BLACK);
     game_delete(g);
-    return EXIT_FAILURE;
+    return true;
 }
 
-int test_game_get_next_square(void){
+bool test_game_get_next_square(void){
     game g;
     g=game_default();
-    unsigned int *pi_next = malloc(sizeof(unsigned int));
-    unsigned int *pj_next = malloc(sizeof(unsigned int));
-    if(game_get_next_square(g,1,1,DOWN,pi_next,pj_next)==true && game_get_next_square(g,1,1,UP,pi_next,pj_next)==true && game_get_next_square(g,1,1,LEFT,pi_next,pj_next)==true && game_get_next_square(g,1,1,RIGHT,pi_next,pj_next)==true && game_get_next_square(g,0,0,UP,pi_next,pj_next)==false && game_get_next_square(g,0,0,LEFT,pi_next,pj_next)==false && game_get_next_square(g,DEFAULT_SIZE-1,DEFAULT_SIZE-1,DOWN,pi_next,pj_next)==false && game_get_next_square(g,DEFAULT_SIZE-1,DEFAULT_SIZE-1,RIGHT,pi_next,pj_next)==false ){
-        free(pi_next);
-        free(pj_next);
-        game_delete(g);
-        return EXIT_SUCCESS;
-    }
+    unsigned int *pi_next;
+    unsigned int *pj_next;
+    ASSERT(game_get_next_square(g,1,1,DOWN,pi_next,pj_next)==true );
+    ASSERT(game_get_next_square(g,1,1,UP,pi_next,pj_next)==true );
+    ASSERT(game_get_next_square(g,1,1,LEFT,pi_next,pj_next)==true );
+    ASSERT(game_get_next_square(g,1,1,RIGHT,pi_next,pj_next)==true );
+    ASSERT(game_get_next_square(g,1,1,DOWN_LEFT,pi_next,pj_next)==true );
+    ASSERT(game_get_next_square(g,1,1,UP_LEFT,pi_next,pj_next)==true );
+    ASSERT(game_get_next_square(g,1,1,DOWN_RIGHT,pi_next,pj_next)==true );
+    ASSERT(game_get_next_square(g,1,1,UP_RIGHT,pi_next,pj_next)==true );
+    ASSERT(game_get_next_square(g,1,1,HERE,pi_next,pj_next)==true );
+    ASSERT(game_get_next_square(g,0,0,UP,pi_next,pj_next)==false );
+    ASSERT(game_get_next_square(g,0,0,UP_LEFT,pi_next,pj_next)==false );
+    ASSERT(game_get_next_square(g,0,0,UP_RIGHT,pi_next,pj_next)==false );
+    ASSERT(game_get_next_square(g,0,0,DOWN_LEFT,pi_next,pj_next)==false );
+    ASSERT(game_get_next_square(g,0,0,LEFT,pi_next,pj_next)==false );
     free(pi_next);
     free(pj_next);
     game_delete(g);
-    return EXIT_FAILURE;
+    return true;
 }
 
-int test_game_set_color(void){
+bool test_game_set_color(void){
     game g;
     g=game_new_empty();
     game_set_color(g,1,1,WHITE);
-    if(game_get_color(g,1,1)==WHITE){
-        game_delete(g);
-        return EXIT_SUCCESS;
-    }
+    ASSERT(game_get_color(g,1,1)==WHITE);
+    game_set_color(g,1,1,BLACK);
+    ASSERT(game_get_color(g,1,1)==BLACK);
     game_delete(g);
-    return EXIT_FAILURE;
+    return true;
 }
 
-int test_game_delete(void){
+bool test_game_delete(void){
     game g;
     g=game_default();
     game_delete(g);
-    return EXIT_SUCCESS;
+    return true;
 }
 
-int test_game_print(void){
+bool test_game_print(void){
     game g;
     g=game_default();
     game_print(g);
     game_delete(g);
-    return EXIT_SUCCESS;
+    return true;
 }
 
-int test_game_new(void){
+bool test_game_new(void){
     game g;
     game g2;
     g2=game_default();
@@ -76,11 +82,11 @@ int test_game_new(void){
     if(game_equal(g,g2)){
         game_delete(g);
         game_delete(g2);
-        return EXIT_SUCCESS;
+        return true;
     }
     game_delete(g);
     game_delete(g2);
-    return EXIT_FAILURE;
+    return false;
 }
 
 int main(int argc, char *argv[]){
