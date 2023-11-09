@@ -60,6 +60,7 @@ bool test_game_get_status(){
 bool test_game_get_constraint(){
     game g=game_default();
     if(game_get_constraint(g,0,0)!=0){game_delete(g);return false;}
+    if(game_get_constraint(g,0,3)!=3){game_delete(g);return false;}
     if(game_get_constraint(g,0,1)!=-1){game_delete(g);return false;}
     game_delete(g);
     return true;
@@ -67,10 +68,34 @@ bool test_game_get_constraint(){
 
 bool test_game_set_constraint(){
     game g=game_new_empty();
-    game_set_constraint(g,0,0,0);
-    if(game_get_constraint(g,0,0)!=0){game_delete(g);return false;}
-    game_set_constraint(g,0,0,-1);
-    if(game_get_constraint(g,0,0)!=-1){game_delete(g);return false;}
+    assert(g);
+    game_set_constraint(g, 0, 0, 0);
+    game_set_constraint(g, 0, 3, 3);
+    game_set_constraint(g, 1, 1, 5);
+    game_set_constraint(g, 2, 2, 4);
+    constraint c1=game_get_constraint(g, 0, 0);
+    constraint c2=game_get_constraint(g, 0, 3);
+    constraint c3=game_get_constraint(g, 1, 1);
+    constraint c4=game_get_constraint(g, 2, 2);
+    constraint c5=game_get_constraint(g, 2, 4);
+    game_set_constraint(g, 2, 4, 1);
+    game_set_constraint(g, 3, 0, 6);
+    game_set_constraint(g, 3, 2, 6);
+    game_set_constraint(g, 3, 3, 3);
+    constraint c6=game_get_constraint(g, 3, 0);
+    constraint c7=game_get_constraint(g, 3, 2);
+    constraint c8=game_get_constraint(g, 3, 3);
+    constraint c9=game_get_constraint(g, 1, 2);
+
+    assert(c1==0);
+    assert(c2==3);
+    assert(c3==5);
+    assert(c4==4);
+    assert(c5==1);
+    assert(c6==6);
+    assert(c7==6);
+    assert(c8==3);
+    assert(c9==-1);
     game_delete(g);
     return true;
 }
