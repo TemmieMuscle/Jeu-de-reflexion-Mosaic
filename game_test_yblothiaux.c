@@ -87,7 +87,8 @@ bool test_game_default_solution(void){
 bool test_game_get_color(void){
     game g =game_default();
     game_set_color(g, 2 ,2 ,WHITE);
-    bool result= (game_get_color(g,2,2) == WHITE);
+    game_set_color(g, 1 ,1 ,BLACK);
+    bool result= (game_get_color(g,2,2) == WHITE)&&(game_get_color(g,1,1) == BLACK)&&(game_get_color(g,4,4) == EMPTY);
     game_delete(g);
     return (result);
 }
@@ -96,7 +97,7 @@ bool test_game_get_color(void){
 
 bool test_game_nb_neighbors(void){
     game g=game_default_solution();
-    bool result = ((game_nb_neighbors(g,1,1,WHITE) == 4) && (game_nb_neighbors(g,1,1,BLACK) == 5));
+    bool result = ((game_nb_neighbors(g,1,1,WHITE) == 4) && (game_nb_neighbors(g,1,1,BLACK) == 5) && (game_nb_neighbors(g,3,3,EMPTY) == 0));
     game_delete(g);
     return (result);
 }
