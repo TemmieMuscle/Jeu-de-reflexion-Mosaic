@@ -12,6 +12,7 @@ bool test_dummy(){
 
 bool test_game_new_empty(){
     game g=game_new_empty();
+    assert(g);
     for(int x=0;x<DEFAULT_SIZE;x++){
         for(int y=0;y<DEFAULT_SIZE;y++){
             if(game_get_color(g,x,y)!=EMPTY || game_get_constraint(g,x,y)!=UNCONSTRAINED){
@@ -64,6 +65,7 @@ bool test_game_default(){
 
 bool test_game_get_status(){
     game g=game_default();
+    if(game_get_status(g,0,0)!=UNSATISFIED){game_delete(g);return false;}
     game_set_color(g,0,0,WHITE);
     game_set_color(g,0,1,WHITE);
     game_set_color(g,1,0,WHITE);
