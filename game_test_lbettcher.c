@@ -59,9 +59,12 @@ bool test_game_get_status(){
 
 bool test_game_get_constraint(){
     game g=game_default();
-    if(game_get_constraint(g,0,0)!=0){game_delete(g);return false;}
-    if(game_get_constraint(g,0,3)!=3){game_delete(g);return false;}
-    if(game_get_constraint(g,0,1)!=-1){game_delete(g);return false;}
+    constraint c1=0;
+    constraint c2=3;
+    constraint c3=-1;
+    if(game_get_constraint(g,0,0)!=c1){game_delete(g);return false;}
+    if(game_get_constraint(g,0,3)!=c2){game_delete(g);return false;}
+    if(game_get_constraint(g,0,1)!=c3){game_delete(g);return false;}
     game_delete(g);
     return true;
 }
