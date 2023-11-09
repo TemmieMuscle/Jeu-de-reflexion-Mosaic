@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
-
+#include <assert.h>
 #include "game.h"
 #include "game_aux.h"
 
