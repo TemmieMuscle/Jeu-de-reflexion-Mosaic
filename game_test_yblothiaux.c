@@ -11,15 +11,17 @@ bool test_dummy(void){
     return true;
 }
 
+/*
 bool test_game_copy(void){}
 bool test_game_equal(void){}
 bool test_game_default_solution(void){}
 bool test_game_get_color(void){}
 bool test_game_nb_neighbors(void){}
 bool test_game_restart(void){}
+*/
 
 /**************************************************************************************/
-/*
+
 bool test_game_copy(void){
     game g =game_default();
     game g_copy = game_copy(g);
@@ -116,7 +118,6 @@ bool test_game_restart(void){
     return result;
 }
 
-*/
 
 int main(int argc, char *argv[]){
     if (argc == 1){
