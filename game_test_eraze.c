@@ -11,6 +11,13 @@ bool test_dummy(void)
     return true;
 }
 
+bool test_game_play_move(void){}
+bool test_game_get_next_square(void){}
+bool test_game_set_color(void){}
+bool test_game_delete(void){}
+bool test_game_print(void){}
+bool test_game_new(void){}
+
 /*
 bool test_game_play_move(void){
     game g;
