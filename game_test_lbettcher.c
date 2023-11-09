@@ -106,7 +106,7 @@ bool test_game_set_constraint(){
 bool test_game_won(){
     game g1=game_default();
     if(game_won(g1)==true){
-        game_delete(g);
+        game_delete(g1);
         return false;
     }
     game g=game_default_solution();
