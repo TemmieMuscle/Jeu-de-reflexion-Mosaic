@@ -97,7 +97,7 @@ bool test_game_new(void){
     game_delete(g2);
     return false;
 }
-*/
+
 
 int main(int argc, char *argv[]){
     if (argc !=2){
