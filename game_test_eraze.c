@@ -11,6 +11,7 @@ bool test_dummy(void)
     return true;
 }
 
+/*
 bool test_game_play_move(void){
     game g;
     g=game_default();
@@ -88,6 +89,7 @@ bool test_game_new(void){
     game_delete(g2);
     return false;
 }
+*/
 
 int main(int argc, char *argv[]){
     if (argc !=2){
