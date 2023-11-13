@@ -1,43 +1,5 @@
 #include <stdbool.h>
-
-struct game_s{
-    game g;
-    bool won;
-}
-
-typedef enum
-{
-  EMPTY, /**< empty square */
-  WHITE, /**< white square */
-  BLACK  /**< blacksquare */
-} color;
-
-typedef enum
-{
-  UNCONSTRAINED = -1,  /**< unconstrained square */
-  MIN_CONSTRAINT = -1, /**< minimum square constraint */
-  MAX_CONSTRAINT = 9   /**< maximum square constraint */
-} constraint;
-
-typedef enum
-{
-  ERROR,       /**< error status */
-  UNSATISFIED, /**< unsatisfied status */
-  SATISFIED    /**< satisfied status */
-} status;
-
-typedef enum
-{
-  HERE,
-  UP,
-  DOWN,
-  LEFT,
-  RIGHT,
-  UP_LEFT,
-  UP_RIGHT,
-  DOWN_LEFT,
-  DOWN_RIGHT
-} direction;
+#include "game.h"
 
 game game_new (constraint *constraints, color *colors){}
  

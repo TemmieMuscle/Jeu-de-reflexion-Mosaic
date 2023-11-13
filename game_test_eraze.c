@@ -121,7 +121,6 @@ int main(int argc, char *argv[]){
     if (strcmp("dummy", argv[1]) == 0) {
             result=test_dummy();
     }
-    bool result=true;
     if (strcmp("dummy2", argv[1]) == 0) {
             result=test_dummy2();
     }
