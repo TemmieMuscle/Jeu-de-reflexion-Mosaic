@@ -23,6 +23,7 @@ target_compile_definitions(game_test_lbettcher PRIVATE -DNDEBUG)
 
 
 add_library(libgame game.c game_aux.c)  
+set_target_properties(libgame PROPERTIES OUTPUT_NAME "libgame")
 
 
 
