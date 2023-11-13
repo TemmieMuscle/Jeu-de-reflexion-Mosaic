@@ -2,8 +2,8 @@
 #include "game.h"
 
 struct game_s{
-    game g;
-    bool won;
+    constraint *constraints;
+    color *colors;
 } game_s;
 
 game game_new (constraint *constraints, color *colors){}
