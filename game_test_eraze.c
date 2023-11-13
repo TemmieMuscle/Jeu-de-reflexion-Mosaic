@@ -11,6 +11,11 @@ bool test_dummy(void)
     return true;
 }
 
+bool test_dummy2(void)
+{
+    return true;
+}
+
 /*
 bool test_game_play_move(void){}
 bool test_game_get_next_square(void){}
@@ -115,6 +120,10 @@ int main(int argc, char *argv[]){
     bool result=true;
     if (strcmp("dummy", argv[1]) == 0) {
             result=test_dummy();
+    }
+    bool result=true;
+    if (strcmp("dummy2", argv[1]) == 0) {
+            result=test_dummy2();
     }
     if (strcmp("game_play_move", argv[1]) == 0) {
             result=test_game_play_move();
