@@ -22,8 +22,15 @@ add_executable(game_test_lbettcher game_test_lbettcher.c)
 target_compile_definitions(game_test_lbettcher PRIVATE -DNDEBUG)
 
 
-target_link_libraries(game_test_eraze game)
 
+
+
+
+
+
+######## TEST ############ 
+
+target_link_libraries(game_test_eraze game)
 
 target_link_libraries(game_test_lbettcher game)
 
