@@ -1,3 +1,4 @@
+#include "game.h"
 
 void game_print (cgame g){}
  

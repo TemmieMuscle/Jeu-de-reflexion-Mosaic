@@ -1,3 +1,5 @@
+#include <stdbool.h>
+
 struct game_s{
     game g;
     bool won;
