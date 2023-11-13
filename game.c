@@ -1,14 +1,10 @@
 #include <stdbool.h>
-<<<<<<< HEAD
 #include "game.h"
-=======
-#include <game.h>
 
 struct game_s{
     game g;
     bool won;
-}
->>>>>>> 0f62fc553c7130f2cd39bb926821253d4200b9a2
+} game_s;
 
 game game_new (constraint *constraints, color *colors){}
  
