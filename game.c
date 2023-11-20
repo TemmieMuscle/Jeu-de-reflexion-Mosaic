@@ -1,6 +1,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include "game.h"
+#include <stdio.h>
 
 struct game_s{
     constraint *constraints;
@@ -13,6 +14,10 @@ game game_new (constraint *constraints, color *colors){
 
     constraint* arrayOfConstraint=malloc(DEFAULT_SIZE*sizeof(constraint));
     color* arrayOfColor=malloc(DEFAULT_SIZE*sizeof(color));
+    if(arrayOfConstraint==NULL&&arrayOfColor==NULL){
+        fprintf(stderr,"erreur d'allocation");
+        exit(EXIT_FAILURE);
+    }
     
     for(int i=0;i<DEFAULT_SIZE;i++){
         arrayOfColor[i]=colors[i];
