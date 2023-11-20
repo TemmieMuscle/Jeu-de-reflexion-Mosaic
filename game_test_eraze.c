@@ -70,7 +70,7 @@ bool test_game_set_color(void){
 
     game_set_color(g,1,1,WHITE);
     color temp=game_get_color(g,1,1);
-    assert(temp==WHITE);stderr
+    assert(temp==WHITE);
 
     game_set_color(g,2,2,BLACK);
     color temp2=game_get_color(g,2,2);
