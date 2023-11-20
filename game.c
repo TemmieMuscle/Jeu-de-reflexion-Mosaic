@@ -1,12 +1,29 @@
 #include <stdbool.h>
-#include <game.h>
+#include <stdlib.h>
+#include "game.h"
 
 struct game_s{
-    game g;
-    bool won;
-}
+    constraint *constraints;
+    color *colors;
+};
 
-game game_new (constraint *constraints, color *colors){}
+
+game game_new (constraint *constraints, color *colors){
+    struct game_s* newGame=malloc(sizeof(struct game_s));
+
+    constraint* arrayOfConstraint=malloc(DEFAULT_SIZE*sizeof(constraint));
+    color* arrayOfColor=malloc(DEFAULT_SIZE*sizeof(color));
+    
+    for(int i=0;i<DEFAULT_SIZE;i++){
+        arrayOfColor[i]=colors[i];
+        arrayOfConstraint[i]=constraints[i];
+    }
+    
+    newGame->constraints=arrayOfConstraint;
+    newGame->colors=arrayOfColor;
+
+    return newGame;
+}
  
 game game_new_empty (void){}
  

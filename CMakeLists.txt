@@ -8,6 +8,8 @@ link_directories(${CMAKE_SOURCE_DIR})
 
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall -DNDEBUG")
 
+add_library(game game.c game_aux.c)  
+
 add_executable(game_text game_text.c)
 
 target_link_libraries(game_text game)
@@ -21,9 +23,6 @@ target_compile_definitions(game_test_yblothiaux PRIVATE -DNDEBUG)
 add_executable(game_test_lbettcher game_test_lbettcher.c)
 target_compile_definitions(game_test_lbettcher PRIVATE -DNDEBUG)
 
-
-add_library(libgame game.c game_aux.c)  
-set_target_properties(libgame PROPERTIES OUTPUT_NAME "libgame")
 
 
 
