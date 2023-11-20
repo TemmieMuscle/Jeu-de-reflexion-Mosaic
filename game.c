@@ -14,12 +14,12 @@ game game_new (constraint *constraints, color *colors){
 
     constraint* arrayOfConstraint=malloc(DEFAULT_SIZE*sizeof(constraint));
     color* arrayOfColor=malloc(DEFAULT_SIZE*sizeof(color));
-    if(arrayOfConstraint==NULL && arrayOfColor==NULL){
+    if(arrayOfConstraint==NULL || arrayOfColor==NULL){
         fprintf(stderr,"erreur d'allocation");
         exit(EXIT_FAILURE);
     }
     
-    for(int i=0;i<DEFAULT_SIZE;i++){
+    for(int i=0;i<DEFAULT_SIZE*DEFAULT_SIZE;i++){
         arrayOfColor[i]=colors[i];
         arrayOfConstraint[i]=constraints[i];
     }
