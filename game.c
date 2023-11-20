@@ -48,39 +48,62 @@ void game_delete (game g){}
 void game_set_constraint (game g, uint i, uint j, constraint n){
     g->constraints[i*j]=n;
 }
+ color game_get_color (cgame g, uint i, uint j){
+    if(g==NULL){
+        fprintf(stderr,"arguments invalides");
+        exit(EXIT_FAILURE);
+    }
+    return g->colors[(i*DEFAULT_SIZE)+j];
+}
  
 void game_set_color (game g, uint i, uint j, color c){}
  
 constraint game_get_constraint (cgame g, uint i, uint j){}
  
 color game_get_color (cgame g, uint i, uint j){
-    return g->colors[i*j];
+    if(g==NULL){
+        fprintf(stderr,"arguments invalides");
+        exit(EXIT_FAILURE);
+    }
+    return g->colors[(i*DEFAULT_SIZE)+j];
 }
  
 bool game_get_next_square (cgame g, uint i, uint j, direction dir, uint *pi_next, uint *pj_next){}
  
 status game_get_status (cgame g, uint i, uint j){}
  
+#define DEFAULT_SIZE 10 // Remplacez cette valeur par votre valeur par défaut
+
 int game_nb_neighbors(cgame g, uint i, uint j, color c) {
+    if(g==NULL){
+        fprintf(stderr,"arguments invalides");
+        exit(EXIT_FAILURE);
+    }
     int count = 0;
+    uint size = DEFAULT_SIZE;
+
+    // Vérification de la case (i, j)
+    if (game_get_color(g, i, j) == c) {
+        count++;
+    }
 
     // Vérification de la case au-dessus de (i, j)
-    if (i > 0 && game_get_color(g, i - 1, j) == BLACK) {
+    if (i > 0 && game_get_color(g, i - 1, j) == c) {
         count++;
     }
 
     // Vérification de la case à gauche de (i, j)
-    if (j > 0 && game_get_color(g, i, j - 1) == BLACK) {
+    if (j > 0 && game_get_color(g, i, j - 1) == c) {
         count++;
     }
 
     // Vérification de la case en-dessous de (i, j)
-    if (i < game_width(g) - 1 && game_get_color(g, i + 1, j) == BLACK) {
+    if (i < size - 1 && game_get_color(g, i + 1, j) == c) {
         count++;
     }
 
     // Vérification de la case à droite de (i, j)
-    if (j < game_height(g) - 1 && game_get_color(g, i, j + 1) == BLACK) {
+    if (j < size - 1 && game_get_color(g, i, j + 1) == c) {
         count++;
     }
 
@@ -88,22 +111,22 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     // inférieure gauche et inférieure droite
 
     // Diagonale supérieure gauche
-    if (i > 0 && j > 0 && game_get_color(g, i - 1, j - 1) == BLACK) {
+    if (i > 0 && j > 0 && game_get_color(g, i - 1, j - 1) == c) {
         count++;
     }
 
     // Diagonale supérieure droite
-    if (i > 0 && j < game_height(g) - 1 && game_get_color(g, i - 1, j + 1) == BLACK) {
+    if (i > 0 && j < size - 1 && game_get_color(g, i - 1, j + 1) == c) {
         count++;
     }
 
     // Diagonale inférieure gauche
-    if (i < game_width(g) - 1 && j > 0 && game_get_color(g, i + 1, j - 1) == BLACK) {
+    if (i < size - 1 && j > 0 && game_get_color(g, i + 1, j - 1) == c) {
         count++;
     }
 
     // Diagonale inférieure droite
-    if (i < game_width(g) - 1 && j < game_height(g) - 1 && game_get_color(g, i + 1, j + 1) == BLACK) {
+    if (i < size - 1 && j < size - 1 && game_get_color(g, i + 1, j + 1) == c) {
         count++;
     }
 
