@@ -33,7 +33,7 @@ game game_new (constraint *constraints, color *colors){
 game game_new_empty (void){}
  
 game game_copy (cgame g){
-    cgame g2;
+    game g2;
     for(int i=0;i<DEFAULT_SIZE*DEFAULT_SIZE;i++){
         g2->colors[i]=g->colors[i];
         g2->constraints[i]=g->constraints[i];
@@ -59,14 +59,6 @@ void game_set_constraint (game g, uint i, uint j, constraint n){
 void game_set_color (game g, uint i, uint j, color c){}
  
 constraint game_get_constraint (cgame g, uint i, uint j){}
- 
-color game_get_color (cgame g, uint i, uint j){
-    if(g==NULL){
-        fprintf(stderr,"arguments invalides");
-        exit(EXIT_FAILURE);
-    }
-    return g->colors[(i*DEFAULT_SIZE)+j];
-}
  
 bool game_get_next_square (cgame g, uint i, uint j, direction dir, uint *pi_next, uint *pj_next){}
  
