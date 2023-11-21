@@ -54,9 +54,11 @@ game game_new_empty (void){
  
 game game_copy (cgame g){
     game g2=game_new_empty();
-    for(int i=0;i<DEFAULT_SIZE*DEFAULT_SIZE;i++){
-        g2->colors[i]=game_get_color(g,i%(5),i-(i%5));
-        g2->constraints[i]=g->constraints[i];
+    for(int i=0;i<DEFAULT_SIZE;i++){
+        for(int j=0;j<DEFAULT_SIZE;j++){
+            game_set_color(g2,i,j,game_get_color(g,i,j));
+            game_set_constraint(g2,i,j,game_get_constraint(g,i,j));
+        }
     }
     return g2;
 }
