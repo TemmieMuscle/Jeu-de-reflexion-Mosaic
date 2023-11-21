@@ -126,9 +126,9 @@ constraint game_get_constraint (cgame g, uint i, uint j){
     return g->constraints[(i*DEFAULT_SIZE)+j];   
 }
  
-bool game_get_next_square (cgame g, uint i, uint j, direction dir, uint *pi_next, uint *pj_next){}
+bool game_get_next_square (cgame g, uint i, uint j, direction dir, uint *pi_next, uint *pj_next);
  
-status game_get_status (cgame g, uint i, uint j){}
+status game_get_status (cgame g, uint i, uint j);
 
 int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     if(g==NULL){
@@ -190,9 +190,21 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
 }
 
  
-void game_play_move (game g, uint i, uint j, color c){}
+void game_play_move (game g, uint i, uint j, color c);
  
-bool game_won (cgame g){}
+bool game_won (cgame g) {
+    for (int i = 0; i < DEFAULT_SIZE; i++) {
+        for (int j = 0; j < DEFAULT_SIZE; j++) {
+            if (game_get_color(g,i,j) != WHITE && game_get_color(g,i,j) != BLACK){
+                return false;
+            }
+            if (game_get_constraint(g, i, j) == UNCONSTRAINED) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
  
 void game_restart (game g){
     for(int i=0;i<DEFAULT_SIZE*DEFAULT_SIZE;i++){
