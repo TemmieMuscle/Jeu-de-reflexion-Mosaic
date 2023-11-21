@@ -62,8 +62,9 @@ bool game_equal (cgame g1, cgame g2){
 void game_delete (game g){}
  
 void game_set_constraint (game g, uint i, uint j, constraint n){
-    g->constraints[i*j]=n;
+    g->constraints[(i*DEFAULT_SIZE)+j]=n;
 }
+
 color game_get_color (cgame g, uint i, uint j){
     if(g==NULL){
         fprintf(stderr,"arguments invalides");
