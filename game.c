@@ -9,7 +9,7 @@ struct game_s{
 };
 
 game game_new (constraint *constraints, color *colors){
-    game newGame=malloc(sizeof(game));
+    game newGame=malloc(sizeof(struct game_s));
 
     constraint* arrayOfConstraint=malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(constraint));
     color* arrayOfColor=malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(color));
@@ -31,7 +31,7 @@ game game_new (constraint *constraints, color *colors){
 }
  
 game game_new_empty (void){
-    game newGame=malloc(sizeof(game));
+    game newGame=malloc(sizeof(struct game_s));
 
     constraint* arrayOfConstraint=malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(constraint));
     color* arrayOfColor=malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(color));
@@ -116,7 +116,13 @@ void game_set_color (game g, uint i, uint j, color c){
     g->colors[(i*DEFAULT_SIZE)+j]=c;
 }
 
-constraint game_get_constraint (cgame g, uint i, uint j){}
+constraint game_get_constraint (cgame g, uint i, uint j){
+    if(g==NULL){
+        fprintf(stderr,"arguments invalides");
+        exit(EXIT_FAILURE);
+    }
+    return g->constraints[(i*DEFAULT_SIZE)+j];   
+}
  
 bool game_get_next_square (cgame g, uint i, uint j, direction dir, uint *pi_next, uint *pj_next){}
  
