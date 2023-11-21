@@ -49,7 +49,7 @@ void game_set_constraint (game g, uint i, uint j, constraint n){
     g->constraints[(i*DEFAULT_SIZE)+j]=n;
 }
 
- color game_get_color (cgame g, uint i, uint j){
+color game_get_color (cgame g, uint i, uint j){
     if(g==NULL){
         fprintf(stderr,"arguments invalides");
         exit(EXIT_FAILURE);
@@ -57,7 +57,13 @@ void game_set_constraint (game g, uint i, uint j, constraint n){
     return g->colors[(i*DEFAULT_SIZE)+j];
 }
  
-void game_set_color (game g, uint i, uint j, color c){}
+void game_set_color (game g, uint i, uint j, color c){
+    if(g==NULL){
+        fprintf(stderr,"arguments invalides");
+        exit(EXIT_FAILURE);
+    }
+    g->colors[(i*DEFAULT_SIZE)+j]=c;
+}
  
 constraint game_get_constraint (cgame g, uint i, uint j){}
  
