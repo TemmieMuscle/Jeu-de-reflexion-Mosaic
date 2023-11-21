@@ -150,7 +150,40 @@ bool game_get_next_square (cgame g, uint i, uint j, direction dir, uint *pi_next
 }
 
  
-status game_get_status (cgame g, uint i, uint j);
+status game_get_status(cgame g, uint i, uint j) {
+    if(g==NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE){
+        fprintf(stderr,"arguments invalides");
+        exit(EXIT_FAILURE);
+    }
+    
+    int cases_Noires = 0;
+    int cases_Vides = 0;
+
+    // on compte le nombre de cases noires et vides
+    for (int ligne = i - 1; ligne <= i + 1; ligne++) {
+        for (int colonne = j - 1; colonne <= j + 1; colonne++) {
+            if (ligne >= 0 && ligne < DEFAULT_SIZE && colonne >= 0 && colonne < DEFAULT_SIZE) {
+                if (game_get_color(g, ligne, colonne) == BLACK) {
+                    cases_Noires ++;
+                } 
+                else if (game_get_color(g, ligne, colonne) == EMPTY) {
+                    cases_Vides ++;
+                }
+            }
+        }
+    }
+
+    // on vérifie si la contrainte est respecté
+    int contrainte = game_get_constraint(g,i,j);
+    if (cases_Noires > contrainte) {
+        return ERROR;
+    } else if (cases_Noires == contrainte && cases_Vides == 0) {
+        return SATISFIED;
+    } else {
+        return UNSATISFIED;
+    }
+}
+
 
 int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     if(g==NULL){
