@@ -8,12 +8,12 @@ struct game_s{
     color *colors;
 };
 
-
 game game_new (constraint *constraints, color *colors){
-    struct game_s* newGame=malloc(sizeof(struct game_s));
+    game newGame=malloc(sizeof(game));
 
-    constraint* arrayOfConstraint=malloc(DEFAULT_SIZE*sizeof(constraint));
-    color* arrayOfColor=malloc(DEFAULT_SIZE*sizeof(color));
+    constraint* arrayOfConstraint=malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(constraint));
+    color* arrayOfColor=malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(color));
+
     if(arrayOfConstraint==NULL || arrayOfColor==NULL){
         fprintf(stderr,"erreur d'allocation");
         exit(EXIT_FAILURE);
