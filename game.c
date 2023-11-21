@@ -30,7 +30,27 @@ game game_new (constraint *constraints, color *colors){
     return newGame;
 }
  
-game game_new_empty (void){}
+game game_new_empty (void){
+    game newGame=malloc(sizeof(game));
+
+    constraint* arrayOfConstraint=malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(constraint));
+    color* arrayOfColor=malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(color));
+
+    if(arrayOfConstraint==NULL || arrayOfColor==NULL){
+        fprintf(stderr,"erreur d'allocation");
+        exit(EXIT_FAILURE);
+    }
+    
+    for(int i=0;i<DEFAULT_SIZE*DEFAULT_SIZE;i++){
+        arrayOfColor[i]=EMPTY;
+        arrayOfConstraint[i]=UNCONSTRAINED;
+    }
+    
+    newGame->constraints=arrayOfConstraint;
+    newGame->colors=arrayOfColor;
+
+    return newGame;
+}
  
 game game_copy (cgame g){
     game g2;
