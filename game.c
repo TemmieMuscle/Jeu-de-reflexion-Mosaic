@@ -126,7 +126,29 @@ constraint game_get_constraint (cgame g, uint i, uint j){
     return g->constraints[(i*DEFAULT_SIZE)+j];   
 }
  
-bool game_get_next_square (cgame g, uint i, uint j, direction dir, uint *pi_next, uint *pj_next);
+bool game_get_next_square (cgame g, uint i, uint j, direction dir, uint *pi_next, uint *pj_next) {
+    if (g == NULL || pi_next == NULL || pj_next == NULL) {
+        fprintf(stderr,"arguments invalides");
+        exit(EXIT_FAILURE);
+    }
+    if (dir == UP && i > 0) {
+        *pi_next = i - 1;
+        *pj_next = j;
+    } else if (dir == DOWN && i < DEFAULT_SIZE - 1) {
+        *pi_next = i + 1;
+        *pj_next = j;
+    } else if (dir == LEFT && j > 0) {
+        *pi_next = i;
+        *pj_next = j - 1;
+    } else if (dir == RIGHT && j < DEFAULT_SIZE - 1) {
+        *pi_next = i;
+        *pj_next = j + 1;
+    } else {
+        return false; // Mauvaise valeur de direction
+    }
+    return true;
+}
+
  
 status game_get_status (cgame g, uint i, uint j);
 
