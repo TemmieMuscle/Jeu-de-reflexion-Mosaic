@@ -46,8 +46,9 @@ bool game_equal (cgame g1, cgame g2){}
 void game_delete (game g){}
  
 void game_set_constraint (game g, uint i, uint j, constraint n){
-    g->constraints[i*j]=n;
+    g->constraints[(i*DEFAULT_SIZE)+j]=n;
 }
+
  color game_get_color (cgame g, uint i, uint j){
     if(g==NULL){
         fprintf(stderr,"arguments invalides");
@@ -63,8 +64,6 @@ constraint game_get_constraint (cgame g, uint i, uint j){}
 bool game_get_next_square (cgame g, uint i, uint j, direction dir, uint *pi_next, uint *pj_next){}
  
 status game_get_status (cgame g, uint i, uint j){}
- 
-#define DEFAULT_SIZE 10 // Remplacez cette valeur par votre valeur par défaut
 
 int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     if(g==NULL){
