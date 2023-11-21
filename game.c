@@ -190,12 +190,29 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
 }
 
  
-void game_play_move (game g, uint i, uint j, color c);
+void game_play_move (game g, uint i, uint j, color c){
+    if(g==NULL){
+        fprintf(stderr,"arguments invalides");
+        exit(EXIT_FAILURE);
+    }
+    if(i < DEFAULT_SIZE && j < DEFAULT_SIZE){
+        if(c == BLACK || c == WHITE || c == EMPTY){
+            game_set_color(g,i,j,c);
+        }
+        else{
+            fprintf(stderr,"couleur invalide");
+            exit(EXIT_FAILURE);
+        }
+    }else{
+        fprintf(stderr,"coordonées invalides");
+        exit(EXIT_FAILURE);
+    }
+}
  
 bool game_won (cgame g) {
     for (int i = 0; i < DEFAULT_SIZE; i++) {
         for (int j = 0; j < DEFAULT_SIZE; j++) {
-            if (game_get_color(g,i,j) != WHITE && game_get_color(g,i,j) != BLACK){
+            if (game_get_color(g,i,j) != WHITE && game_get_color(g,i,j) != BLACK){ //Vérification si la case sois bien blanche ou noire
                 return false;
             }
             if (game_get_constraint(g, i, j) == UNCONSTRAINED) {
