@@ -41,7 +41,23 @@ game game_copy (cgame g){
     return g2;
 }
  
-bool game_equal (cgame g1, cgame g2){}
+bool game_equal (cgame g1, cgame g2){
+    if(g1==NULL || g2==NULL){
+        fprintf(stderr,"arguments invalides");
+        exit(EXIT_FAILURE);
+    }
+    for(int i=0;i<DEFAULT_SIZE;i++){
+        for(int j=0;j<DEFAULT_SIZE;j++){
+            if(game_get_color(g1,i,j)!=game_get_color(g2,i,j)){
+                return false;
+            }
+            if(game_get_constraint(g1,i,j)!=game_get_constraint(g2,i,j)){
+                return false;
+            }
+        }
+    }
+    return true;
+}
  
 void game_delete (game g){}
  
@@ -63,7 +79,7 @@ void game_set_color (game g, uint i, uint j, color c){
     }
     g->colors[(i*DEFAULT_SIZE)+j]=c;
 }
- 
+
 constraint game_get_constraint (cgame g, uint i, uint j){}
  
 bool game_get_next_square (cgame g, uint i, uint j, direction dir, uint *pi_next, uint *pj_next){}
