@@ -8,12 +8,12 @@ struct game_s{
     color *colors;
 };
 
-
 game game_new (constraint *constraints, color *colors){
-    struct game_s* newGame=malloc(sizeof(struct game_s));
+    game newGame=malloc(sizeof(game));
 
-    constraint* arrayOfConstraint=malloc(DEFAULT_SIZE*sizeof(constraint));
-    color* arrayOfColor=malloc(DEFAULT_SIZE*sizeof(color));
+    constraint* arrayOfConstraint=malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(constraint));
+    color* arrayOfColor=malloc(DEFAULT_SIZE*DEFAULT_SIZE*sizeof(color));
+
     if(arrayOfConstraint==NULL || arrayOfColor==NULL){
         fprintf(stderr,"erreur d'allocation");
         exit(EXIT_FAILURE);
@@ -63,8 +63,6 @@ constraint game_get_constraint (cgame g, uint i, uint j){}
 bool game_get_next_square (cgame g, uint i, uint j, direction dir, uint *pi_next, uint *pj_next){}
  
 status game_get_status (cgame g, uint i, uint j){}
- 
-#define DEFAULT_SIZE 10 // Remplacez cette valeur par votre valeur par défaut
 
 int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     if(g==NULL){
