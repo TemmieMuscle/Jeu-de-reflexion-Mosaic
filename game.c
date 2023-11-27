@@ -161,10 +161,13 @@ constraint game_get_constraint(cgame g, uint i, uint j) {
   return g->constraints[(i * DEFAULT_SIZE) + j];
 }
 
-bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
-                          uint *pj_next) {
+bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,uint *pj_next) {
   if (g == NULL || pi_next == NULL || pj_next == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
+  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
   if (dir == UP && i > 0) {
