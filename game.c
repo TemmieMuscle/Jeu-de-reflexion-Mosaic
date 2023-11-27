@@ -142,6 +142,10 @@ void game_set_color(game g, uint i, uint j, color c) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
+  if(c!=WHITE && c!=BLACK && c!=EMPTY){
+    fprintf(stderr, "indices 'c' est une mauvaise couleur");
+    exit(EXIT_FAILURE);
+  }
   g->colors[(i * DEFAULT_SIZE) + j] = c;
 }
 
@@ -208,6 +212,14 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     fprintf(stderr, "arguments invalides");
     exit(EXIT_FAILURE);
   }
+  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    exit(EXIT_FAILURE);
+  }
+  if(c!=WHITE && c!=BLACK && c!=EMPTY){
+    fprintf(stderr, "indices 'c' est une mauvaise couleur");
+    exit(EXIT_FAILURE);
+  }
   int count = 0;
   uint size = DEFAULT_SIZE;
 
@@ -263,21 +275,19 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
 }
 
 void game_play_move(game g, uint i, uint j, color c) {
-  if (g == NULL) {
+  if(g == NULL){
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  if (i < DEFAULT_SIZE && j < DEFAULT_SIZE) {
-    if (c == BLACK || c == WHITE || c == EMPTY) {
-      game_set_color(g, i, j, c);
-    } else {
-      fprintf(stderr, "couleur invalide");
-      exit(EXIT_FAILURE);
-    }
-  } else {
-    fprintf(stderr, "coordonées invalides");
+  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
+  if(c!=WHITE && c!=BLACK && c!=EMPTY){
+    fprintf(stderr, "indices 'c' est une mauvaise couleur");
+    exit(EXIT_FAILURE);
+  }
+  game_set_color(g, i, j, c);
 }
 
 bool game_won(cgame g) {
