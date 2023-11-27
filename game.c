@@ -40,7 +40,7 @@ game game_new_empty(void) {
   game newGame = malloc(sizeof(struct game_s));
 
   constraint *arrayOfConstraint =
-      malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(constraint));
+  malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(constraint));
   color *arrayOfColor = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(color));
 
   if (arrayOfConstraint == NULL || arrayOfColor == NULL) {
@@ -126,6 +126,10 @@ color game_get_color(cgame g, uint i, uint j) {
     fprintf(stderr, "arguments invalides");
     exit(EXIT_FAILURE);
   }
+  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    exit(EXIT_FAILURE);
+  }
   return g->colors[(i * DEFAULT_SIZE) + j];
 }
 
@@ -134,12 +138,20 @@ void game_set_color(game g, uint i, uint j, color c) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
+  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    exit(EXIT_FAILURE);
+  }
   g->colors[(i * DEFAULT_SIZE) + j] = c;
 }
 
 constraint game_get_constraint(cgame g, uint i, uint j) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
+  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
   return g->constraints[(i * DEFAULT_SIZE) + j];
@@ -170,8 +182,12 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
 }
 
 status game_get_status(cgame g, uint i, uint j) {
-  if (g == NULL || i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
-    fprintf(stderr, "arguments invalides");
+  if (g == NULL) {
+    fprintf(stderr, "un pointeur en arguments est NULL");
+    exit(EXIT_FAILURE);
+  }
+  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
   constraint comp = game_get_constraint(g, i, j);
