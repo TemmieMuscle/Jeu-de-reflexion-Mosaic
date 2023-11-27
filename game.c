@@ -38,9 +38,12 @@ game game_new(constraint *constraints, color *colors) {
 
 game game_new_empty(void) {
   game newGame = malloc(sizeof(struct game_s));
-
+  if (newGame == NULL) {
+    fprintf(stderr, "erreur d'allocation");
+    exit(EXIT_FAILURE);
+  }
   constraint *arrayOfConstraint =
-  malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(constraint));
+      malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(constraint));
   color *arrayOfColor = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(color));
 
   if (arrayOfConstraint == NULL || arrayOfColor == NULL) {
@@ -60,9 +63,9 @@ game game_new_empty(void) {
 }
 
 game game_copy(cgame g) {
-  if(g==NULL){
+  if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
-    exit(EXIT_FAILURE);  
+    exit(EXIT_FAILURE);
   }
   game g2 = game_new_empty();
   for (int i = 0; i < DEFAULT_SIZE; i++) {
@@ -142,7 +145,7 @@ void game_set_color(game g, uint i, uint j, color c) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
-  if(c!=WHITE && c!=BLACK && c!=EMPTY){
+  if (c != WHITE && c != BLACK && c != EMPTY) {
     fprintf(stderr, "indices 'c' est une mauvaise couleur");
     exit(EXIT_FAILURE);
   }
@@ -161,7 +164,8 @@ constraint game_get_constraint(cgame g, uint i, uint j) {
   return g->constraints[(i * DEFAULT_SIZE) + j];
 }
 
-bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,uint *pj_next) {
+bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
+                          uint *pj_next) {
   if (g == NULL || pi_next == NULL || pj_next == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
@@ -219,7 +223,7 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
-  if(c!=WHITE && c!=BLACK && c!=EMPTY){
+  if (c != WHITE && c != BLACK && c != EMPTY) {
     fprintf(stderr, "indices 'c' est une mauvaise couleur");
     exit(EXIT_FAILURE);
   }
@@ -278,7 +282,7 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
 }
 
 void game_play_move(game g, uint i, uint j, color c) {
-  if(g == NULL){
+  if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
@@ -286,7 +290,7 @@ void game_play_move(game g, uint i, uint j, color c) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
-  if(c!=WHITE && c!=BLACK && c!=EMPTY){
+  if (c != WHITE && c != BLACK && c != EMPTY) {
     fprintf(stderr, "indices 'c' est une mauvaise couleur");
     exit(EXIT_FAILURE);
   }
@@ -294,7 +298,7 @@ void game_play_move(game g, uint i, uint j, color c) {
 }
 
 bool game_won(cgame g) {
-  if(g == NULL){
+  if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
@@ -314,7 +318,7 @@ bool game_won(cgame g) {
 }
 
 void game_restart(game g) {
-  if(g == NULL){
+  if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
