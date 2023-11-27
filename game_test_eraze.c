@@ -30,13 +30,19 @@ bool test_game_play_move(void){
     g=game_default();
     game_play_move(g,1,1,WHITE);
     color temp=game_get_color(g,1,1);
-    assert(temp==WHITE);
+    if(temp!=WHITE){
+        return false;
+    }
     game_play_move(g,2,2,BLACK);
     color temp2=game_get_color(g,2,2);
-    assert(temp2==BLACK);
+    if(temp2!=BLACK){
+        return false;
+    }
     game_play_move(g,3,3,EMPTY);
     color temp3=game_get_color(g,3,3);
-    assert(temp3==EMPTY);
+    if(temp3!=EMPTY){
+        return false;
+    }
     game_delete(g);
     return true;
 }
@@ -60,6 +66,7 @@ bool test_game_get_next_square(void){
     assert(game_get_next_square(g,0,0,UP_RIGHT,&pi_next,&pj_next)==false );
     assert(game_get_next_square(g,0,0,DOWN_LEFT,&pi_next,&pj_next)==false );
     assert(game_get_next_square(g,0,0,LEFT,&pi_next,&pj_next)==false );
+    if(pi_next==pj_next){}
     game_delete(g);
     return true;
 }
@@ -67,19 +74,21 @@ bool test_game_get_next_square(void){
 bool test_game_set_color(void){
     game g;
     g=game_default();
-
     game_set_color(g,1,1,WHITE);
     color temp=game_get_color(g,1,1);
-    assert(temp==WHITE);
-
+    if(temp!=WHITE){
+        return false;
+    }
     game_set_color(g,2,2,BLACK);
     color temp2=game_get_color(g,2,2);
-    assert(temp2==BLACK);
-
+    if(temp2!=BLACK){
+        return false;
+    }
     game_set_color(g,3,3,EMPTY);
     color temp3=game_get_color(g,3,3);
-    assert(temp3==EMPTY);
-        
+    if(temp3!=EMPTY){
+        return false;
+    }
     game_delete(g);
     return true;
 }
