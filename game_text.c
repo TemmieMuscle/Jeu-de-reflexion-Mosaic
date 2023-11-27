@@ -40,18 +40,18 @@ int main(void) {
     printf("\n");
 
     if (userInput == 'h' || userInput == 'H') {
-      printf("action : help");
+      printf("action : help\n");
       print_help();
     } else if (userInput == 'r' || userInput == 'R') {
-      printf("action : restart");
+      printf("action : restart\n");
       game_restart(g);
     } else if (userInput == 'w' || userInput == 'W') {
       scanf("%d %d", &i, &j);
       if (i > 4 || i < 0 || j < 0 || j > 4) {
-        printf("action out of the grid - ERROR");
+        printf("action out of the grid - ERROR\n");
         return EXIT_SUCCESS;
       }
-      printf("action: play move 'w' in square (%d,%d)", i, j);
+      printf("action: play move 'w' in square (%d,%d)\n", i, j);
       game_play_move(g, i, j, WHITE);
     } else if (userInput == 'b' || userInput == 'B') {
       scanf("%d %d", &i, &j);
@@ -59,15 +59,15 @@ int main(void) {
         printf("action out of the grid - ERROR\n");
         return EXIT_SUCCESS;
       }
-      printf("action: play move 'b' in square (%d,%d)", i, j);
+      printf("action: play move 'b' in square (%d,%d)\n", i, j);
       game_play_move(g, i, j, BLACK);
     } else if (userInput == 'e' || userInput == 'E') {
       scanf("%d %d", &i, &j);
       if (i > 4 || i < 0 || j < 0 || j > 4) {
-        printf("action out of the grid - ERROR");
+        printf("action out of the grid - ERROR\n");
         return EXIT_SUCCESS;
       }
-      printf("action: play move 'e' in square (%d,%d)", i, j);
+      printf("action: play move 'e' in square (%d,%d)\n", i, j);
       game_play_move(g, i, j, EMPTY);
     } else if (userInput == 'q' || userInput == 'Q') {
       printf("What a shame, you gave up :-(\n");

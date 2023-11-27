@@ -1,9 +1,55 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 
 #include "game.h"
 
-void game_print(cgame g) {}
+void game_print(cgame g) {
+    if (g == NULL) {
+        fprintf(stderr, "Mauvais argument\n");
+        return;
+    }
+
+    for (int i = 0; i < DEFAULT_SIZE; i++) {
+        printf("  %d", i);
+    }
+    printf("\n ");
+
+    for (int i = 0; i < DEFAULT_SIZE * 3 + 1; i++) {
+        printf("-");
+    }
+    printf("\n");
+
+    for (int i = 0; i < DEFAULT_SIZE; i++) {
+        printf("%d|", i);
+        for (int j = 0; j < DEFAULT_SIZE; j++) {
+            int val = game_get_constraint(g, i, j);
+
+            if (val != -1) {
+                printf("%d", val);
+            } else {
+                printf(" ");
+            }
+
+            color c = game_get_color(g, i, j);
+            if (c == BLACK) {
+                printf("\x1b[30;47m \x1b[0m|");
+            } else if (c == WHITE) {
+                printf("\x1b[37;40m \x1b[0m|");
+            } else {
+                printf(" |");
+            }
+        }
+        printf("\n ");
+
+        for (int k = 0; k < DEFAULT_SIZE * 3 + 1; k++) {
+            printf("-");
+        }
+        printf("\n");
+    }
+}
+
+
 
 game game_default(void) {
   constraint constraints[25] = {0,
