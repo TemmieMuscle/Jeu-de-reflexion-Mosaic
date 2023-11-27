@@ -60,6 +60,10 @@ game game_new_empty(void) {
 }
 
 game game_copy(cgame g) {
+  if(g==NULL){
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);  
+  }
   game g2 = game_new_empty();
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
@@ -127,7 +131,7 @@ color game_get_color(cgame g, uint i, uint j) {
 
 void game_set_color(game g, uint i, uint j, color c) {
   if (g == NULL) {
-    fprintf(stderr, "arguments invalides");
+    fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
   g->colors[(i * DEFAULT_SIZE) + j] = c;
@@ -135,7 +139,7 @@ void game_set_color(game g, uint i, uint j, color c) {
 
 constraint game_get_constraint(cgame g, uint i, uint j) {
   if (g == NULL) {
-    fprintf(stderr, "arguments invalides");
+    fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
   return g->constraints[(i * DEFAULT_SIZE) + j];
@@ -144,7 +148,7 @@ constraint game_get_constraint(cgame g, uint i, uint j) {
 bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
                           uint *pj_next) {
   if (g == NULL || pi_next == NULL || pj_next == NULL) {
-    fprintf(stderr, "arguments invalides");
+    fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
   if (dir == UP && i > 0) {
@@ -244,7 +248,7 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
 
 void game_play_move(game g, uint i, uint j, color c) {
   if (g == NULL) {
-    fprintf(stderr, "arguments invalides");
+    fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
   if (i < DEFAULT_SIZE && j < DEFAULT_SIZE) {
@@ -261,6 +265,10 @@ void game_play_move(game g, uint i, uint j, color c) {
 }
 
 bool game_won(cgame g) {
+  if(g == NULL){
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_get_color(g, i, j) == EMPTY) {
@@ -277,6 +285,10 @@ bool game_won(cgame g) {
 }
 
 void game_restart(game g) {
+  if(g == NULL){
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
   for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE; i++) {
     g->colors[i] = EMPTY;
   }
