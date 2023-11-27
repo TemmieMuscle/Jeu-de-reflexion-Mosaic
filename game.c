@@ -14,30 +14,14 @@ game game_new(constraint *constraints, color *colors) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  game newGame = malloc(sizeof(struct game_s));
+  game newGame = game_new_empty();
 
-  if(newGame==NULL){
-    fprintf(stderr, "erreur d'allocation");
-    exit(EXIT_FAILURE);
+  for (int x = 0, i = 0; x < DEFAULT_SIZE; x++) {
+    for (int y = 0; y < DEFAULT_SIZE; y++, i++) {
+      game_set_color(newGame, x, y, colors[i]);
+      game_set_constraint(newGame, x, y, constraints[i]);
+    }
   }
-
-  constraint *arrayOfConstraint =
-      malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(constraint));
-  color *arrayOfColor = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(color));
-
-  if (arrayOfConstraint == NULL || arrayOfColor == NULL) {
-    fprintf(stderr, "erreur d'allocation");
-    exit(EXIT_FAILURE);
-  }
-
-  for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE; i++) {
-    arrayOfColor[i] = colors[i];
-    arrayOfConstraint[i] = constraints[i];
-  }
-
-  newGame->constraints = arrayOfConstraint;
-  newGame->colors = arrayOfColor;
-
   return newGame;
 }
 
@@ -72,13 +56,8 @@ game game_copy(cgame g) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  game g2 = game_new_empty();
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
-      game_set_color(g2, i, j, game_get_color(g, i, j));
-      game_set_constraint(g2, i, j, game_get_constraint(g, i, j));
-    }
-  }
+  game g2 = game_new(g->constraints, g->colors);
+
   return g2;
 }
 
@@ -118,7 +97,7 @@ void game_set_constraint(game g, uint i, uint j, constraint n) {
     fprintf(stderr, "arguments invalides");
     exit(EXIT_FAILURE);
   }
-  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+  if (i > DEFAULT_SIZE || j > DEFAULT_SIZE) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
@@ -134,7 +113,7 @@ color game_get_color(cgame g, uint i, uint j) {
     fprintf(stderr, "arguments invalides");
     exit(EXIT_FAILURE);
   }
-  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+  if (i > DEFAULT_SIZE || j > DEFAULT_SIZE) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
@@ -146,7 +125,7 @@ void game_set_color(game g, uint i, uint j, color c) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+  if (i > DEFAULT_SIZE || j > DEFAULT_SIZE) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
@@ -162,7 +141,7 @@ constraint game_get_constraint(cgame g, uint i, uint j) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+  if (i > DEFAULT_SIZE || j > DEFAULT_SIZE) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
@@ -175,7 +154,7 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+  if (i > DEFAULT_SIZE || j > DEFAULT_SIZE) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
@@ -202,7 +181,7 @@ status game_get_status(cgame g, uint i, uint j) {
     fprintf(stderr, "un pointeur en arguments est NULL");
     exit(EXIT_FAILURE);
   }
-  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+  if (i > DEFAULT_SIZE || j > DEFAULT_SIZE) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
@@ -224,7 +203,7 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     fprintf(stderr, "arguments invalides");
     exit(EXIT_FAILURE);
   }
-  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+  if (i > DEFAULT_SIZE || j > DEFAULT_SIZE) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
@@ -291,7 +270,7 @@ void game_play_move(game g, uint i, uint j, color c) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+  if (i > DEFAULT_SIZE || j > DEFAULT_SIZE) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
