@@ -10,6 +10,10 @@ struct game_s {
 };
 
 game game_new(constraint *constraints, color *colors) {
+  if (constraints == NULL || colors == NULL) {
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
   game newGame = malloc(sizeof(struct game_s));
 
   constraint *arrayOfConstraint =
