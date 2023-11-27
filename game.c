@@ -106,7 +106,7 @@ void game_set_constraint(game g, uint i, uint j, constraint n) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
-  if (n<-1 || n>9) {
+  if (n < -1 || n > 9) {
     fprintf(stderr, "contrainte n mal réglée");
     exit(EXIT_FAILURE);
   }
@@ -259,11 +259,11 @@ void game_play_move(game g, uint i, uint j, color c) {
 bool game_won(cgame g) {
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      if (game_get_color(g, i, j)==EMPTY) {
+      if (game_get_color(g, i, j) == EMPTY) {
         return false;
       }
-      if(game_get_constraint(g,i,j)!=-1){
-        if(game_get_status(g, i, j) != SATISFIED){
+      if (game_get_constraint(g, i, j) != -1) {
+        if (game_get_status(g, i, j) != SATISFIED) {
           return false;
         }
       }
