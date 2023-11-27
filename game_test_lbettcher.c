@@ -147,7 +147,7 @@ bool test_game_set_constraint() {
   constraint c8 = game_get_constraint(g, 3, 3);
   constraint c9 = game_get_constraint(g, 1, 2);
 
-  if (c1 != 0 || c2 != 3 || c3 != 5 || c4 != 4 || c5 != 1 || c6 != 6 ||
+  if (c1 != 0 || c2 != 3 || c3 != 5 || c4 != 4 || c5 != -1 || c6 != 6 ||
       c7 != 6 || c8 != 3 || c9 != -1) {
     return false;
   }

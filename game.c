@@ -102,6 +102,14 @@ void game_set_constraint(game g, uint i, uint j, constraint n) {
     fprintf(stderr, "arguments invalides");
     exit(EXIT_FAILURE);
   }
+  if (i >= DEFAULT_SIZE || j >= DEFAULT_SIZE) {
+    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    exit(EXIT_FAILURE);
+  }
+  if (n<-1 || n>9) {
+    fprintf(stderr, "contrainte n mal réglée");
+    exit(EXIT_FAILURE);
+  }
   g->constraints[(i * DEFAULT_SIZE) + j] = n;
 }
 
