@@ -41,18 +41,18 @@ game game_new_empty(void) {
     exit(EXIT_FAILURE);
   }
 
-  if(arrayOfColor == NULL){
+  if (arrayOfColor == NULL) {
     free(newGame);
     free(arrayOfConstraint);
     fprintf(stderr, "erreur d'allocation");
-    exit(EXIT_FAILURE);   
+    exit(EXIT_FAILURE);
   }
 
-  if(arrayOfConstraint == NULL){
+  if (arrayOfConstraint == NULL) {
     free(newGame);
     free(arrayOfColor);
     fprintf(stderr, "erreur d'allocation");
-    exit(EXIT_FAILURE);   
+    exit(EXIT_FAILURE);
   }
 
   for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE; i++) {
