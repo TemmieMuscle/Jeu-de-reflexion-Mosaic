@@ -19,21 +19,23 @@ bool test_game_won(){}
 */
 
 bool test_game_new_empty() {
-    game g = game_new_empty();
-    if (g == NULL) {
-        return false;;
-    }
+  game g = game_new_empty();
+  if (g == NULL) {
+    return false;
+    ;
+  }
 
-    for (int x = 0; x < DEFAULT_SIZE; x++) {
-        for (int y = 0; y < DEFAULT_SIZE; y++) {
-            if (game_get_color(g, x, y) != EMPTY || game_get_constraint(g, x, y) != UNCONSTRAINED) {
-                game_delete(g);
-                return false;
-            }
-        }
+  for (int x = 0; x < DEFAULT_SIZE; x++) {
+    for (int y = 0; y < DEFAULT_SIZE; y++) {
+      if (game_get_color(g, x, y) != EMPTY ||
+          game_get_constraint(g, x, y) != UNCONSTRAINED) {
+        game_delete(g);
+        return false;
+      }
     }
-    game_delete(g);
-    return true;
+  }
+  game_delete(g);
+  return true;
 }
 
 bool test_game_default() {

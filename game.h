@@ -21,8 +21,7 @@ typedef unsigned int uint;
 #define DEFAULT_SIZE 5
 
 /** square colors */
-typedef enum
-{
+typedef enum {
   EMPTY, /**< empty square */
   WHITE, /**< white square */
   BLACK  /**< blacksquare */
@@ -39,8 +38,7 @@ typedef enum
  * normally with this enumeration type. For example, `constraint n = 3` is
  * correct.
  **/
-typedef enum
-{
+typedef enum {
   UNCONSTRAINED = -1,  /**< unconstrained square */
   MIN_CONSTRAINT = -1, /**< minimum square constraint */
   MAX_CONSTRAINT = 9   /**< maximum square constraint */
@@ -58,12 +56,11 @@ typedef enum
  * neighborhood. Finally, the status UNSATISFIED indicates that the numerical
  * constraint has not yet been satisfied, but may still be. In this case, there
  * are still EMPTY squares in the neighborhood, but there are no obvious errors.
- * 
+ *
  * @warning All theses statuses are mutually exclusive, i.e. a square cannot be
  * both ERROR and UNSATISFIED.
-**/
-typedef enum
-{
+ **/
+typedef enum {
   ERROR,       /**< error status */
   UNSATISFIED, /**< unsatisfied status */
   SATISFIED    /**< satisfied status */
@@ -73,8 +70,7 @@ typedef enum
  * @brief All possible directions in the game grid to explore the neighbourhood
  * of a given square.
  **/
-typedef enum
-{
+typedef enum {
   HERE,
   UP,
   DOWN,
@@ -101,8 +97,8 @@ typedef const struct game_s *cgame;
 /**
  * @brief Creates a new game with default size and initializes it.
  *
- * @param constraints an array describing the initial constraint of each square using
- * row-major storage (of size DEFAULT_SIZE squared)
+ * @param constraints an array describing the initial constraint of each square
+ *using row-major storage (of size DEFAULT_SIZE squared)
  * @param colors an array describing the initial color of each square using
  * row-major storage  (of size DEFAULT_SIZE squared) or NULL to set all colors
  * as EMPTY
@@ -219,7 +215,8 @@ color game_get_color(cgame g, uint i, uint j);
  * @pre @p j < game width
  * @return true if the next square is inside the grid, false otherwise
  */
-bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next, uint *pj_next);
+bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
+                          uint *pj_next);
 
 /**
  * @brief Gets the square status.
@@ -285,4 +282,4 @@ bool game_won(cgame g);
  **/
 void game_restart(game g);
 
-#endif // __GAME_H__
+#endif  // __GAME_H__

@@ -9,25 +9,26 @@ struct game_s {
   color *colors;
 };
 
-game game_new (constraint *constraints, color *colors) {
-  if (constraints == NULL || colors == NULL) {
+game game_new(constraint *constraints, color *colors) {
+  if (constraints == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
   game newGame = game_new_empty();
-  if (newGame == NULL || newGame->constraints == NULL ||  newGame->colors == NULL) {
+  if (newGame == NULL || newGame->constraints == NULL ||
+      newGame->colors == NULL) {
     fprintf(stderr, "erreur d'allocation");
     game_delete(newGame);
     exit(EXIT_FAILURE);
   }
-  for (int x = 0, i = 0; x < DEFAULT_SIZE; x++) {
-    for (int y = 0; y < DEFAULT_SIZE; y++, i++) {
-      game_set_color(newGame, x, y, colors[i]);
-      game_set_constraint(newGame, x, y, constraints[i]);
+  for (unsigned i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE; i++) {
+    if (colors != NULL) {
+      newGame->colors[i] = colors[i];
     }
+    newGame->constraints[i] = constraints[i];
   }
   return newGame;
-}
+};
 
 game game_new_empty(void) {
   game newGame = malloc(sizeof(struct game_s));
@@ -50,10 +51,8 @@ game game_new_empty(void) {
     arrayOfColor[i] = EMPTY;
     arrayOfConstraint[i] = UNCONSTRAINED;
   }
-
   newGame->constraints = arrayOfConstraint;
   newGame->colors = arrayOfColor;
-
   return newGame;
 }
 
@@ -86,26 +85,16 @@ bool game_equal(cgame g1, cgame g2) {
 }
 
 void game_delete(game g) {
-    if (g == NULL) {
-        return;
-    }
+  if (g != NULL) {
     free(g->constraints);
     free(g->colors);
     free(g);
+  }
 }
 
-
 void game_set_constraint(game g, uint i, uint j, constraint n) {
-  if (g == NULL) {
-    fprintf(stderr, "arguments invalides");
-    exit(EXIT_FAILURE);
-  }
-  if (i > DEFAULT_SIZE || j > DEFAULT_SIZE) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites");
-    exit(EXIT_FAILURE);
-  }
-  if (n < -1 || n > 9) {
-    fprintf(stderr, "contrainte n mal réglée");
+  if (g == NULL || i > DEFAULT_SIZE || j > DEFAULT_SIZE || n < -1 || n > 9) {
+    fprintf(stderr, "Paramètres invalides pour game_set_constraint\n");
     exit(EXIT_FAILURE);
   }
   g->constraints[(i * DEFAULT_SIZE) + j] = n;
