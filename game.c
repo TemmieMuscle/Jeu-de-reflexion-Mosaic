@@ -15,9 +15,10 @@ game game_new(constraint *constraints, color *colors) {
     exit(EXIT_FAILURE);
   }
   game newGame = game_new_empty();
-  if (newGame == NULL || newGame->constraints == NULL || newGame->colors == NULL) {
+  if (newGame == NULL || newGame->constraints == NULL ||
+      newGame->colors == NULL) {
     fprintf(stderr, "erreur d'allocation");
-    if(newGame != NULL) {
+    if (newGame != NULL) {
       game_delete(newGame);
     }
     exit(EXIT_FAILURE);
@@ -42,10 +43,18 @@ game game_new_empty(void) {
   color *arrayOfColor = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(color));
 
   if (arrayOfConstraint == NULL || arrayOfColor == NULL) {
-    game_delete(newGame);
+    if (arrayOfConstraint != NULL) {
+      free(arrayOfConstraint);
+    }
+    if (arrayOfColor != NULL) {
+      free(arrayOfColor);
+    }
+    free(newGame);
+    
     fprintf(stderr, "erreur d'allocation");
     exit(EXIT_FAILURE);
   }
+  
   for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE; i++) {
     arrayOfColor[i] = EMPTY;
     arrayOfConstraint[i] = UNCONSTRAINED;
@@ -56,6 +65,7 @@ game game_new_empty(void) {
 
   return newGame;
 }
+
 
 game game_copy(cgame g) {
   if (g == NULL) {
