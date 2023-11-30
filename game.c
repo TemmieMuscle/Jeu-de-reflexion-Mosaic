@@ -9,18 +9,15 @@ struct game_s {
   color *colors;
 };
 
-game game_new(constraint *constraints, color *colors) {
+game game_new (constraint *constraints, color *colors) {
   if (constraints == NULL || colors == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
   game newGame = game_new_empty();
-  if (newGame == NULL || newGame->constraints == NULL ||
-      newGame->colors == NULL) {
+  if (newGame == NULL || newGame->constraints == NULL ||  newGame->colors == NULL) {
     fprintf(stderr, "erreur d'allocation");
-    if (newGame != NULL) {
-      game_delete(newGame);
-    }
+    game_delete(newGame);
     exit(EXIT_FAILURE);
   }
   for (int x = 0, i = 0; x < DEFAULT_SIZE; x++) {
@@ -43,18 +40,12 @@ game game_new_empty(void) {
   color *arrayOfColor = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(color));
 
   if (arrayOfConstraint == NULL || arrayOfColor == NULL) {
-    if (arrayOfConstraint != NULL) {
-      free(arrayOfConstraint);
-    }
-    if (arrayOfColor != NULL) {
-      free(arrayOfColor);
-    }
     free(newGame);
-    
+    free(arrayOfColor);
+    free(arrayOfConstraint);
     fprintf(stderr, "erreur d'allocation");
     exit(EXIT_FAILURE);
   }
-  
   for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE; i++) {
     arrayOfColor[i] = EMPTY;
     arrayOfConstraint[i] = UNCONSTRAINED;
@@ -65,7 +56,6 @@ game game_new_empty(void) {
 
   return newGame;
 }
-
 
 game game_copy(cgame g) {
   if (g == NULL) {
@@ -96,17 +86,14 @@ bool game_equal(cgame g1, cgame g2) {
 }
 
 void game_delete(game g) {
-  if (g == NULL) {
-    return;
-  }
-  if (g->constraints != NULL) {
+    if (g == NULL) {
+        return;
+    }
     free(g->constraints);
-  }
-  if (g->colors != NULL) {
     free(g->colors);
-  }
-  free(g);
+    free(g);
 }
+
 
 void game_set_constraint(game g, uint i, uint j, constraint n) {
   if (g == NULL) {
