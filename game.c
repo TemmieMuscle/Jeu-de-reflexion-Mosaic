@@ -56,7 +56,6 @@ game game_new_empty(void) {
   return newGame;
 }
 
-
 game game_copy(cgame g) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
