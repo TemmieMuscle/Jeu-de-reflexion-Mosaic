@@ -8,7 +8,7 @@ struct game_s {
   constraint *constraints;
   color *colors;
 };
-
+/*
 game game_new(constraint *constraints, color *colors) {
   if (constraints == NULL || colors == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
@@ -29,6 +29,18 @@ game game_new(constraint *constraints, color *colors) {
   }
   return newGame;
 }
+*/
+
+game game_new(constraint *constraints, color *colors){
+  game g = game_new_empty();
+  for (unsigned i=0; i<DEFAULT_SIZE*DEFAULT_SIZE; i++){
+    if (colors!=NULL){
+      g->colors[i]=colors[i];
+    }
+    g->constraints[i]=constraints[i];
+  }
+  return g;
+};
 
 game game_new_empty(void) {
   game newGame = malloc(sizeof(struct game_s));
