@@ -15,7 +15,10 @@ game game_new(constraint *constraints, color *colors) {
     exit(EXIT_FAILURE);
   }
   game newGame = game_new_empty();
-
+  if(newGame==NULL){
+    fprintf(stderr, "erreur d'allocation");
+    exit(EXIT_FAILURE);
+  }
   for (int x = 0, i = 0; x < DEFAULT_SIZE; x++) {
     for (int y = 0; y < DEFAULT_SIZE; y++, i++) {
       game_set_color(newGame, x, y, colors[i]);
