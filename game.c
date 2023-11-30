@@ -35,26 +35,13 @@ game game_new_empty(void) {
       malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(constraint));
   color *arrayOfColor = malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(color));
 
-  if (arrayOfConstraint == NULL && arrayOfColor == NULL) {
+  if (arrayOfConstraint == NULL || arrayOfColor == NULL) {
     free(newGame);
-    fprintf(stderr, "erreur d'allocation");
-    exit(EXIT_FAILURE);
-  }
-
-  if (arrayOfColor == NULL) {
-    free(newGame);
+    free(arrayOfColor);
     free(arrayOfConstraint);
     fprintf(stderr, "erreur d'allocation");
     exit(EXIT_FAILURE);
   }
-
-  if (arrayOfConstraint == NULL) {
-    free(newGame);
-    free(arrayOfColor);
-    fprintf(stderr, "erreur d'allocation");
-    exit(EXIT_FAILURE);
-  }
-
   for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE; i++) {
     arrayOfColor[i] = EMPTY;
     arrayOfConstraint[i] = UNCONSTRAINED;
@@ -233,45 +220,34 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
   if (game_get_color(g, i, j) == c) {
     count++;
   }
-
   // Vérification de la case au-dessus de (i, j)
   if (i > 0 && game_get_color(g, i - 1, j) == c) {
     count++;
   }
-
   // Vérification de la case à gauche de (i, j)
   if (j > 0 && game_get_color(g, i, j - 1) == c) {
     count++;
   }
-
   // Vérification de la case en-dessous de (i, j)
   if (i < size - 1 && game_get_color(g, i + 1, j) == c) {
     count++;
   }
-
   // Vérification de la case à droite de (i, j)
   if (j < size - 1 && game_get_color(g, i, j + 1) == c) {
     count++;
   }
-
-  // Vérifications des cases en diagonale supérieure gauche, supérieure droite,
-  // inférieure gauche et inférieure droite
-
   // Diagonale supérieure gauche
   if (i > 0 && j > 0 && game_get_color(g, i - 1, j - 1) == c) {
     count++;
   }
-
   // Diagonale supérieure droite
   if (i > 0 && j < size - 1 && game_get_color(g, i - 1, j + 1) == c) {
     count++;
   }
-
   // Diagonale inférieure gauche
   if (i < size - 1 && j > 0 && game_get_color(g, i + 1, j - 1) == c) {
     count++;
   }
-
   // Diagonale inférieure droite
   if (i < size - 1 && j < size - 1 && game_get_color(g, i + 1, j + 1) == c) {
     count++;
