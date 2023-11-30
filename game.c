@@ -86,17 +86,14 @@ bool game_equal(cgame g1, cgame g2) {
 }
 
 void game_delete(game g) {
-  if (g == NULL) {
-    return;
-  }
-  if (g->constraints != NULL) {
+    if (g == NULL) {
+        return;
+    }
     free(g->constraints);
-  }
-  if (g->colors != NULL) {
     free(g->colors);
-  }
-  free(g);
+    free(g);
 }
+
 
 void game_set_constraint(game g, uint i, uint j, constraint n) {
   if (g == NULL) {
