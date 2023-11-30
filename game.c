@@ -11,7 +11,7 @@ struct game_s {
 
 
 game game_new(constraint *constraints, color *colors){  
-  if (colors == NULL) {
+  if (constraints == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
