@@ -32,6 +32,10 @@ game game_new(constraint *constraints, color *colors) {
 */
 
 game game_new(constraint *constraints, color *colors){  
+  if (constraints == NULL || colors == NULL) {
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
   game g = game_new_empty();
   for (unsigned i=0; i<DEFAULT_SIZE*DEFAULT_SIZE; i++){
     if (colors!=NULL){
