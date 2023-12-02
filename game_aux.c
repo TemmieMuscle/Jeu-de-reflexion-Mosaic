@@ -10,6 +10,10 @@ void game_print(cgame g) {
     return;
   }
 
+  char* wtab[] = {"🄋", "➀", "➁", "➂", "➃", "➄", "➅", "➆", "➇", "➈"};
+  char* btab[] = {"🄌", "➊", "➋", "➌", "➍", "➎", "➏", "➐", "➑", "➒"};
+  char* squares[] = {"□","■"};
+
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     printf("  %d", i);
   }
@@ -26,21 +30,30 @@ void game_print(cgame g) {
       int val = game_get_constraint(g, i, j);
 
       if (val != -1) {
-        printf("%d", val);
+        color c = game_get_color(g, i, j);
+        if (c == BLACK) {
+          printf("%s |", btab[val]);
+        } else if (c == WHITE) {
+          printf("%s |", wtab[val]);
+        } else { 
+          printf("%d |", val);
+        }
       } else {
-        printf(" ");
-      }
+        color c = game_get_color(g, i, j);
+        if(c==WHITE){
+          printf("%s |", squares[0]);
+        }
+        else if(c==BLACK){
+          printf("%s |", squares[1]);
+        }
+        else { 
+          printf("  |");
+        }
 
-      color c = game_get_color(g, i, j);
-      if (c == BLACK) {
-        printf("\x1b[30;47m \x1b[0m|");
-      } else if (c == WHITE) {
-        printf("\x1b[37;40m \x1b[0m|");
-      } else {
-        printf(" |");
       }
     }
     printf("\n ");
+
 
     for (int k = 0; k < DEFAULT_SIZE * 3 + 1; k++) {
       printf("-");
