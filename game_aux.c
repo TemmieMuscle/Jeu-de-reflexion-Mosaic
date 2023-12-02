@@ -12,7 +12,7 @@ void game_print(cgame g) {
 
   char* wtab[] = {"🄋", "➀", "➁", "➂", "➃", "➄", "➅", "➆", "➇", "➈"};
   char* btab[] = {"🄌", "➊", "➋", "➌", "➍", "➎", "➏", "➐", "➑", "➒"};
-  char* squares[] = {"□","■"};
+  char* squares[] = {"□", "■"};
 
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     printf("  %d", i);
@@ -35,25 +35,21 @@ void game_print(cgame g) {
           printf("%s |", btab[val]);
         } else if (c == WHITE) {
           printf("%s |", wtab[val]);
-        } else { 
+        } else {
           printf("%d |", val);
         }
       } else {
         color c = game_get_color(g, i, j);
-        if(c==WHITE){
+        if (c == WHITE) {
           printf("%s |", squares[0]);
-        }
-        else if(c==BLACK){
+        } else if (c == BLACK) {
           printf("%s |", squares[1]);
-        }
-        else { 
+        } else {
           printf("  |");
         }
-
       }
     }
     printf("\n ");
-
 
     for (int k = 0; k < DEFAULT_SIZE * 3 + 1; k++) {
       printf("-");
