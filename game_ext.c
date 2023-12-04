@@ -1,0 +1,30 @@
+#include "game_ext.h"
+#include "game_struct.h"
+
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+
+game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints, color *colors, bool wrapping,
+                  neighbourhood neigh);
+
+game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping, neighbourhood neigh);
+
+
+uint game_nb_rows(cgame g);
+
+
+uint game_nb_cols(cgame g);
+
+
+bool game_is_wrapping(cgame g);
+
+
+neighbourhood game_get_neighourhood(cgame g);
+
+
+void game_undo(game g);
+
+
+void game_redo(game g);
