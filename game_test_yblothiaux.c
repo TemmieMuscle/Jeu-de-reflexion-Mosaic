@@ -5,6 +5,8 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "game_struct.h"
+
 
 bool test_dummy(void) { return true; }
 

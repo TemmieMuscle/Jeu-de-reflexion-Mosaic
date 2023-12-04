@@ -9,6 +9,7 @@
 #define __GAME_H__
 
 #include <stdbool.h>
+#include "game_struct.h"
 
 /**
  * @brief Standard unsigned integer type.
@@ -82,17 +83,7 @@ typedef enum {
   DOWN_RIGHT
 } direction;
 
-/**
- * @brief The structure pointer that stores the game state.
- **/
-typedef struct game_s *game;
 
-/**
- * @brief The structure constant pointer that stores the game state.
- * @details That means that it is not possible to modify the game using this
- * pointer.
- **/
-typedef const struct game_s *cgame;
 
 /**
  * @brief Creates a new game with default size and initializes it.
@@ -117,7 +108,7 @@ game game_new(constraint *constraints, color *colors);
  **/
 game game_new_empty(void);
 
-/**
+/**game_s
  * @brief Duplicates a game.
  *
  * @param g the game to copy

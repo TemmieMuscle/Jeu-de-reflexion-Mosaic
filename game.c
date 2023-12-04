@@ -1,4 +1,5 @@
 #include "game.h"
+#include "game_struct.h"
 
 #include <stdbool.h>
 #include <stdio.h>
@@ -32,8 +33,7 @@ game game_new(constraint *constraints, color *colors) {
 
 game game_new_empty(void) {
   game newGame = malloc(sizeof(struct game_s));
-  if (newGame == NULL || newGame->colors == NULL ||
-      newGame->constraints == NULL) {
+  if (newGame == NULL) {
     fprintf(stderr, "erreur d'allocation");
     exit(EXIT_FAILURE);
   }
