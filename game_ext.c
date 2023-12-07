@@ -21,10 +21,20 @@ uint game_nb_cols(cgame g);
 bool game_is_wrapping(cgame g);
 
 
-neighbourhood game_get_neighourhood(cgame g);
+neighbourhood game_get_neighbourhood(cgame g);
 
 
-void game_undo(game g);
+void game_undo(game g){
+    if(g->undo!=NULL){
+        g->redo=g;
+        g=game_copy(g->undo);
+    }
+}
 
 
-void game_redo(game g);
+void game_redo(game g){
+    if(g->redo!=NULL){
+        g->undo=g;
+        g=game_copy(g->redo);
+    }
+}

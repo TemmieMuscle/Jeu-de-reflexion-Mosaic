@@ -8,6 +8,8 @@
 struct game_s {
   constraint *constraints;
   color *colors;
+  game *undo;
+  game *redo;
 };
 
 game game_new(constraint *constraints, color *colors) {
