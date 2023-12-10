@@ -8,7 +8,6 @@
 #include "game_aux.h"
 #include "game_struct.h"
 
-
 bool test_dummy(void) { return true; }
 
 bool test_dummy2(void) { return true; }

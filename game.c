@@ -179,6 +179,9 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
              j < DEFAULT_SIZE - 1) {
     *pi_next = i + 1;
     *pj_next = j + 1;
+  } else if (dir == HERE) {
+    *pi_next = i;
+    *pj_next = j;
   } else {
     return false;
   }
