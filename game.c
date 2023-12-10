@@ -180,11 +180,18 @@ status game_get_status(cgame g, uint i, uint j) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
-  constraint comp = game_get_constraint(g, i, j);
   int valueW = game_nb_neighbors(g, i, j, WHITE);
   int valueB = game_nb_neighbors(g, i, j, BLACK);
   int valueE = game_nb_neighbors(g, i, j, EMPTY);
-  if (valueB > comp && valueW > comp) {
+  constraint comp = game_get_constraint(g, i, j);
+  if (comp == -1){
+    if (valueE == 0){
+      return SATISFIED;
+    }
+    return UNSATISFIED;
+  }
+  int contrainte_b = (valueB + valueE +valueW) - comp;
+  if (valueB > comp || valueW > contrainte_b) {
     return ERROR;
   }
   if (valueB == comp && valueE == 0) {
