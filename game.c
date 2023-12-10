@@ -1,9 +1,10 @@
 #include "game.h"
-#include "game_struct.h"
 
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+
+#include "game_struct.h"
 
 struct game_s {
   constraint *constraints;
@@ -165,8 +166,21 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
   } else if (dir == RIGHT && j < DEFAULT_SIZE - 1) {
     *pi_next = i;
     *pj_next = j + 1;
+  } else if (dir == UP_LEFT && i > 0 && j > 0) {
+    *pi_next = i - 1;
+    *pj_next = j - 1;
+  } else if (dir == UP_RIGHT && i > 0 && j < DEFAULT_SIZE - 1) {
+    *pi_next = i - 1;
+    *pj_next = j + 1;
+  } else if (dir == DOWN_LEFT && i < DEFAULT_SIZE - 1 && j > 0) {
+    *pi_next = i + 1;
+    *pj_next = j - 1;
+  } else if (dir == DOWN_RIGHT && i < DEFAULT_SIZE - 1 &&
+             j < DEFAULT_SIZE - 1) {
+    *pi_next = i + 1;
+    *pj_next = j + 1;
   } else {
-    return false;  // Mauvaise valeur de direction
+    return false;
   }
   return true;
 }
@@ -184,13 +198,13 @@ status game_get_status(cgame g, uint i, uint j) {
   int valueB = game_nb_neighbors(g, i, j, BLACK);
   int valueE = game_nb_neighbors(g, i, j, EMPTY);
   constraint comp = game_get_constraint(g, i, j);
-  if (comp == -1){
-    if (valueE == 0){
+  if (comp == -1) {
+    if (valueE == 0) {
       return SATISFIED;
     }
     return UNSATISFIED;
   }
-  int contrainte_b = (valueB + valueE +valueW) - comp;
+  int contrainte_b = (valueB + valueE + valueW) - comp;
   if (valueB > comp || valueW > contrainte_b) {
     return ERROR;
   }
