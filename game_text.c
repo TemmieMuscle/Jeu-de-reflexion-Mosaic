@@ -3,6 +3,8 @@
 
 #include "game.h"
 #include "game_aux.h"
+#include "game_ext.h"
+#include "game_struct.h"
 
 void print_help() {
   printf("- press 'w <i> <j>' to set square (i,j) white\n");
@@ -30,6 +32,18 @@ void print_error(game g) {
 int main(void) {
   game g;
   g = game_default();
+  
+  //for testing get_next_square
+  /**
+  g->isWrapping=true;
+  g->nbCols=5;
+  g->nbRows=5;
+  uint ie=0;
+  uint je=0;
+  bool res=game_get_next_square(g,0,4,UP_LEFT,&ie,&je);
+  printf("res=%d,ie=%d, ye=%d",res,ie,je);
+  **/
+
   game_print(g);
   char userInput;
   int i, j, c;

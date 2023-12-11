@@ -11,6 +11,8 @@ struct game_s {
   game *redo;
   bool isWrapping;
   neighbourhood neighbourhoodType;
+  uint nbRows;
+  uint nbCols;
 };
 
 #endif /*STRUCT_H*/

@@ -13,9 +13,19 @@ game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
                         neighbourhood neigh);
 
-uint game_nb_rows(cgame g);
+uint game_nb_rows(cgame g){
+  if (g == NULL) {
+    exit(EXIT_FAILURE);
+  }
+  return g->nbRows;
+}
 
-uint game_nb_cols(cgame g);
+uint game_nb_cols(cgame g){
+  if (g == NULL) {
+    exit(EXIT_FAILURE);
+  }
+  return g->nbCols;
+}
 
 bool game_is_wrapping(cgame g) {
   if (g == NULL) {

@@ -148,35 +148,92 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
+
+  uint nbCols=game_nb_cols(g)-1;
+  uint nbRows=game_nb_rows(g)-1;
+
   if (dir == UP && i > 0) {
     *pi_next = i - 1;
     *pj_next = j;
-  } else if (dir == DOWN && i < DEFAULT_SIZE - 1) {
+  } else if (dir == DOWN && i < nbRows) {
     *pi_next = i + 1;
     *pj_next = j;
   } else if (dir == LEFT && j > 0) {
     *pi_next = i;
     *pj_next = j - 1;
-  } else if (dir == RIGHT && j < DEFAULT_SIZE - 1) {
+  } else if (dir == RIGHT && j < nbCols) {
     *pi_next = i;
     *pj_next = j + 1;
   } else if (dir == UP_LEFT && i > 0 && j > 0) {
     *pi_next = i - 1;
     *pj_next = j - 1;
-  } else if (dir == UP_RIGHT && i > 0 && j < DEFAULT_SIZE - 1) {
+  } else if (dir == UP_RIGHT && i > 0 && j < nbCols) {
     *pi_next = i - 1;
     *pj_next = j + 1;
-  } else if (dir == DOWN_LEFT && i < DEFAULT_SIZE - 1 && j > 0) {
+  } else if (dir == DOWN_LEFT && i < nbRows && j > 0) {
     *pi_next = i + 1;
     *pj_next = j - 1;
-  } else if (dir == DOWN_RIGHT && i < DEFAULT_SIZE - 1 &&
-             j < DEFAULT_SIZE - 1) {
+  } else if (dir == DOWN_RIGHT && i < nbRows &&
+            j < nbCols) {
     *pi_next = i + 1;
     *pj_next = j + 1;
   } else if (dir == HERE) {
     *pi_next = i;
     *pj_next = j;
-  } else {
+  }
+  else if(game_is_wrapping(g)){
+    if (dir == UP && i==0){
+      *pi_next = nbRows;
+      *pj_next = j;
+    }
+    else if (dir == DOWN && i==nbRows){
+      *pi_next = 0;
+      *pj_next = j;
+    } 
+    else if (dir == LEFT && j==0){
+      *pi_next = i;
+      *pj_next = nbCols;
+    } 
+    else if (dir == RIGHT && j==nbCols){
+      *pi_next = i;
+      *pj_next = 0;
+    } 
+    else if (dir == UP_LEFT && i==0 && j>0){
+      *pi_next = nbRows;
+      *pj_next = j-1;
+    } 
+    else if (dir == UP_RIGHT && i==0 && j<nbCols){
+      *pi_next = nbRows;
+      *pj_next = j+1;
+    } 
+    else if (dir == DOWN_LEFT && i==nbRows && j>0){
+      *pi_next = 0;
+      *pj_next = j-1;
+    } 
+    else if (dir == DOWN_RIGHT && i==nbRows && j<nbCols){
+      *pi_next = 0;
+      *pj_next = j+1; 
+    }
+    else if (dir == UP_LEFT && i>0 && j==0){
+      *pi_next = i-1;
+      *pj_next = nbCols;
+    } 
+    else if (dir == UP_RIGHT && i>0 && j==nbCols){
+      *pi_next = i-1;
+      *pj_next = 0;
+    } 
+    else if (dir == DOWN_LEFT && i<nbRows && j==0){
+      *pi_next = i+1;
+      *pj_next = nbCols;
+    } 
+    else if (dir == DOWN_RIGHT && i<nbRows && j==nbCols){
+      *pi_next = i+1;
+      *pj_next = 0; 
+    }
+    else{return false;}
+    return true;
+  }
+  else {
     return false;
   }
   return true;
