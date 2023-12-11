@@ -1,10 +1,11 @@
+#include "game.h"
+
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "game.h"
-#include "game_struct.h"
 #include "game_ext.h"
+#include "game_struct.h"
 
 game game_new(constraint *constraints, color *colors) {
   if (constraints == NULL) {
