@@ -15,19 +15,19 @@ void game_print(cgame g) {
   char* btab[] = {"🄌", "➊", "➋", "➌", "➍", "➎", "➏", "➐", "➑", "➒"};
   char* squares[] = {"□", "■"};
 
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
+  for (int i = 0; i < g->nbRows; i++) {
     printf("  %d", i);
   }
   printf("\n ");
 
-  for (int i = 0; i < DEFAULT_SIZE * 3 + 1; i++) {
+  for (int i = 0; i < g->nbRows * 3 + 1; i++) {
     printf("-");
   }
   printf("\n");
 
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
+  for (int i = 0; i < g->nbRows; i++) {
     printf("%d|", i);
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
+    for (int j = 0; j < g->nbCols; j++) {
       int val = game_get_constraint(g, i, j);
 
       if (val != -1) {
@@ -52,7 +52,7 @@ void game_print(cgame g) {
     }
     printf("\n ");
 
-    for (int k = 0; k < DEFAULT_SIZE * 3 + 1; k++) {
+    for (int k = 0; k < g->nbRows * 3 + 1; k++) { /* c'est un j */
       printf("-");
     }
     printf("\n");
@@ -99,9 +99,9 @@ game game_default_solution(void) {
                       BLACK, WHITE, BLACK, BLACK, BLACK, BLACK, WHITE,
                       WHITE, BLACK, BLACK, WHITE, WHITE, WHITE, BLACK,
                       BLACK, BLACK, BLACK, WHITE};
-  for (int i = 0; i < DEFAULT_SIZE; i++) {
-    for (int j = 0; j < DEFAULT_SIZE; j++) {
-      game_set_color(g, i, j, colorS[(i * DEFAULT_SIZE) + j]);
+  for (int i = 0; i < g->nbRows; i++) {
+    for (int j = 0; j < g->nbCols; j++) {
+      game_set_color(g, i, j, colorS[(i * g->nbRows) + j]);
     }
   }
   return g;
