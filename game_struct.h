@@ -1,17 +1,16 @@
-#ifndef STRUCT_H
-#define STRUCT_H
+#ifndef __STRUCT_H__
+#define __STRUCT_H__
 
+#include "game.h"
+#include "game_ext.h"
 
-/**
- * @brief The structure pointer that stores the game state.
- **/
-typedef struct game_s *game;
-
-/**
- * @brief The structure constant pointer that stores the game state.
- * @details That means that it is not possible to modify the game using this
- * pointer.
- **/
-typedef const struct game_s *cgame;
+struct game_s {
+  constraint *constraints;
+  color *colors;
+  game *undo;
+  game *redo;
+  bool isWrapping;
+  neighbourhood neighbourhoodType;
+};
 
 #endif /*STRUCT_H*/
