@@ -30,7 +30,7 @@ game game_new(constraint *constraints, color *colors) {
   return newGame;
   newGame->nbCols = DEFAULT_SIZE;
   newGame->nbRows = DEFAULT_SIZE;
-};
+}
 
 game game_new_empty(void) {
   game newGame = malloc(sizeof(struct game_s));

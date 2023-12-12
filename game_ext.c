@@ -8,19 +8,41 @@
 #include "game_struct.h"
 
 game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
-                  color *colors, bool wrapping, neighbourhood neigh);
+                  color *colors, bool wrapping, neighbourhood neigh) {
+  if (constraints == NULL || (colors != NULL && colors == NULL)) {
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
+
+  game newGame = game_new_empty_ext(nb_rows, nb_cols, wrapping, neigh);
+  if (newGame == NULL || newGame->constraints == NULL ||
+      newGame->colors == NULL) {
+    fprintf(stderr, "erreur d'allocation");
+    game_delete(newGame);
+    exit(EXIT_FAILURE);
+  }
+
+  for (unsigned i = 0; i < nb_rows * nb_cols; i++) {
+    if (colors != NULL) {
+      newGame->colors[i] = colors[i];
+    }
+    newGame->constraints[i] = constraints[i];
+  }
+
+  return newGame;
+}
 
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
                         neighbourhood neigh);
 
-uint game_nb_rows(cgame g){
+uint game_nb_rows(cgame g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
   return g->nbRows;
 }
 
-uint game_nb_cols(cgame g){
+uint game_nb_cols(cgame g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
