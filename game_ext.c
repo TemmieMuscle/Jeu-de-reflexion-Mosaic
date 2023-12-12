@@ -33,7 +33,35 @@ game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
 }
 
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
-                        neighbourhood neigh);
+                        neighbourhood neigh) {
+  game newGame = malloc(sizeof(struct game_s));
+  if (newGame == NULL) {
+    fprintf(stderr, "erreur d'allocation");
+    exit(EXIT_FAILURE);
+  }
+
+  constraint *Constraints = malloc(nb_rows * nb_cols * sizeof(constraint));
+  color *Colors = malloc(nb_rows * nb_cols * sizeof(color));
+  if (Constraints == NULL || Colors == NULL) {
+    free(newGame);
+    free(Colors);
+    free(Constraints);
+    fprintf(stderr, "erreur d'allocation");
+    exit(EXIT_FAILURE);
+  }
+
+  for (unsigned i = 0; i < nb_rows * nb_cols; i++) {
+    Colors[i] = EMPTY;
+    Constraints[i] = UNCONSTRAINED;
+  }
+  newGame->constraints = Constraints;
+  newGame->colors = Colors;
+  newGame->nbCols = nb_cols;
+  newGame->nbRows = nb_rows;
+  newGame->isWrapping = wrapping;
+  newGame->neighbourhoodType = neigh;
+  return newGame;
+}
 
 uint game_nb_rows(cgame g) {
   if (g == NULL) {
