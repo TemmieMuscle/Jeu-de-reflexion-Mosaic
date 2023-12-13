@@ -6,6 +6,19 @@
 
 #include "game.h"
 
+typedef struct {
+    int i;
+    int j;
+    color couleur;
+} undo_s;
+
+
+typedef struct {
+    int i;
+    int j;
+    color couleur;
+} redo_s;
+
 typedef enum { FULL, ORTHO, FULL_EXCLUDE, ORTHO_EXCLUDE } neighbourhood;
 
 game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,

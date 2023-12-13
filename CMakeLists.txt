@@ -23,9 +23,8 @@ target_compile_definitions(game_test_yblothiaux PRIVATE -DNDEBUG)
 add_executable(game_test_lbettcher game_test_lbettcher.c)
 target_compile_definitions(game_test_lbettcher PRIVATE -DNDEBUG)
 
-
-
-
+add_executable(game_test_ext game_test_ext.c)
+target_compile_definitions(game_test_ext PRIVATE -DNDEBUG)
 
 
 ######## TEST ############ 
@@ -36,6 +35,7 @@ target_link_libraries(game_test_lbettcher game)
 
 target_link_libraries(game_test_yblothiaux game)
 
+target_link_libraries(game_test_ext game)
 
 add_test(test_eraze_dummy ./game_test_eraze dummy)
 add_test(test_eraze_game_play_move ./game_test_eraze game_play_move)
@@ -60,3 +60,12 @@ add_test(test_lbettcher_game_get_status ./game_test_lbettcher game_get_status)
 add_test(test_lbettcher_game_get_constraint ./game_test_lbettcher game_get_constraint)
 add_test(test_lbettcher_game_set_constraint ./game_test_lbettcher game_set_constraint)
 add_test(test_lbettcher_game_won ./game_test_lbettcher game_won)
+
+add_test(test_game_new_ext ./game_test_ext game_new_ext)
+add_test(test_game_new_empty_ext ./game_test_ext game_new_empty_ext)
+add_test(test_game_nb_rows ./game_test_ext game_nb_rows)
+add_test(test_game_nb_cols ./game_test_ext game_nb_cols)
+add_test(test_game_is_wrapping ./game_test_ext game_is_wrapping)
+add_test(test_game_get_neighbourhood ./game_test_ext game_get_neighbourhood)
+add_test(test_game_undo ./game_test_ext game_undo)
+add_test(test_game_redo ./game_test_ext game_redo)

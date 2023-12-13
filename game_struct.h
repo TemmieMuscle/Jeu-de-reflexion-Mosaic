@@ -7,12 +7,13 @@
 struct game_s {
   constraint *constraints;
   color *colors;
-  game *undo;
-  game *redo;
+  undo_s undo;
+  redo_s redo;
   bool isWrapping;
   neighbourhood neighbourhoodType;
   uint nbRows;
   uint nbCols;
 };
+
 
 #endif /*STRUCT_H*/

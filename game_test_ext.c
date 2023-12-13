@@ -1,0 +1,204 @@
+#include <assert.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "game.h"
+#include "game_aux.h"
+#include "game_struct.h"
+#include "game_ext.h"
+
+bool test_game_new_ext(void)
+{
+  // Test cases for game_new_ext
+  constraint constraints[25] = {0,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                3,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                5,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                4,
+                                UNCONSTRAINED,
+                                1,
+                                6,
+                                UNCONSTRAINED,
+                                6,
+                                3,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED};
+  color colors[25] = {EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
+                      EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
+                      EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
+                      EMPTY, EMPTY, EMPTY, EMPTY};
+
+  game g = game_new_ext(5, 5, constraints, colors, true, FULL);
+
+  if (g != NULL)
+  {
+    game_delete(g);
+    return true;
+  }
+  return false;
+}
+
+bool test_game_new_empty_ext(void)
+{
+  // Test cases for game_new_empty_ext
+  game g = game_new_empty_ext(5, 5, true, FULL);
+
+  if (g != NULL)
+  {
+    game_delete(g);
+    return true;
+  }
+  return false;
+}
+
+bool test_game_nb_rows(void)
+{
+  // Test cases for game_nb_rows
+  game g = game_default();
+  assert(game_nb_rows(g) == 5); // Assuming 5 rows for default game
+
+  game_delete(g);
+  return true;
+}
+
+bool test_game_nb_cols(void)
+{
+  // Test cases for game_nb_cols
+  game g = game_default();
+  assert(game_nb_cols(g) == 5); // Assuming 5 columns for default game
+
+  game_delete(g);
+  return true;
+}
+
+bool test_game_is_wrapping(void)
+{
+  // Test cases for game_is_wrapping
+  game g = game_default();
+  assert(game_is_wrapping(g) ==
+         true); // Assuming wrapping is enabled for default game
+
+  game_delete(g);
+  return true;
+}
+
+bool test_game_get_neighbourhood(void)
+{
+  // Test cases for game_get_neighbourhood
+  game g = game_default();
+  assert(game_get_neighbourhood(g) ==
+         FULL); // Assuming unknown neighborhood for default game
+
+  game_delete(g);
+  return true;
+}
+
+bool test_game_undo(void)
+{
+  game g = game_default();
+
+  // Effectuer quelques mouvements pour avoir un historique
+  game_play_move(g, 0, 0, BLACK);
+  game_play_move(g, 2, 2, WHITE);
+  game_play_move(g, 2, 2, BLACK);
+
+  // Annuler un mouvement
+  game_undo(g);
+
+  // Vérifier si le mouvement a bien été annulé
+  if (game_get_color(g, 2, 2) != WHITE)
+  {
+    return false;
+  }
+
+  game_delete(g);
+  return true;
+}
+
+bool test_game_redo(void)
+{
+  game g = game_default();
+
+  // Effectuer quelques mouvements pour avoir un historique
+  game_play_move(g, 0, 0, BLACK);
+  game_play_move(g, 1, 1, WHITE);
+  game_play_move(g, 2, 2, BLACK);
+
+  // Annuler un mouvement
+  game_undo(g);
+
+  // Refaire le mouvement annulé
+  game_redo(g);
+
+  // Vérifier si le mouvement a bien été refait
+  if (game_get_color(g, 2, 2) != BLACK)
+  {
+    return false;
+  }
+
+  game_delete(g);
+  return true;
+}
+
+int main(int argc, char *argv[])
+{
+  if (argc != 2)
+  {
+    return EXIT_FAILURE;
+  }
+
+  bool result = true;
+
+  if (strcmp("game_new_ext", argv[1]) == 0)
+  {
+    result = test_game_new_ext();
+  }
+  if (strcmp("game_new_empty_ext", argv[1]) == 0)
+  {
+    result = test_game_new_empty_ext();
+  }
+  if (strcmp("game_nb_rows", argv[1]) == 0)
+  {
+    result = test_game_nb_rows();
+  }
+  if (strcmp("game_nb_cols", argv[1]) == 0)
+  {
+    result = test_game_nb_cols();
+  }
+  if (strcmp("game_is_wrapping", argv[1]) == 0)
+  {
+    result = test_game_is_wrapping();
+  }
+  if (strcmp("game_get_neighbourhood", argv[1]) == 0)
+  {
+    result = test_game_get_neighbourhood();
+  }
+  if (strcmp("game_undo", argv[1]) == 0)
+  {
+    result = test_game_undo();
+  }
+  if (strcmp("game_redo", argv[1]) == 0)
+  {
+    result = test_game_redo();
+  }
+
+  if (result == true)
+  {
+    return EXIT_SUCCESS;
+  }
+
+  return EXIT_FAILURE;
+}
