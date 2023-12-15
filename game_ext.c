@@ -6,6 +6,7 @@
 
 #include "game.h"
 #include "game_struct.h"
+#include "game_aux.h"
 
 game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
                   color *colors, bool wrapping, neighbourhood neigh)
@@ -17,10 +18,17 @@ game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
   }
 
   game newGame = game_new_empty_ext(nb_rows, nb_cols, wrapping, neigh);
-  for (unsigned i = 0; i < nb_rows * nb_cols; i++)
-  {
-    newGame->colors[i] = colors[i];
-    newGame->constraints[i] = constraints[i];
+  uint k=0;
+  for (uint i = 0; i < nb_rows; i++){
+    for(uint j=0; j < nb_cols;j++,k++){
+      game_print(newGame);
+      printf("i=%d,j=%d,k=%d\n",i,j,k);
+      newGame->colors[k]=colors[k];
+      newGame->constraints[k]=constraints[k];
+
+      //game_set_color(newGame,i,j,colors[k]);
+      //game_set_constraint(newGame,i,j,constraints[k]);
+    }
   }
 
   return newGame;

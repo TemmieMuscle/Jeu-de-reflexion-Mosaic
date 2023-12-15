@@ -132,7 +132,9 @@ void game_set_constraint(game g, uint i, uint j, constraint n)
   if(game_nb_cols(g)<game_nb_rows(g)){
     g->constraints[(i * game_nb_cols(g)) + j]=n;
   }
-  g->constraints[(i * game_nb_rows(g)) + j]=n;
+  else{
+    g->constraints[(i * game_nb_rows(g)) + j]=n;
+  }
 }
 
 color game_get_color(cgame g, uint i, uint j)
@@ -173,7 +175,9 @@ void game_set_color(game g, uint i, uint j, color c)
   if(game_nb_cols(g)<game_nb_rows(g)){
     g->colors[(i * game_nb_cols(g)) + j]=c;
   }
-  g->colors[(i * game_nb_rows(g)) + j]=c;
+  else{
+    g->colors[(i * game_nb_rows(g)) + j]=c;
+  }
 }
 
 constraint game_get_constraint(cgame g, uint i, uint j)

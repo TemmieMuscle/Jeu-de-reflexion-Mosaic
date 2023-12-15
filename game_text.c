@@ -40,7 +40,22 @@ void print_error(game g)
 int main(void)
 {
   game g;
-  g = game_new_empty_ext(4,2,false,FULL);
+  constraint tabCons[12]={-1,0,1,2,3,4,5,6,7,8,9,-1};
+  color tabCol[12]={EMPTY,BLACK,WHITE,WHITE,WHITE,BLACK,WHITE,BLACK,WHITE,WHITE,EMPTY,BLACK};
+  g = game_new_ext(3,4,tabCons,tabCol,true,FULL);
+
+  int k=0;
+  for(int i=0;i<game_nb_rows(g);i++){
+    for(int j=0;j<game_nb_cols(g);j++,k++){
+      printf("\ni=%d;j=%d,k=%d\n",i,j,k);
+      if(tabCons[k]!=game_get_constraint(g,i,j)){
+        printf("erreur\n");
+      }
+      if(tabCol[k]!=game_get_color(g,i,j)){
+        printf("erreur\n");
+      }
+    }
+  }
 
   // for testing get_next_square
   /*
