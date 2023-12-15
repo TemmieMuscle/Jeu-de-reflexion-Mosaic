@@ -40,7 +40,7 @@ void print_error(game g)
 int main(void)
 {
   game g;
-  g = game_new_empty_ext(10,4,false,FULL);
+  g = game_new_empty_ext(4,2,false,FULL);
 
   // for testing get_next_square
   /*

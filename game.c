@@ -7,8 +7,6 @@
 #include "game_ext.h"
 #include "game_struct.h"
 
-/* i = row j = column TA MERE LEONARD*/
-
 game game_new(constraint *constraints, color *colors)
 {
   if (constraints == NULL)
@@ -131,7 +129,10 @@ void game_set_constraint(game g, uint i, uint j, constraint n)
     fprintf(stderr, "Paramètres invalides pour game_set_constraint\n");
     exit(EXIT_FAILURE);
   }
-  g->constraints[(i * g->nbRows) + j] = n;
+  if(game_nb_cols(g)<game_nb_rows(g)){
+    g->constraints[(i * game_nb_cols(g)) + j]=n;
+  }
+  g->constraints[(i * game_nb_rows(g)) + j]=n;
 }
 
 color game_get_color(cgame g, uint i, uint j)
@@ -146,7 +147,10 @@ color game_get_color(cgame g, uint i, uint j)
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
-  return g->colors[(i * g->nbRows) + j];
+  if(game_nb_cols(g)<game_nb_rows(g)){
+    return g->colors[(i * game_nb_cols(g)) + j];
+  }
+  return g->colors[(i * game_nb_rows(g)) + j];
 }
 
 void game_set_color(game g, uint i, uint j, color c)
@@ -166,7 +170,10 @@ void game_set_color(game g, uint i, uint j, color c)
     fprintf(stderr, "indices 'c' est une mauvaise couleur");
     exit(EXIT_FAILURE);
   }
-  g->colors[(i * g->nbRows) + j] = c;
+  if(game_nb_cols(g)<game_nb_rows(g)){
+    g->colors[(i * game_nb_cols(g)) + j]=c;
+  }
+  g->colors[(i * game_nb_rows(g)) + j]=c;
 }
 
 constraint game_get_constraint(cgame g, uint i, uint j)
@@ -181,7 +188,10 @@ constraint game_get_constraint(cgame g, uint i, uint j)
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
-  return g->constraints[(i * g->nbRows) + j];
+  if(game_nb_cols(g)<game_nb_rows(g)){
+    return g->constraints[(i * game_nb_cols(g)) + j];
+  }
+  return g->constraints[(i * game_nb_rows(g)) + j];
 }
 
 bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
@@ -473,9 +483,9 @@ bool game_won(cgame g)
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  for (int i = 0; i < g->nbRows; i++)
+  for (int i = 0; i < game_nb_rows(g); i++)
   {
-    for (int j = 0; j < g->nbCols; j++)
+    for (int j = 0; j < game_nb_cols(g); j++)
     {
       if (game_get_color(g, i, j) == EMPTY)
       {
