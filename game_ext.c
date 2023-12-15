@@ -16,11 +16,6 @@ game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
     exit(EXIT_FAILURE);
   }
 
-  if(sizeof(colors)/sizeof(color)!=nb_cols*nb_rows || sizeof(constraints)/sizeof(constraint)!=nb_cols*nb_rows){
-    fprintf(stderr, "Constraints or colors array didnt have the same size than the size of the game\n");
-    exit(EXIT_FAILURE);  
-  }
-
   game newGame = game_new_empty_ext(nb_rows, nb_cols, wrapping, neigh);
   for (unsigned i = 0; i < nb_rows * nb_cols; i++)
   {
