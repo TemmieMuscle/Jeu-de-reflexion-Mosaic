@@ -43,7 +43,7 @@ int main(void)
   g = game_new_empty_ext(10,4,false,FULL);
 
   // for testing get_next_square
-  
+  /*
   uint ie=0;
   uint je=0;
   for(int x=0;x<10;x++){
@@ -92,6 +92,7 @@ int main(void)
       printf("\n");
     }
   }
+  */
   
   game_print(g);
   char userInput;
@@ -129,7 +130,7 @@ int main(void)
     else if (userInput == 'w' || userInput == 'W')
     {
       scanf("%d %d", &i, &j);
-      if (i > 4 || i < 0 || j < 0 || j > 4)
+      if (i >= game_nb_rows(g) || i < 0 || j < 0 || j >= game_nb_cols(g))
       {
         printf("action out of the grid - ERROR\n");
         return EXIT_SUCCESS;
@@ -140,7 +141,7 @@ int main(void)
     else if (userInput == 'b' || userInput == 'B')
     {
       scanf("%d %d", &i, &j);
-      if (i > 4 || i < 0 || j < 0 || j > 4)
+      if (i >= game_nb_rows(g) || i < 0 || j < 0 || j >= game_nb_cols(g))
       {
         printf("action out of the grid - ERROR\n");
         return EXIT_SUCCESS;
@@ -151,7 +152,7 @@ int main(void)
     else if (userInput == 'e' || userInput == 'E')
     {
       scanf("%d %d", &i, &j);
-      if (i > 4 || i < 0 || j < 0 || j > 4)
+      if (i >= game_nb_rows(g) || i < 0 || j < 0 || j >= game_nb_cols(g))
       {
         printf("action out of the grid - ERROR\n");
         return EXIT_SUCCESS;
