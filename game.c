@@ -308,19 +308,19 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
       *pi_next = i + 1;
       *pj_next = 0;
     }
-    else if (dir == UP_RIGHT && i=0 && j=nbCols){
+    else if (dir == UP_RIGHT && i=0 && j==nbCols){
       *pi_next = nbRows;
       *pj_next = 0;    
     }
-    else if (dir == UP_LEFT && i=0 && j=0){
+    else if (dir == UP_LEFT && i=0 && j==0){
       *pi_next = nbRows;
       *pj_next = nbCols;    
     }
-    else if (dir == DOWN_RIGHT && i=nbRows && j=nbCols){
+    else if (dir == DOWN_RIGHT && i=nbRows && j==nbCols){
       *pi_next = 0;
       *pj_next = 0;    
     }
-    else if (dir == DOWN_LEFT && i=nbRows && j=0){
+    else if (dir == DOWN_LEFT && i=nbRows && j==0){
       *pi_next = 0;
       *pj_next = nbCols;    
     }
