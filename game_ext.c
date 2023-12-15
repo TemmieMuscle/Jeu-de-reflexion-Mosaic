@@ -11,7 +11,7 @@
 game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
                   color *colors, bool wrapping, neighbourhood neigh)
 {
-  if (constraints == NULL || colors==NULL)
+  if (constraints == NULL)
   {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
