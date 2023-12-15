@@ -25,6 +25,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
       printf("i=%d,j=%d,k=%d\n",i,j,k);
       newGame->colors[k]=colors[k];
       newGame->constraints[k]=constraints[k];
+      printf("constraint=%d\n",newGame->constraints[k]);
 
       //game_set_color(newGame,i,j,colors[k]);
       //game_set_constraint(newGame,i,j,constraints[k]);

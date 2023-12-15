@@ -129,12 +129,7 @@ void game_set_constraint(game g, uint i, uint j, constraint n)
     fprintf(stderr, "Paramètres invalides pour game_set_constraint\n");
     exit(EXIT_FAILURE);
   }
-  if(game_nb_cols(g)<game_nb_rows(g)){
-    g->constraints[(i * game_nb_cols(g)) + j]=n;
-  }
-  else{
-    g->constraints[(i * game_nb_rows(g)) + j]=n;
-  }
+  g->constraints[(i * game_nb_cols(g)) + j]=n;
 }
 
 color game_get_color(cgame g, uint i, uint j)
@@ -149,10 +144,7 @@ color game_get_color(cgame g, uint i, uint j)
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
-  if(game_nb_cols(g)<game_nb_rows(g)){
-    return g->colors[(i * game_nb_cols(g)) + j];
-  }
-  return g->colors[(i * game_nb_rows(g)) + j];
+  return g->colors[(i * game_nb_cols(g)) + j];
 }
 
 void game_set_color(game g, uint i, uint j, color c)
@@ -172,12 +164,7 @@ void game_set_color(game g, uint i, uint j, color c)
     fprintf(stderr, "indices 'c' est une mauvaise couleur");
     exit(EXIT_FAILURE);
   }
-  if(game_nb_cols(g)<game_nb_rows(g)){
-    g->colors[(i * game_nb_cols(g)) + j]=c;
-  }
-  else{
-    g->colors[(i * game_nb_rows(g)) + j]=c;
-  }
+  g->colors[(i * game_nb_cols(g)) + j]=c;
 }
 
 constraint game_get_constraint(cgame g, uint i, uint j)
@@ -192,10 +179,7 @@ constraint game_get_constraint(cgame g, uint i, uint j)
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
-  if(game_nb_cols(g)<game_nb_rows(g)){
-    return g->constraints[(i * game_nb_cols(g)) + j];
-  }
-  return g->constraints[(i * game_nb_rows(g)) + j];
+  return g->constraints[(i * game_nb_cols(g)) + j];
 }
 
 bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
