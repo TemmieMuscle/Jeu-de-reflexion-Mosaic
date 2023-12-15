@@ -10,27 +10,21 @@
 game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
                   color *colors, bool wrapping, neighbourhood neigh)
 {
-  if (constraints == NULL || (colors != NULL && colors == NULL))
+  if (constraints == NULL || colors==NULL)
   {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
 
-  game newGame = game_new_empty_ext(nb_rows, nb_cols, wrapping, neigh);
-  if (newGame == NULL || newGame->constraints == NULL ||
-      newGame->colors == NULL)
-  {
-    fprintf(stderr, "erreur d'allocation");
-    game_delete(newGame);
-    exit(EXIT_FAILURE);
+  if(sizeof(colors)/sizeof(color)!=nb_cols*nb_rows || sizeof(constraints)/sizeof(constraint)!=nb_cols*nb_rows){
+    fprintf(stderr, "Constraints or colors array didnt have the same size than the size of the game\n");
+    exit(EXIT_FAILURE);  
   }
 
+  game newGame = game_new_empty_ext(nb_rows, nb_cols, wrapping, neigh);
   for (unsigned i = 0; i < nb_rows * nb_cols; i++)
   {
-    if (colors != NULL)
-    {
-      newGame->colors[i] = colors[i];
-    }
+    newGame->colors[i] = colors[i];
     newGame->constraints[i] = constraints[i];
   }
 
@@ -48,11 +42,17 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
   }
 
   constraint *Constraints = malloc(nb_rows * nb_cols * sizeof(constraint));
-  color *Colors = malloc(nb_rows * nb_cols * sizeof(color));
-  if (Constraints == NULL || Colors == NULL)
+  if (Constraints == NULL)
   {
     free(newGame);
-    free(Colors);
+    fprintf(stderr, "erreur d'allocation");
+    exit(EXIT_FAILURE);
+  }
+
+  color *Colors = malloc(nb_rows * nb_cols * sizeof(color));
+  if (Colors == NULL)
+  {
+    free(newGame);
     free(Constraints);
     fprintf(stderr, "erreur d'allocation");
     exit(EXIT_FAILURE);
