@@ -19,7 +19,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
 
   game newGame = game_new_empty_ext(nb_rows, nb_cols, wrapping, neigh);
   uint k=0;
-  if(colors==NULL){
+  if(colors!=NULL){
     for (uint i = 0; i < nb_rows; i++){
       for(uint j=0; j < nb_cols;j++,k++){
         game_print(newGame);
