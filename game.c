@@ -308,7 +308,7 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
       *pi_next = i + 1;
       *pj_next = 0;
     }
-    else if (dir == UP_RIGHT && ==0 && j==nbCols){
+    else if (dir == UP_RIGHT && i==0 && j==nbCols){
       *pi_next = nbRows;
       *pj_next = 0;    
     }
