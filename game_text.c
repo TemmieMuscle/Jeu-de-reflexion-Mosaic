@@ -43,16 +43,15 @@ int main(void)
   g = game_default();
 
   // for testing get_next_square
-  /**
+  
   g->isWrapping=true;
   g->nbCols=5;
   g->nbRows=5;
   uint ie=0;
   uint je=0;
-  bool res=game_get_next_square(g,0,4,UP_LEFT,&ie,&je);
-  printf("res=%d,ie=%d, ye=%d",res,ie,je);
-  **/
-
+  bool res=game_get_next_square(g,4,4,DOWN_LEFT,&ie,&je);
+  printf("res=%d, ie=%d, ye=%d\n",res,ie,je);
+  
   game_print(g);
   char userInput;
   int i, j, c;

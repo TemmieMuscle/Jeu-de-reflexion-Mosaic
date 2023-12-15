@@ -187,7 +187,7 @@ constraint game_get_constraint(cgame g, uint i, uint j)
 bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
                           uint *pj_next)
 {
-  if (g == NULL)
+  if (g == NULL || pi_next==NULL || pj_next==NULL)
   {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
