@@ -40,17 +40,58 @@ void print_error(game g)
 int main(void)
 {
   game g;
-  g = game_default();
+  g = game_new_empty_ext(10,4,false,FULL);
 
   // for testing get_next_square
   
-  g->isWrapping=true;
-  g->nbCols=5;
-  g->nbRows=5;
   uint ie=0;
   uint je=0;
-  bool res=game_get_next_square(g,4,4,DOWN_LEFT,&ie,&je);
-  printf("res=%d, ie=%d, ye=%d\n",res,ie,je);
+  for(int x=0;x<10;x++){
+    for(int y=0;y<4;y++){
+      bool test=true;
+      test=game_get_next_square(g,x,y,UP,&ie,&je);
+      if(test==false){
+        printf("UP x=%d, y=%d\n",x,y);
+        test=true;
+      }
+      test=game_get_next_square(g,x,y,DOWN,&ie,&je);
+      if(test==false){
+        printf("DOWN x=%d, y=%d\n",x,y);
+        test=true;
+      }
+      test=game_get_next_square(g,x,y,RIGHT,&ie,&je);
+      if(test==false){
+        printf("RIGHT x=%d, y=%d\n",x,y);
+        test=true;
+      }
+      test=game_get_next_square(g,x,y,LEFT,&ie,&je);
+      if(test==false){
+        printf("LEFT x=%d, y=%d\n",x,y);
+        test=true;
+      }
+      test=game_get_next_square(g,x,y,UP_RIGHT,&ie,&je);
+      if(test==false){
+        printf("UP_RIGHT x=%d, y=%d\n",x,y);
+        test=true;
+      }
+      test=game_get_next_square(g,x,y,UP_LEFT,&ie,&je);
+      if(test==false){
+        printf("UP_LEFT x=%d, y=%d\n",x,y);
+        test=true;
+      }
+      test=game_get_next_square(g,x,y,DOWN_RIGHT,&ie,&je);
+      if(test==false){
+        printf("DOWN_RIGHT x=%d, y=%d\n",x,y);
+        test=true;
+      }
+      test=game_get_next_square(g,x,y,DOWN_LEFT,&ie,&je);
+      if(test==false){
+        printf("DOWN_LEFT x=%d, y=%d\n",x,y);
+        test=true;
+      }
+      printf("\n");
+    }
+  }
   
   game_print(g);
   char userInput;

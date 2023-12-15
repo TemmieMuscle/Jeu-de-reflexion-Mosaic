@@ -126,7 +126,7 @@ void game_delete(game g)
 
 void game_set_constraint(game g, uint i, uint j, constraint n)
 {
-  if (g == NULL || i > g->nbRows || j > g->nbCols || n < -1 || n > 9)
+  if (g == NULL || i >= g->nbRows || j >= g->nbCols || n < -1 || n > 9)
   {
     fprintf(stderr, "Paramètres invalides pour game_set_constraint\n");
     exit(EXIT_FAILURE);
@@ -141,7 +141,7 @@ color game_get_color(cgame g, uint i, uint j)
     fprintf(stderr, "arguments invalides");
     exit(EXIT_FAILURE);
   }
-  if (i > g->nbRows || j > g->nbCols)
+  if (i >= g->nbRows || j >= g->nbCols)
   {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
@@ -156,7 +156,7 @@ void game_set_color(game g, uint i, uint j, color c)
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  if (i > g->nbRows || j > g->nbCols)
+  if (i >= g->nbRows || j >= g->nbCols)
   {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
@@ -176,7 +176,7 @@ constraint game_get_constraint(cgame g, uint i, uint j)
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  if (i > g->nbRows || j > g->nbCols)
+  if (i >= g->nbRows || j >= g->nbCols)
   {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
