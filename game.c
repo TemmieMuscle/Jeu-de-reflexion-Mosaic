@@ -292,49 +292,56 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     exit(EXIT_FAILURE);
   }
   int count = 0;
-  neighbourhood neight_type=game_get_neighbourhood(g);
+  neighbourhood neight_type = game_get_neighbourhood(g);
 
-  if(neight_type==FULL){
-    direction directions[9]={HERE,UP,UP_RIGHT,RIGHT,DOWN_RIGHT,DOWN,DOWN_LEFT,LEFT,UP_LEFT};
-    uint dir_size=9;
+  if (neight_type == FULL) {
+    direction directions[9] = {HERE, UP,        UP_RIGHT, RIGHT,  DOWN_RIGHT,
+                               DOWN, DOWN_LEFT, LEFT,     UP_LEFT};
+    uint dir_size = 9;
     uint ei;
     uint ej;
-    for(uint a=0;a<dir_size;a++){
-      if(game_get_next_square(g,i,j,directions[a],&ei,&ej)==true){
-        if(game_get_color(g,ei,ej)==c){count++;}
+    for (uint a = 0; a < dir_size; a++) {
+      if (game_get_next_square(g, i, j, directions[a], &ei, &ej) == true) {
+        if (game_get_color(g, ei, ej) == c) {
+          count++;
+        }
       }
     }
-  }
-  else if(neight_type==ORTHO){
-    direction directions[5]={HERE,UP,RIGHT,DOWN,LEFT};
-    uint dir_size=5; 
+  } else if (neight_type == ORTHO) {
+    direction directions[5] = {HERE, UP, RIGHT, DOWN, LEFT};
+    uint dir_size = 5;
     uint ei;
     uint ej;
-    for(uint a=0;a<dir_size;a++){
-      if(game_get_next_square(g,i,j,directions[a],&ei,&ej)==true){
-        if(game_get_color(g,ei,ej)==c){count++;}
-      }
-    }  
-  }
-  else if(neight_type==FULL_EXCLUDE){
-    direction directions[8]={UP,UP_RIGHT,RIGHT,DOWN_RIGHT,DOWN,DOWN_LEFT,LEFT,UP_LEFT};
-    uint dir_size=8; 
-    uint ei;
-    uint ej;
-    for(uint a=0;a<dir_size;a++){
-      if(game_get_next_square(g,i,j,directions[a],&ei,&ej)==true){
-        if(game_get_color(g,ei,ej)==c){count++;}
+    for (uint a = 0; a < dir_size; a++) {
+      if (game_get_next_square(g, i, j, directions[a], &ei, &ej) == true) {
+        if (game_get_color(g, ei, ej) == c) {
+          count++;
+        }
       }
     }
-  }
-  else{
-    direction directions[4]={UP,RIGHT,DOWN,LEFT};
-    uint dir_size=4; 
+  } else if (neight_type == FULL_EXCLUDE) {
+    direction directions[8] = {UP,   UP_RIGHT,  RIGHT, DOWN_RIGHT,
+                               DOWN, DOWN_LEFT, LEFT,  UP_LEFT};
+    uint dir_size = 8;
     uint ei;
     uint ej;
-    for(uint a=0;a<dir_size;a++){
-      if(game_get_next_square(g,i,j,directions[a],&ei,&ej)==true){
-        if(game_get_color(g,ei,ej)==c){count++;}
+    for (uint a = 0; a < dir_size; a++) {
+      if (game_get_next_square(g, i, j, directions[a], &ei, &ej) == true) {
+        if (game_get_color(g, ei, ej) == c) {
+          count++;
+        }
+      }
+    }
+  } else {
+    direction directions[4] = {UP, RIGHT, DOWN, LEFT};
+    uint dir_size = 4;
+    uint ei;
+    uint ej;
+    for (uint a = 0; a < dir_size; a++) {
+      if (game_get_next_square(g, i, j, directions[a], &ei, &ej) == true) {
+        if (game_get_color(g, ei, ej) == c) {
+          count++;
+        }
       }
     }
   }

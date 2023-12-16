@@ -31,7 +31,7 @@ void print_error(game g) {
 
 int main(void) {
   game g;
-  g=game_default();
+  g = game_default();
   /*constraint tabCons[12] = {-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, -1};
   color tabCol[12] = {EMPTY, BLACK, WHITE, WHITE, WHITE, BLACK,
                       WHITE, BLACK, WHITE, WHITE, EMPTY, BLACK};
