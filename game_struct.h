@@ -15,5 +15,4 @@ struct game_s {
   uint nbCols;
 };
 
-
 #endif /*STRUCT_H*/

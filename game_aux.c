@@ -52,7 +52,7 @@ void game_print(cgame g) {
     }
     printf("\n ");
 
-    for (int k = 0; k < game_nb_cols(g)* 3 + 1; k++) { /* c'est un j */
+    for (int k = 0; k < game_nb_cols(g) * 3 + 1; k++) { /* c'est un j */
       printf("-");
     }
     printf("\n");
