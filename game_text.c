@@ -15,8 +15,8 @@ void print_help() {
 }
 
 void print_error(game g) {
-  for (int ln = 0; ln < 5; ln++) {
-    for (int cl = 0; cl < 5; cl++) {
+  for (int ln = 0; ln < game_nb_rows(g); ln++) {
+    for (int cl = 0; cl < game_nb_cols(g); cl++) {
       if (game_get_constraint(g, ln, cl) != -1) {
         char stat = game_get_status(g, ln, cl);
         if (stat == ERROR) {
@@ -31,11 +31,13 @@ void print_error(game g) {
 
 int main(void) {
   game g;
-  constraint tabCons[12] = {-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, -1};
+  g=game_default();
+  /*constraint tabCons[12] = {-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, -1};
   color tabCol[12] = {EMPTY, BLACK, WHITE, WHITE, WHITE, BLACK,
                       WHITE, BLACK, WHITE, WHITE, EMPTY, BLACK};
   g = game_new_ext(3, 4, tabCons, tabCol, true, FULL);
-
+  */
+  /*
   int k = 0;
   for (int i = 0; i < game_nb_rows(g); i++) {
     for (int j = 0; j < game_nb_cols(g); j++, k++) {
@@ -48,7 +50,7 @@ int main(void) {
       }
     }
   }
-
+  */
   // for testing get_next_square
   /*
   uint ie=0;

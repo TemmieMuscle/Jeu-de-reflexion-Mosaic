@@ -20,11 +20,8 @@ game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
   if (colors != NULL) {
     for (uint i = 0; i < nb_rows; i++) {
       for (uint j = 0; j < nb_cols; j++, k++) {
-        game_print(newGame);
-        printf("i=%d,j=%d,k=%d\n", i, j, k);
         newGame->colors[k] = colors[k];
         newGame->constraints[k] = constraints[k];
-        printf("constraint=%d\n", newGame->constraints[k]);
 
         // game_set_color(newGame,i,j,colors[k]);
         // game_set_constraint(newGame,i,j,constraints[k]);
@@ -33,11 +30,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
   } else {
     for (uint i = 0; i < nb_rows; i++) {
       for (uint j = 0; j < nb_cols; j++, k++) {
-        game_print(newGame);
-        printf("i=%d,j=%d,k=%d\n", i, j, k);
         newGame->constraints[k] = constraints[k];
-        printf("constraint=%d\n", newGame->constraints[k]);
-
         // game_set_color(newGame,i,j,colors[k]);
         // game_set_constraint(newGame,i,j,constraints[k]);
       }
