@@ -26,8 +26,6 @@ game game_new(constraint *constraints, color *colors) {
     }
     newGame->constraints[i] = constraints[i];
   }
-  newGame->nbCols = DEFAULT_SIZE;
-  newGame->nbRows = DEFAULT_SIZE;
   return newGame;
 }
 
@@ -274,7 +272,7 @@ status game_get_status(cgame g, uint i, uint j) {
     fprintf(stderr, "un pointeur en arguments est NULL");
     exit(EXIT_FAILURE);
   }
-  if (i > g->nbRows || j > g->nbCols) {
+  if (i >= g->nbRows || j >= g->nbCols) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
@@ -303,7 +301,7 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     fprintf(stderr, "arguments invalides");
     exit(EXIT_FAILURE);
   }
-  if (i > g->nbRows || j > g->nbCols) {
+  if (i >= g->nbRows || j >= g->nbCols) {
     fprintf(stderr, "indices 'i' ou 'j' hors limites");
     exit(EXIT_FAILURE);
   }
@@ -414,12 +412,6 @@ bool game_won(cgame g) {
         }
       }
     }
-  }
-  if (g->undo!=NULL) {
-    queue_free(g->undo);
-  }
-  if (g->redo!=NULL) {
-    queue_free(g->redo);
   }
   return true;
 }
