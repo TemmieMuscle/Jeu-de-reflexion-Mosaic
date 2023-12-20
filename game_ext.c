@@ -121,7 +121,7 @@ void game_undo(game g) {
         }
         UndoRedoElement action = g->undo->elements[g->undo->top];
         popUndoRedo(g->undo);
-        pushUndoRedo(g->redo,action.i, action.j, action.couleur);
+        pushUndoRedo(g->redo,action.i, action.j, game_get_color(g,action.i,action.j));
         game_set_color(g, action.i, action.j, action.couleur);
     }
 }
@@ -142,7 +142,7 @@ void game_redo(game g) {
         }
         UndoRedoElement action = g->redo->elements[g->redo->top];
         popUndoRedo(g->redo);
-        pushUndoRedo(g->undo,action.i, action.j, action.couleur);
+        pushUndoRedo(g->undo,action.i, action.j, game_get_color(g,action.i,action.j));
         game_set_color(g, action.i, action.j, action.couleur);
     }
 }
