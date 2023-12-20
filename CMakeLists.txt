@@ -8,7 +8,9 @@ link_directories(${CMAKE_SOURCE_DIR})
 
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall -DNDEBUG")
 
-add_library(game game.c game_aux.c game_ext.c queue.c stack.c)  
+add_library(game game.c game_aux.c game_ext.c queue.c)  
+
+add_library(queue queue.c)
 
 add_executable(game_text game_text.c)
 

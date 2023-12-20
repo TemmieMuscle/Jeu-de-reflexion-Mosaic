@@ -6,7 +6,7 @@
 
 #include "game_ext.h"
 #include "game_struct.h"
-#include "stack.c"
+#include "queue.h"
 
 game game_new(constraint *constraints, color *colors) {
   if (constraints == NULL) {
@@ -378,15 +378,20 @@ void game_play_move(game g, uint i, uint j, color c) {
     exit(EXIT_FAILURE);
   }
   if (g->undo == NULL) {
-    g->undo = malloc(sizeof(UndoRedoStack));
-    if (g->undo == NULL) {
-      fprintf(stderr, "Erreur d'allocation pour la pile Undo/Redo");
-      exit(EXIT_FAILURE);
+        g->undo = queue_new();
+        if (g->undo == NULL) {
+            fprintf(stderr, "Erreur d'allocation pour la file Undo/Redo");
+            exit(EXIT_FAILURE);
+        }
     }
-    initUndoRedoStack(g->undo, 10);
-  }
-  pushUndoRedo(g->undo, i, j, game_get_color(g, i, j));
-  game_set_color(g, i, j, c);
+
+    element_t action;
+    action.i = i;
+    action.j = j;
+    action.couleur = game_get_color(g, i, j);
+
+    queue_push_tail(g->undo, action);
+    game_set_color(g, i, j, c);
 }
 
 bool game_won(cgame g) {
@@ -407,10 +412,10 @@ bool game_won(cgame g) {
     }
   }
   if (g->undo) {
-    destroyUndoRedoStack(g->undo);
+    queue_clear(g->undo);
   }
   if (g->redo) {
-    destroyUndoRedoStack(g->redo);
+    queue_clear(g->redo);
   }
   return true;
 }
@@ -421,10 +426,10 @@ void game_restart(game g) {
     exit(EXIT_FAILURE);
   }
   if (g->undo) {
-    destroyUndoRedoStack(g->undo);
+    queue_clear(g->undo);
   }
   if (g->redo) {
-    destroyUndoRedoStack(g->redo);
+    queue_clear(g->redo);
   }
   for (int i = 0; i < g->nbRows * g->nbCols; i++) {
     g->colors[i] = EMPTY;

@@ -3,24 +3,13 @@
 
 #include "game.h"
 #include "game_ext.h"
-
-typedef struct {
-  int i;
-  int j;
-  color couleur;
-} UndoRedoElement;
-
-typedef struct {
-  UndoRedoElement *elements;
-  int top;
-  int capacity;
-} UndoRedoStack;
+#include "queue.h"
 
 struct game_s {
   constraint *constraints;
   color *colors;
-  UndoRedoStack *undo;
-  UndoRedoStack *redo;
+  queue *undo;
+  queue *redo;
   bool isWrapping;
   neighbourhood neighbourhoodType;
   uint nbRows;
