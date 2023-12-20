@@ -10,6 +10,7 @@
 #define QUEUE_H
 
 #include <stdbool.h>
+
 #include "game.h"
 
 //@{

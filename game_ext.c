@@ -106,49 +106,51 @@ neighbourhood game_get_neighbourhood(cgame g) {
 }
 
 void game_undo(game g) {
-    if (g == NULL) {
-        fprintf(stderr, "Pointeur NULL passé en argument");
+  if (g == NULL) {
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
+
+  if (!queue_is_empty(g->undo)) {
+    if (g->redo == NULL) {
+      g->redo = queue_new();  // Allocation de la file redo si elle n'existe pas
+      if (g->redo == NULL) {
+        fprintf(stderr, "Erreur d'allocation pour la file Undo/Redo");
         exit(EXIT_FAILURE);
+      }
     }
 
-    if (!queue_is_empty(g->undo)) {
-        if (g->redo == NULL) {
-            g->redo = queue_new(); // Allocation de la file redo si elle n'existe pas
-            if (g->redo == NULL) {
-                fprintf(stderr, "Erreur d'allocation pour la file Undo/Redo");
-                exit(EXIT_FAILURE);
-            }
-        }
+    element_t action = *(element_t *)queue_peek_tail(g->undo);
+    queue_pop_tail(g->undo);
+    queue_push_tail(g->redo, action);
 
-        element_t action = *(element_t *)queue_peek_tail(g->undo);
-        queue_pop_tail(g->undo);
-        queue_push_tail(g->redo, action);
-
-        game_set_color(g, action.i, action.j, action.couleur);
-        // Pas besoin de libérer la mémoire car on manipule les éléments dans la file
-    }
+    game_set_color(g, action.i, action.j, action.couleur);
+    // Pas besoin de libérer la mémoire car on manipule les éléments dans la
+    // file
+  }
 }
 
 void game_redo(game g) {
-    if (g == NULL) {
-        fprintf(stderr, "Pointeur NULL passé en argument");
+  if (g == NULL) {
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
+
+  if (!queue_is_empty(g->redo)) {
+    if (g->undo == NULL) {
+      g->undo = queue_new();  // Allocation de la file undo si elle n'existe pas
+      if (g->undo == NULL) {
+        fprintf(stderr, "Erreur d'allocation pour la file Undo/Redo");
         exit(EXIT_FAILURE);
+      }
     }
 
-    if (!queue_is_empty(g->redo)) {
-        if (g->undo == NULL) {
-            g->undo = queue_new(); // Allocation de la file undo si elle n'existe pas
-            if (g->undo == NULL) {
-                fprintf(stderr, "Erreur d'allocation pour la file Undo/Redo");
-                exit(EXIT_FAILURE);
-            }
-        }
+    element_t action = *(element_t *)queue_peek_tail(g->redo);
+    queue_pop_tail(g->redo);
+    queue_push_tail(g->undo, action);
 
-        element_t action = *(element_t *)queue_peek_tail(g->redo);
-        queue_pop_tail(g->redo);
-        queue_push_tail(g->undo, action);
-
-        game_set_color(g, action.i, action.j, action.couleur);
-        // Pas besoin de libérer la mémoire car on manipule les éléments dans la file
-    }
+    game_set_color(g, action.i, action.j, action.couleur);
+    // Pas besoin de libérer la mémoire car on manipule les éléments dans la
+    // file
+  }
 }

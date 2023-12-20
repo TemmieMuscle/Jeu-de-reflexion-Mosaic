@@ -59,7 +59,7 @@ void queue_push_tail(queue *q, element_t elt) {
 
 /* *********************************************************** */
 
-element_t* queue_pop_head(queue *q) {
+element_t *queue_pop_head(queue *q) {
   assert(q);
   assert(q->length > 0);
 

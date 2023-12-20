@@ -60,8 +60,8 @@ game game_new_empty(void) {
   newGame->colors = arrayOfColor;
   newGame->nbCols = DEFAULT_SIZE;
   newGame->nbRows = DEFAULT_SIZE;
-  newGame->isWrapping=false;
-  newGame->neighbourhoodType=FULL;
+  newGame->isWrapping = false;
+  newGame->neighbourhoodType = FULL;
   return newGame;
 }
 
@@ -70,7 +70,8 @@ game game_copy(cgame g) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  game g2 = game_new_ext(g->nbRows,g->nbCols,g->constraints, g->colors,g->isWrapping,g->neighbourhoodType);
+  game g2 = game_new_ext(g->nbRows, g->nbCols, g->constraints, g->colors,
+                         g->isWrapping, g->neighbourhoodType);
   return g2;
 }
 
@@ -79,7 +80,9 @@ bool game_equal(cgame g1, cgame g2) {
     fprintf(stderr, "arguments invalides");
     exit(EXIT_FAILURE);
   }
-  if (g1->nbCols != g2->nbCols || g1->nbRows != g2->nbRows || g1->isWrapping!=g2->isWrapping || g1->neighbourhoodType!=g2->neighbourhoodType) {
+  if (g1->nbCols != g2->nbCols || g1->nbRows != g2->nbRows ||
+      g1->isWrapping != g2->isWrapping ||
+      g1->neighbourhoodType != g2->neighbourhoodType) {
     return false;
   }
   for (int i = 0; i < g1->nbCols; i++) {
@@ -379,20 +382,20 @@ void game_play_move(game g, uint i, uint j, color c) {
     exit(EXIT_FAILURE);
   }
   if (g->undo == NULL) {
-        g->undo = queue_new();
-        if (g->undo == NULL) {
-            fprintf(stderr, "Erreur d'allocation pour la file Undo/Redo");
-            exit(EXIT_FAILURE);
-        }
+    g->undo = queue_new();
+    if (g->undo == NULL) {
+      fprintf(stderr, "Erreur d'allocation pour la file Undo/Redo");
+      exit(EXIT_FAILURE);
     }
+  }
 
-    element_t action;
-    action.i = i;
-    action.j = j;
-    action.couleur = game_get_color(g, i, j);
+  element_t action;
+  action.i = i;
+  action.j = j;
+  action.couleur = game_get_color(g, i, j);
 
-    queue_push_tail(g->undo, action);
-    game_set_color(g, i, j, c);
+  queue_push_tail(g->undo, action);
+  game_set_color(g, i, j, c);
 }
 
 bool game_won(cgame g) {
@@ -413,10 +416,10 @@ bool game_won(cgame g) {
     }
   }
   if (g->undo) {
-    queue_clear(g->undo);
+    queue_free(g->undo);
   }
   if (g->redo) {
-    queue_clear(g->redo);
+    queue_free(g->redo);
   }
   return true;
 }
