@@ -89,6 +89,12 @@ bool game_equal(cgame g1, cgame g2) {
       if (game_get_constraint(g1, i, j) != game_get_constraint(g2, i, j)) {
         return false;
       }
+      if (game_get_status(g1,i,j) != game_get_status(g2,i,j)){
+        return false;
+      }
+      if (g1->isWrapping != g2->isWrapping){
+        return false;
+      }
     }
   }
   return true;
