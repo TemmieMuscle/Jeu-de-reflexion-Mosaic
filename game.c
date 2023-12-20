@@ -415,10 +415,10 @@ bool game_won(cgame g) {
       }
     }
   }
-  if (g->undo) {
+  if (g->undo!=NULL) {
     queue_free(g->undo);
   }
-  if (g->redo) {
+  if (g->redo!=NULL) {
     queue_free(g->redo);
   }
   return true;
