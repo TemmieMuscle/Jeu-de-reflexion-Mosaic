@@ -17,6 +17,10 @@ typedef struct {
 // Fonction pour initialiser une pile vide
 Pile* initPile() {
   Pile* pile = (Pile*)malloc(sizeof(Pile));
+  if (pile == NULL) {
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
   pile->sommet = NULL;
   return pile;
 }
@@ -28,6 +32,10 @@ void empiler(Pile* pile, int donnee) {
     exit(EXIT_FAILURE);
   }
   NoeudPile* nouveauNoeud = (NoeudPile*)malloc(sizeof(NoeudPile));
+  if (nouveauNoeud == NULL) {
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
   nouveauNoeud->donnee = donnee;
   nouveauNoeud->suivant = pile->sommet;
   pile->sommet = nouveauNoeud;
