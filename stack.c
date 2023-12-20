@@ -133,9 +133,13 @@ void destroyUndoRedoStack(UndoRedoStack* stack) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
+  
+  while (!isEmpty(stack)) {
+    UndoRedoElement* element = &stack->elements[stack->top];
+    free(element);
+    popUndoRedo(stack);
+  }
+  
   free(stack->elements);
-  stack->elements =
-      NULL;  // Assure que le pointeur est nul après la libération de la mémoire
-  stack->top = -1;
-  stack->capacity = 0;
+  free(stack);
 }
