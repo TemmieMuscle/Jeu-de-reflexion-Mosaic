@@ -95,8 +95,14 @@ bool game_equal(cgame g1, cgame g2) {
       if (g1->isWrapping != g2->isWrapping){
         return false;
       }
+      if (g1->neighbourhoodType != g2->neighbourhoodType){
+        return false;
+      }
       if (g1->redo != g2->redo){
-      return false;
+        return false;
+      }
+      if (g1->undo != g2->undo){
+        return false;
       }
     }
   }
