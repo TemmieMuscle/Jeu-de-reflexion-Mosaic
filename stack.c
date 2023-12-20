@@ -117,6 +117,7 @@ void popUndoRedo(UndoRedoStack* stack) {
 
 // Fonction pour libérer la mémoire allouée pour la pile Undo ou Redo
 void destroyUndoRedoStack(UndoRedoStack* stack) {
+
   if (stack == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
