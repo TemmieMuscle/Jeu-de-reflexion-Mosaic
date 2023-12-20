@@ -60,6 +60,8 @@ game game_new_empty(void) {
   newGame->colors = arrayOfColor;
   newGame->nbCols = DEFAULT_SIZE;
   newGame->nbRows = DEFAULT_SIZE;
+  newGame->isWrapping=false;
+  newGame->neighbourhoodType=FULL;
   return newGame;
 }
 
@@ -68,8 +70,7 @@ game game_copy(cgame g) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  game g2 = game_new(g->constraints, g->colors);
-
+  game g2 = game_new_ext(g->nbRows,g->nbCols,g->constraints, g->colors,g->isWrapping,g->neighbourhoodType);
   return g2;
 }
 
@@ -78,7 +79,7 @@ bool game_equal(cgame g1, cgame g2) {
     fprintf(stderr, "arguments invalides");
     exit(EXIT_FAILURE);
   }
-  if (g1->nbCols != g2->nbCols || g1->nbRows != g2->nbRows) {
+  if (g1->nbCols != g2->nbCols || g1->nbRows != g2->nbRows || g1->isWrapping!=g2->isWrapping || g1->neighbourhoodType!=g2->neighbourhoodType) {
     return false;
   }
   for (int i = 0; i < g1->nbCols; i++) {

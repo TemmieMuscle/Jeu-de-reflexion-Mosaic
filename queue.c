@@ -9,22 +9,6 @@
 
 /* *********************************************************** */
 
-struct queue_s {
-  struct element_s *head;
-  struct element_s *tail;
-  unsigned int length;
-};
-
-/* *********************************************************** */
-
-struct element_s {
-  int i;
-  int j;
-  color couleur;
-  struct element_s *next;
-  struct element_s *prev;
-};
-
 /* *********************************************************** */
 
 typedef struct element_s element_t;
