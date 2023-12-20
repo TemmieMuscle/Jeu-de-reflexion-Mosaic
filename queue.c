@@ -32,34 +32,28 @@ struct File* creerFile() {
 void enfiler(struct File* file, int donnee) {
     struct NoeudFile* temp = nouveauNoeud(donnee);
 
-    // Si la file est vide, le nouvel élément est à la fois le début et la fin
     if (file->fin == NULL) {
         file->debut = file->fin = temp;
         return;
     }
 
-    // Ajout du nouvel élément à la fin de la file et mise à jour de la fin
     file->fin->suivant = temp;
     file->fin = temp;
 }
 
 // Defiler un élément de la file
 void defiler(struct File* file) {
-    // Si la file est vide, rien à défiler
     if (file->debut == NULL) {
         return;
     }
 
-    // Stockage temporaire du début et déplacement du début vers l'élément suivant
     struct NoeudFile* temp = file->debut;
     file->debut = file->debut->suivant;
 
-    // Si le début devient NULL, la fin doit aussi devenir NULL car il n'y a plus d'éléments dans la file
     if (file->debut == NULL) {
         file->fin = NULL;
     }
 
-    // Libération de la mémoire du nœud défilé
     free(temp);
 }
 

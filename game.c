@@ -6,6 +6,7 @@
 
 #include "game_ext.h"
 #include "game_struct.h"
+#include "stack.c"
 
 game game_new(constraint *constraints, color *colors) {
   if (constraints == NULL) {
@@ -349,24 +350,23 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
 }
 
 void game_play_move(game g, uint i, uint j, color c) {
-  if (g == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
-    exit(EXIT_FAILURE);
-  }
-  if (i > g->nbRows || j > g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites");
-    exit(EXIT_FAILURE);
-  }
-  if (c != WHITE && c != BLACK && c != EMPTY) {
-    fprintf(stderr, "indices 'c' est une mauvaise couleur");
-    exit(EXIT_FAILURE);
-  }
-  g->undo.i = i;
-  g->undo.j = j;
-  g->undo.couleur = game_get_color(g, i, j);
+    if (g == NULL) {
+        fprintf(stderr, "Pointeur NULL passé en argument");
+        exit(EXIT_FAILURE);
+    }
+    if (i > g->nbRows || j > g->nbCols) {
+        fprintf(stderr, "indices 'i' ou 'j' hors limites");
+        exit(EXIT_FAILURE);
+    }
+    if (c != WHITE && c != BLACK && c != EMPTY) {
+        fprintf(stderr, "indices 'c' est une mauvaise couleur");
+        exit(EXIT_FAILURE);
+    }
+    pushUndoRedo(&(g->undo),i, j, game_get_color(g, i, j));
 
-  game_set_color(g, i, j, c);
+    game_set_color(g, i, j, c);
 }
+
 
 bool game_won(cgame g) {
   if (g == NULL) {

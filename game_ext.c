@@ -7,6 +7,7 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_struct.h"
+#include "stack.h"
 
 game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
                   color *colors, bool wrapping, neighbourhood neigh) {
@@ -105,19 +106,19 @@ neighbourhood game_get_neighbourhood(cgame g) {
 }
 
 void game_undo(game g) {
-  if (g->undo.i) {
-    g->redo.i = g->undo.i;
-    g->redo.j = g->undo.j;
-    g->redo.couleur = game_get_color(g, g->undo.i, g->undo.j);
-    game_play_move(g, g->undo.i, g->undo.j, g->undo.couleur);
-  }
+    if (!isEmpty(g->undo)) {
+        UndoRedoElement action = g->undo->elements[g->undo->top];
+        popUndoRedo(g->undo);
+        g->redo->elements[++(g->redo->top)] = action;
+        game_play_move(g, action.i, action.j, action.couleur);
+    }
 }
 
 void game_redo(game g) {
-  if (g->redo.i) {
-    g->undo.i = g->redo.i;
-    g->undo.j = g->redo.j;
-    g->undo.couleur = g->redo.couleur;
-    game_play_move(g, g->redo.i, g->redo.j, g->redo.couleur);
-  }
+    if (!isEmpty(g->redo)) {
+        UndoRedoElement action = g->redo->elements[g->redo->top];
+        popUndoRedo(g->redo);
+        g->undo->elements[++(g->undo->top)] = action;
+        game_play_move(g, action.i, action.j, action.couleur);
+    }
 }

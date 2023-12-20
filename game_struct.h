@@ -8,19 +8,19 @@ typedef struct {
   int i;
   int j;
   color couleur;
-} undo_s;
+} UndoRedoElement;
 
 typedef struct {
-  int i;
-  int j;
-  color couleur;
-} redo_s;
+    UndoRedoElement *elements;
+    int top;
+    int capacity;
+} UndoRedoStack;
 
 struct game_s {
   constraint *constraints;
   color *colors;
-  undo_s undo;
-  redo_s redo;
+  UndoRedoStack *undo;
+  UndoRedoStack *redo;
   bool isWrapping;
   neighbourhood neighbourhoodType;
   uint nbRows;

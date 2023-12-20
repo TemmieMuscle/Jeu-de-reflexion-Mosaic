@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "game_struct.h"
 
 // Structure pour représenter un élément dans la pile
 typedef struct NoeudPile {
@@ -30,7 +31,7 @@ void empiler(Pile* pile, int donnee) {
 // Fonction pour dépiler un élément de la pile
 void depiler(Pile* pile) {
     if (pile->sommet == NULL) {
-        return; // Pile vide, rien à dépiler
+        return;
     }
 
     NoeudPile* temp = pile->sommet;
@@ -41,27 +42,41 @@ void depiler(Pile* pile) {
 // Fonction pour accéder à l'élément en sommet de la pile sans le dépiler
 int sommet(Pile* pile) {
     if (pile->sommet == NULL) {
-        return -1; // Pile vide, pas d'élément en sommet
+        return -1;
     }
     return pile->sommet->donnee;
 }
 
-// Exemple d'utilisation
-int main() {
-    // Initialisation de la pile
-    Pile* maPile = initPile();
+// Fonction pour initialiser une pile Undo ou Redo
+void initUndoRedoStack(UndoRedoStack *stack, int capacity) {
+    stack->capacity = capacity;
+    stack->top = -1;
+    stack->elements = (UndoRedoElement *)malloc(capacity * sizeof(UndoRedoElement));
+}
 
-    // Exemples d'ajout d'éléments à la pile
-    empiler(maPile, 10);
-    empiler(maPile, 20);
-    empiler(maPile, 30);
+// Fonction pour vérifier si la pile Undo ou Redo est vide
+int isEmpty(UndoRedoStack *stack) {
+    return stack->top == -1;
+}
 
-    // Exemple de dépilement d'élément de la pile
-    depiler(maPile);
+// Fonction pour vérifier si la pile Undo ou Redo est pleine
+int isFull(UndoRedoStack *stack) {
+    return stack->top == stack->capacity - 1;
+}
 
-    // Exemple d'accès à l'élément en sommet de la pile sans le dépiler
-    int sommetPile = sommet(maPile);
-    printf("Element en sommet de la pile : %d\n", sommetPile);
+// Fonction pour empiler un élément dans la pile Undo ou Redo
+void pushUndoRedo(UndoRedoStack *stack, int i, int j, color couleur) {
+    if (isFull(stack)) {
+        return;
+    }
+    UndoRedoElement element = {i, j, couleur};
+    stack->elements[++stack->top] = element;
+}
 
-    return 0;
+// Fonction pour dépiler un élément de la pile Undo ou Redo
+void popUndoRedo(UndoRedoStack *stack) {
+    if (isEmpty(stack)) {
+        return;
+    }
+    --stack->top;
 }
