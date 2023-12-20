@@ -80,3 +80,11 @@ void popUndoRedo(UndoRedoStack *stack) {
     }
     --stack->top;
 }
+
+// Fonction pour libérer la mémoire allouée pour la pile Undo ou Redo
+void destroyUndoRedoStack(UndoRedoStack *stack) {
+    free(stack->elements);
+    stack->elements = NULL; // Assure que le pointeur est nul après la libération de la mémoire
+    stack->top = -1;
+    stack->capacity = 0;
+}

@@ -10,6 +10,8 @@ void print_help() {
   printf("- press 'w <i> <j>' to set square (i,j) white\n");
   printf("- press 'b <i> <j>' to set square (i,j) black\n");
   printf("- press 'e <i> <j>' to set square (i,j) empty\n");
+  printf("- press 'z' to undo\n");
+  printf("- press 'y' to redo\n");
   printf("- press 'r' to restart\n");
   printf("- press 'q' to quit\n");
 }
@@ -127,6 +129,12 @@ int main(void) {
     if (userInput == 'h' || userInput == 'H') {
       printf("action : help\n");
       print_help();
+    } else if (userInput == 'z' || userInput == 'Z') {
+      printf("action : undo\n");
+      game_undo(g);
+    } else if (userInput == 'y' || userInput == 'Y') {
+      printf("action : redo\n");
+      game_redo(g);
     } else if (userInput == 'r' || userInput == 'R') {
       printf("action : restart\n");
       game_restart(g);
