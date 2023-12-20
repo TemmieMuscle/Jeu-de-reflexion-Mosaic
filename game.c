@@ -400,6 +400,12 @@ bool game_won(cgame g) {
       }
     }
   }
+  if (g->undo) {
+    destroyUndoRedoStack(g->undo);
+  }
+  if (g->redo) {
+    destroyUndoRedoStack(g->redo);
+  }
   return true;
 }
 
