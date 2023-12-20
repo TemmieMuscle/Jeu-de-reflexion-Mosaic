@@ -74,7 +74,7 @@ void initUndoRedoStack(UndoRedoStack* stack, int capacity) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  if (capacity<0) {
+  if (capacity < 0) {
     fprintf(stderr, "Capacité négative");
     exit(EXIT_FAILURE);
   }

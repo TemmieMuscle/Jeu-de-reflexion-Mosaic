@@ -89,19 +89,19 @@ bool game_equal(cgame g1, cgame g2) {
       if (game_get_constraint(g1, i, j) != game_get_constraint(g2, i, j)) {
         return false;
       }
-      if (game_get_status(g1,i,j) != game_get_status(g2,i,j)){
+      if (game_get_status(g1, i, j) != game_get_status(g2, i, j)) {
         return false;
       }
-      if (g1->isWrapping != g2->isWrapping){
+      if (g1->isWrapping != g2->isWrapping) {
         return false;
       }
-      if (g1->neighbourhoodType != g2->neighbourhoodType){
+      if (g1->neighbourhoodType != g2->neighbourhoodType) {
         return false;
       }
-      if (g1->redo != g2->redo){
+      if (g1->redo != g2->redo) {
         return false;
       }
-      if (g1->undo != g2->undo){
+      if (g1->undo != g2->undo) {
         return false;
       }
     }

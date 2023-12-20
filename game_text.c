@@ -5,6 +5,7 @@
 #include "game_aux.h"
 #include "game_ext.h"
 #include "game_struct.h"
+#include "stack.h"
 
 void print_help() {
   printf("- press 'w <i> <j>' to set square (i,j) white\n");
@@ -164,6 +165,12 @@ int main(void) {
       game_play_move(g, i, j, EMPTY);
     } else if (userInput == 'q' || userInput == 'Q') {
       printf("What a shame, you gave up :-(\n");
+      if (g->undo) {
+        destroyUndoRedoStack(g->undo);
+      }
+      if (g->redo) {
+        destroyUndoRedoStack(g->redo);
+      }
       return EXIT_SUCCESS;
     }
     while ((c = getchar()) != '\n' && c != EOF)
