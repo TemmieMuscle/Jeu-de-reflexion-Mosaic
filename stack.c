@@ -82,6 +82,10 @@ void initUndoRedoStack(UndoRedoStack* stack, int capacity) {
   stack->top = -1;
   stack->elements =
       (UndoRedoElement*)malloc(capacity * sizeof(UndoRedoElement));
+  if (stack->elements == NULL) {
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
 }
 
 // Fonction pour vérifier si la pile Undo ou Redo est vide
@@ -133,13 +137,13 @@ void destroyUndoRedoStack(UndoRedoStack* stack) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  
+
   while (!isEmpty(stack)) {
     UndoRedoElement* element = &stack->elements[stack->top];
     free(element);
     popUndoRedo(stack);
   }
-  
+
   free(stack->elements);
   free(stack);
 }
