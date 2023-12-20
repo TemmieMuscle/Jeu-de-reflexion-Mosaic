@@ -26,9 +26,9 @@ game game_new(constraint *constraints, color *colors) {
     }
     newGame->constraints[i] = constraints[i];
   }
-  return newGame;
   newGame->nbCols = DEFAULT_SIZE;
   newGame->nbRows = DEFAULT_SIZE;
+  return newGame;
 }
 
 game game_new_empty(void) {
