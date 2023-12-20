@@ -107,42 +107,44 @@ neighbourhood game_get_neighbourhood(cgame g) {
 
 void game_undo(game g) {
   if (g == NULL) {
-        fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
+  if (!isEmpty(g->undo)) {
+    if (g->redo == NULL) {
+      g->redo = malloc(sizeof(UndoRedoStack));
+      if (g->undo == NULL) {
+        fprintf(stderr, "Erreur d'allocation pour la pile Undo/Redo");
         exit(EXIT_FAILURE);
+      }
+      initUndoRedoStack(g->redo, 10);
     }
-    if (!isEmpty(g->undo)) {
-        if(g->redo==NULL){
-          g->redo = malloc(sizeof(UndoRedoStack));
-          if (g->undo == NULL) {
-              fprintf(stderr, "Erreur d'allocation pour la pile Undo/Redo");
-              exit(EXIT_FAILURE);
-          }
-        initUndoRedoStack(g->redo, 10);
-        }
-        UndoRedoElement action = g->undo->elements[g->undo->top];
-        popUndoRedo(g->undo);
-        pushUndoRedo(g->redo,action.i, action.j, game_get_color(g,action.i,action.j));
-        game_set_color(g, action.i, action.j, action.couleur);
-    }
+    UndoRedoElement action = g->undo->elements[g->undo->top];
+    popUndoRedo(g->undo);
+    pushUndoRedo(g->redo, action.i, action.j,
+                 game_get_color(g, action.i, action.j));
+    game_set_color(g, action.i, action.j, action.couleur);
+  }
 }
 
 void game_redo(game g) {
   if (g == NULL) {
-        fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
+  if (!isEmpty(g->redo)) {
+    if (g->undo == NULL) {
+      g->undo = malloc(sizeof(UndoRedoStack));
+      if (g->undo == NULL) {
+        fprintf(stderr, "Erreur d'allocation pour la pile Undo/Redo");
         exit(EXIT_FAILURE);
+      }
+      initUndoRedoStack(g->undo, 10);
     }
-    if (!isEmpty(g->redo)) {
-        if(g->undo == NULL){
-            g->undo = malloc(sizeof(UndoRedoStack));
-            if (g->undo == NULL) {
-                fprintf(stderr, "Erreur d'allocation pour la pile Undo/Redo");
-                exit(EXIT_FAILURE);
-            }
-            initUndoRedoStack(g->undo, 10);
-        }
-        UndoRedoElement action = g->redo->elements[g->redo->top];
-        popUndoRedo(g->redo);
-        pushUndoRedo(g->undo,action.i, action.j, game_get_color(g,action.i,action.j));
-        game_set_color(g, action.i, action.j, action.couleur);
-    }
+    UndoRedoElement action = g->redo->elements[g->redo->top];
+    popUndoRedo(g->redo);
+    pushUndoRedo(g->undo, action.i, action.j,
+                 game_get_color(g, action.i, action.j));
+    game_set_color(g, action.i, action.j, action.couleur);
+  }
 }

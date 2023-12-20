@@ -350,31 +350,29 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
 }
 
 void game_play_move(game g, uint i, uint j, color c) {
-    if (g == NULL) {
-        fprintf(stderr, "Pointeur NULL passé en argument");
-        exit(EXIT_FAILURE);
-    }
-    if (i >= g->nbRows || j >= g->nbCols) {
-        fprintf(stderr, "indices 'i' ou 'j' hors limites");
-        exit(EXIT_FAILURE);
-    }
-    if (c != WHITE && c != BLACK && c != EMPTY) {
-        fprintf(stderr, "indices 'c' est une mauvaise couleur");
-        exit(EXIT_FAILURE);
-    }
+  if (g == NULL) {
+    fprintf(stderr, "Pointeur NULL passé en argument");
+    exit(EXIT_FAILURE);
+  }
+  if (i >= g->nbRows || j >= g->nbCols) {
+    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    exit(EXIT_FAILURE);
+  }
+  if (c != WHITE && c != BLACK && c != EMPTY) {
+    fprintf(stderr, "indices 'c' est une mauvaise couleur");
+    exit(EXIT_FAILURE);
+  }
+  if (g->undo == NULL) {
+    g->undo = malloc(sizeof(UndoRedoStack));
     if (g->undo == NULL) {
-        g->undo = malloc(sizeof(UndoRedoStack));
-        if (g->undo == NULL) {
-            fprintf(stderr, "Erreur d'allocation pour la pile Undo/Redo");
-            exit(EXIT_FAILURE);
-        }
-        initUndoRedoStack(g->undo, 10);
+      fprintf(stderr, "Erreur d'allocation pour la pile Undo/Redo");
+      exit(EXIT_FAILURE);
     }
-    pushUndoRedo(g->undo, i, j, game_get_color(g, i, j));
-    game_set_color(g, i, j, c);
+    initUndoRedoStack(g->undo, 10);
+  }
+  pushUndoRedo(g->undo, i, j, game_get_color(g, i, j));
+  game_set_color(g, i, j, c);
 }
-
-
 
 bool game_won(cgame g) {
   if (g == NULL) {
@@ -401,10 +399,10 @@ void game_restart(game g) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  if(g->undo){
+  if (g->undo) {
     destroyUndoRedoStack(g->undo);
   }
-  if(g->redo){
+  if (g->redo) {
     destroyUndoRedoStack(g->redo);
   }
   for (int i = 0; i < g->nbRows * g->nbCols; i++) {
