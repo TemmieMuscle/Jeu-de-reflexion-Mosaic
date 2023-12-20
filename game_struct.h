@@ -11,9 +11,9 @@ typedef struct {
 } UndoRedoElement;
 
 typedef struct {
-    UndoRedoElement *elements;
-    int top;
-    int capacity;
+  UndoRedoElement *elements;
+  int top;
+  int capacity;
 } UndoRedoStack;
 
 struct game_s {
@@ -26,6 +26,5 @@ struct game_s {
   uint nbRows;
   uint nbCols;
 };
-
 
 #endif /*STRUCT_H*/

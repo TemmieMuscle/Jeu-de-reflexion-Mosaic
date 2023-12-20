@@ -6,14 +6,14 @@
 
 // Structure pour représenter un élément de la file
 struct NoeudFile {
-    int donnee;
-    struct NoeudFile* suivant;
+  int donnee;
+  struct NoeudFile* suivant;
 };
 
 // Structure pour représenter la file
 struct File {
-    struct NoeudFile* debut;
-    struct NoeudFile* fin;
+  struct NoeudFile* debut;
+  struct NoeudFile* fin;
 };
 
 struct NoeudFile* nouveauNoeud(int donnee);
