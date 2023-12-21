@@ -85,7 +85,12 @@ bool test_game_is_wrapping(void) {
   assert(game_is_wrapping(g) ==
          false);  // Assuming wrapping is enabled for default game
 
+  game g2 = game_new_empty_ext(5,4,true,FULL);
+  assert(game_is_wrapping(g2) ==
+         true);
+
   game_delete(g);
+  game_delete(g2);
   return true;
 }
 
