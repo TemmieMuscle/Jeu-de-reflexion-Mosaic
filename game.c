@@ -116,12 +116,6 @@ void game_delete(game g) {
     free(g->constraints);
     free(g->colors);
     free(g);
-    if(g->undo!=NULL){
-      queue_free(g->undo);
-    }
-    if(g->redo!=NULL){
-      queue_free(g->redo);
-    }  
   }
 }
 
@@ -427,10 +421,10 @@ void game_restart(game g) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
-  if (g->undo!=NULL) {
+  if (g->undo) {
     queue_clear(g->undo);
   }
-  if (g->redo!=NULL) {
+  if (g->redo) {
     queue_clear(g->redo);
   }
   for (int i = 0; i < g->nbRows * g->nbCols; i++) {
