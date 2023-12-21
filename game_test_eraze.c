@@ -8,7 +8,7 @@
 #include "game_aux.h"
 #include "game_struct.h"
 
-bool test_game_play_move(void) { 
+bool test_game_play_move(void) {
   game g = game_default();
 
   game_play_move(g, 1, 2, WHITE);
@@ -22,14 +22,16 @@ bool test_game_play_move(void) {
   game_play_move(g, 3, 4, EMPTY);
   assert(game_get_color(g, 3, 4) == EMPTY);
 
-  color avant = game_get_color(g,3,1);
-  if (avant == WHITE){
-  game_play_move(g,3,1,BLACK);
+  color avant = game_get_color(g, 3, 1);
+  if (avant == WHITE) {
+    game_play_move(g, 3, 1, BLACK);
+  } else {
+    game_play_move(g, 3, 1, WHITE);
   }
-  game_play_move(g,3,1,WHITE);
-  color apres = game_get_color(g,3,1);
 
-  if (avant == apres){
+  color apres = game_get_color(g, 3, 1);
+
+  if (avant == apres) {
     game_delete(g);
     return false;
   }
@@ -46,7 +48,8 @@ bool test_game_get_next_square(void) {
   if (pj_next || pi_next) {
   }
 
-  if (game_get_next_square(g, 1, 1, DOWN, &pi_next, &pj_next) == true && pi_next == 2 && pj_next == 1){
+  if (game_get_next_square(g, 1, 1, DOWN, &pi_next, &pj_next) == true &&
+      pi_next == 2 && pj_next == 1) {
     return true;
   }
   return false;
@@ -65,12 +68,13 @@ bool test_game_get_next_square(void) {
   assert(game_get_next_square(g, 0, 0, LEFT, &pi_next, &pj_next) == false);
   assert(game_get_next_square(g, 0, 0, UP_LEFT, &pi_next, &pj_next) == false);
   assert(game_get_next_square(g, 0, 0, DOWN_LEFT, &pi_next, &pj_next) == false);
-  
+
   assert(game_get_next_square(g, 4, 4, DOWN_LEFT, &pi_next, &pj_next) == false);
-  assert(game_get_next_square(g, 4, 4, DOWN_RIGHT, &pi_next, &pj_next) == false);
-  assert(game_get_next_square(g, 4, 4, UP_RIGHT, &pi_next, &pj_next) == false);
-  assert(game_get_next_square(g, 4, 4, DOWN, &pi_next, &pj_next) == false);
-  assert(game_get_next_square(g, 4, 4, RIGHT, &pi_next, &pj_next) == false);*/
+  assert(game_get_next_square(g, 4, 4, DOWN_RIGHT, &pi_next, &pj_next) ==
+  false); assert(game_get_next_square(g, 4, 4, UP_RIGHT, &pi_next, &pj_next) ==
+  false); assert(game_get_next_square(g, 4, 4, DOWN, &pi_next, &pj_next) ==
+  false); assert(game_get_next_square(g, 4, 4, RIGHT, &pi_next, &pj_next) ==
+  false);*/
 
   game_delete(g);
   return true;

@@ -215,9 +215,9 @@ bool test_game_won() {
                       WHITE, WHITE, WHITE, WHITE, WHITE, WHITE, WHITE,
                       WHITE, WHITE, WHITE, WHITE, WHITE, WHITE, WHITE,
                       WHITE, WHITE, WHITE, WHITE};
-  game g2 = game_new(constraints,colors);
-  game_play_move(g2,0,0,WHITE);
-  assert(game_won(g2)==true);
+  game g2 = game_new(constraints, colors);
+  game_play_move(g2, 0, 0, WHITE);
+  assert(game_won(g2) == true);
   game_delete(g2);
   return true;
 }

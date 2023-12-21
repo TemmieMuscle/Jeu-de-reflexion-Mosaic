@@ -81,7 +81,7 @@ void queue_free(queue *q);
 the provided destroy function on every element's data. */
 void queue_free_full(queue *q, void (*destroy)(void *));
 
-void queue_copy(queue *q1,queue *q2);
+void queue_copy(queue *q1, queue *q2);
 
 //@}
 
