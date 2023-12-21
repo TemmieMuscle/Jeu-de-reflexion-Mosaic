@@ -65,7 +65,11 @@ bool test_game_nb_rows(void) {
   game g = game_default();
   assert(game_nb_rows(g) == DEFAULT_SIZE);  // Assuming 5 rows for default game
 
+  game g2 = game_new_empty_ext(5,4,true,FULL);
+  assert(game_nb_rows(g2) == 5); 
+
   game_delete(g);
+  game_delete(g2);
   return true;
 }
 
@@ -75,7 +79,11 @@ bool test_game_nb_cols(void) {
   assert(game_nb_cols(g) ==
          DEFAULT_SIZE);  // Assuming 5 columns for default game
 
+  game g2 = game_new_empty_ext(5,4,true,FULL);
+  assert(game_nb_cols(g2) == 4); 
+
   game_delete(g);
+  game_delete(g2);
   return true;
 }
 
@@ -100,7 +108,24 @@ bool test_game_get_neighbourhood(void) {
   assert(game_get_neighbourhood(g) ==
          FULL);  // Assuming unknown neighborhood for default game
 
+  game g1 = game_new_empty_ext(5,4,true,FULL);
+  assert(game_get_neighbourhood(g1) ==
+         FULL);
+  game g2 = game_new_empty_ext(5,4,true,ORTHO);
+  assert(game_get_neighbourhood(g2) ==
+         ORTHO);
+  game g3 = game_new_empty_ext(5,4,true,FULL_EXCLUDE);
+  assert(game_get_neighbourhood(g3) ==
+         FULL_EXCLUDE);
+  game g4 = game_new_empty_ext(5,4,true,ORTHO_EXCLUDE);
+  assert(game_get_neighbourhood(g4) ==
+         ORTHO_EXCLUDE);
+
   game_delete(g);
+  game_delete(g1);
+  game_delete(g2);
+  game_delete(g3);
+  game_delete(g4);
   return true;
 }
 
