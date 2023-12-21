@@ -36,7 +36,8 @@ bool test_game_copy(void) {
 bool test_game_equal(void) { /* 05 */
   game g1 = game_default();
   game g2 = game_copy(g1);
-  game g3 = game_new_empty();
+  game g3 = game_default();
+  game_play_move(g3, 1, 2, WHITE);
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_get_status(g1, i, j) != game_get_status(g2, i, j)) {
