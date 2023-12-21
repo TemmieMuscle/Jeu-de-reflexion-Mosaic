@@ -72,8 +72,8 @@ game game_copy(cgame g) {
   }
   game g2 = game_new_ext(g->nbRows, g->nbCols, g->constraints, g->colors,
                          g->isWrapping, g->neighbourhoodType);
-  if(g->undo){
-      queue_copy(g->undo, g->redo);
+  if (g->undo) {
+    queue_copy(g->undo, g->redo);
   }
   return g2;
 }
@@ -83,10 +83,10 @@ bool game_equal(cgame g1, cgame g2) {
     fprintf(stderr, "arguments invalides");
     exit(EXIT_FAILURE);
   }
-  if (g1->nbCols != g2->nbCols || 
-      g1->nbRows != g2->nbRows ||
+  if (g1->nbCols != g2->nbCols || g1->nbRows != g2->nbRows ||
       g1->isWrapping != g2->isWrapping ||
-      g1->neighbourhoodType != g2->neighbourhoodType || g1->redo != g2->redo || g1->undo != g2->undo) {
+      g1->neighbourhoodType != g2->neighbourhoodType || g1->redo != g2->redo ||
+      g1->undo != g2->undo) {
     return false;
   }
   for (int i = 0; i < g1->nbCols; i++) {
@@ -401,7 +401,8 @@ bool game_won(cgame g) {
       if (game_get_color(g, i, j) == EMPTY) {
         return false;
       }
-      if (game_get_constraint(g, i, j) != UNCONSTRAINED && game_get_status(g, i, j) != SATISFIED) {
+      if (game_get_constraint(g, i, j) != UNCONSTRAINED &&
+          game_get_status(g, i, j) != SATISFIED) {
         return false;
       }
     }
