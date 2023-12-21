@@ -118,8 +118,11 @@ bool test_game_nb_neighbors(void) {
 bool test_game_restart(void) { /* 07 */
   game g = game_default();
   game g2 = game_default();
+  
   game_play_move(g2, 1, 1, WHITE);
+  game_play_move(g2, 1, 2, BLACK);
   game_restart(g2);
+
   bool result = game_equal(g2, g);
   game_delete(g);
   game_delete(g2);
