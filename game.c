@@ -116,6 +116,12 @@ void game_delete(game g) {
     free(g->constraints);
     free(g->colors);
     free(g);
+    if(g->undo){
+      queue_clear(g->undo);
+    }
+    if(g->redo){
+      queue_clear(g->redo);
+    }
   }
 }
 
