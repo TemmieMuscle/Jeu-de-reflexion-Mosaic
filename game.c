@@ -60,6 +60,8 @@ game game_new_empty(void) {
   newGame->nbRows = DEFAULT_SIZE;
   newGame->isWrapping = false;
   newGame->neighbourhoodType = FULL;
+  newGame->redo=queue_new();
+  newGame->undo=queue_new();
   return newGame;
 }
 
@@ -384,13 +386,6 @@ void game_play_move(game g, uint i, uint j, color c) {
   if (c != WHITE && c != BLACK && c != EMPTY) {
     fprintf(stderr, "indices 'c' est une mauvaise couleur");
     exit(EXIT_FAILURE);
-  }
-  if (g->undo == NULL) {
-    g->undo = queue_new();
-    if (g->undo == NULL) {
-      fprintf(stderr, "Erreur d'allocation pour la file Undo/Redo");
-      exit(EXIT_FAILURE);
-    }
   }
   if(g->redo){
     queue_clear(g->redo);
