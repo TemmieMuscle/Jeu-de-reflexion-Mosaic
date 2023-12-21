@@ -200,3 +200,14 @@ void queue_free_full(queue *q, void (*destroy)(void *)) {
 }
 
 /* *********************************************************** */
+
+void queue_copy(queue *q1, queue *q2){
+  if(q1==NULL||q2==NULL){
+    fprintf(stderr,"Au moins une des files est inexistante");
+    exit(EXIT_SUCCESS);
+  }
+  q2->head=q1->head;
+  q2->tail=q1->tail;
+  q2->length=queue_length(q1);
+  
+}
