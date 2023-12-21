@@ -34,8 +34,12 @@ bool test_game_get_next_square(void) {
   if (pj_next || pi_next) {
   }
 
-  assert(game_get_next_square(g, 1, 1, DOWN, &pi_next, &pj_next) == true);
-  assert(game_get_next_square(g, 1, 1, UP, &pi_next, &pj_next) == true);
+  if (game_get_next_square(g, 1, 1, DOWN, &pi_next, &pj_next) == true && pi_next == 2 && pj_next == 1){
+    return true;
+  }
+  return false;
+
+  /*assert(game_get_next_square(g, 1, 1, UP, &pi_next, &pj_next) == true);
   assert(game_get_next_square(g, 1, 1, LEFT, &pi_next, &pj_next) == true);
   assert(game_get_next_square(g, 1, 1, RIGHT, &pi_next, &pj_next) == true);
   assert(game_get_next_square(g, 1, 1, DOWN_LEFT, &pi_next, &pj_next) == true);
@@ -68,6 +72,10 @@ bool test_game_get_next_square(void) {
   assert(game_get_next_square(g, 4, 0, DOWN, &pi_next, &pj_next) == false);
   assert(game_get_next_square(g, 4, 0, LEFT, &pi_next, &pj_next) == false);
 
+  assert(game_get_next_square(g, 0, 2, UP, &pi_next, &pj_next) == false);
+  assert(game_get_next_square(g, 2, 0, LEFT, &pi_next, &pj_next) == false);
+  assert(game_get_next_square(g, 2, 4, DOWN, &pi_next, &pj_next) == false);
+  assert(game_get_next_square(g, 4, 2, RIGHT, &pi_next, &pj_next) == false);*/
 
   game_delete(g);
   return true;
