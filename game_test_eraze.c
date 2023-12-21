@@ -68,6 +68,10 @@ bool test_game_get_next_square(void) {
   assert(game_get_next_square(g, 4, 0, DOWN, &pi_next, &pj_next) == false);
   assert(game_get_next_square(g, 4, 0, LEFT, &pi_next, &pj_next) == false);
 
+  assert(game_get_next_square(g, 0, 2, UP, &pi_next, &pj_next) == false);
+  assert(game_get_next_square(g, 2, 0, LEFT, &pi_next, &pj_next) == false);
+  assert(game_get_next_square(g, 2, 4, DOWN, &pi_next, &pj_next) == false);
+  assert(game_get_next_square(g, 4, 2, RIGHT, &pi_next, &pj_next) == false);
 
   game_delete(g);
   return true;
