@@ -165,13 +165,7 @@ int main(void) {
       game_play_move(g, i, j, EMPTY);
     } else if (userInput == 'q' || userInput == 'Q') {
       printf("What a shame, you gave up :-(\n");
-      if (g->undo) {
-        queue_clear(g->undo);
-      }
-      if (g->redo) {
-        queue_clear(g->redo);
-      }
-      return EXIT_SUCCESS;
+      game_delete(g);
     }
     while ((c = getchar()) != '\n' && c != EOF)
       ;
