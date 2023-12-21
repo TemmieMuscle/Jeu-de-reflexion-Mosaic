@@ -105,12 +105,13 @@ bool test_game_undo(void) {
   game_play_move(g, 0, 0, BLACK);
   game_play_move(g, 2, 2, WHITE);
   game_play_move(g, 2, 2, BLACK);
+  game_play_move(g, 3, 2, BLACK);
 
   // Annuler un mouvement
   game_undo(g);
 
   // Vérifier si le mouvement a bien été annulé
-  if (game_get_color(g, 2, 2) != WHITE) {
+  if (game_get_color(g, 2, 2) != WHITE||game_get_color(g, 3, 2) != EMPTY) {
     return false;
   }
 
