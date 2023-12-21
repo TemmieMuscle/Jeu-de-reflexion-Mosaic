@@ -9,7 +9,7 @@
 #include "game_struct.h"
 
 bool test_game_play_move(void) {
-  game g = game_new_empty();
+  game g = game_default();
 
   game_play_move(g, 1, 2, WHITE);
   assert(game_get_color(g, 1, 2) == WHITE);
