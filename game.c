@@ -73,10 +73,7 @@ game game_copy(cgame g) {
   game g2 = game_new_ext(g->nbRows, g->nbCols, g->constraints, g->colors,
                          g->isWrapping, g->neighbourhoodType);
   if(g->undo){
-      g2->undo = g->undo;
-  }
-  if(g->redo){
-      g2->redo = g->redo;
+      queue_copy(g->undo, g->redo);
   }
   return g2;
 }
