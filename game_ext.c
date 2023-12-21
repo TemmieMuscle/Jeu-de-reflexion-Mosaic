@@ -74,6 +74,8 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
   newGame->nbRows = nb_rows;
   newGame->isWrapping = wrapping;
   newGame->neighbourhoodType = neigh;
+  newGame->redo=queue_new();
+  newGame->undo=queue_new();
   return newGame;
 }
 
