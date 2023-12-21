@@ -11,14 +11,16 @@
 bool test_game_play_move(void) {
   game g = game_new_empty();
 
-  game_play_move(g, 1, 1, WHITE);
-  assert(game_get_color(g, 1, 1) == WHITE);
+  game_play_move(g, 1, 2, WHITE);
+  assert(game_get_color(g, 1, 2) == WHITE);
+  assert(game_get_color(g, 2, 1) == EMPTY);
 
-  game_play_move(g, 2, 2, BLACK);
-  assert(game_get_color(g, 2, 2) == BLACK);
+  game_play_move(g, 2, 3, BLACK);
+  assert(game_get_color(g, 2, 3) == BLACK);
+  assert(game_get_color(g, 3, 2) == EMPTY);
 
-  game_play_move(g, 3, 3, EMPTY);
-  assert(game_get_color(g, 3, 3) == EMPTY);
+  game_play_move(g, 3, 4, EMPTY);
+  assert(game_get_color(g, 3, 4) == EMPTY);
 
   game_delete(g);
   return true;
