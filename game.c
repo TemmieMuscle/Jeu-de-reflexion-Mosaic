@@ -116,10 +116,10 @@ void game_delete(game g) {
     free(g->constraints);
     free(g->colors);
     free(g);
-    if(g->undo){
+    if(g->undo!=NULL){
       queue_free(g->undo);
     }
-    if(g->redo){
+    if(g->redo!=NULL){
       queue_free(g->redo);
     }
   }
