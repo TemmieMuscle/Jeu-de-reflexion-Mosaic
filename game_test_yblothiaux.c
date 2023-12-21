@@ -33,14 +33,13 @@ bool test_game_copy(void) {
   return false;
 }
 
-bool test_game_equal(void) {
+bool test_game_equal(void) { /* 05 */
   game g1 = game_default();
   game g2 = game_copy(g1);
   game g3 = game_new_empty();
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      if (game_get_status(g1, i, j) != game_get_status(g2, i, j) ||
-          game_get_color(g1, i, j) != game_get_color(g2, i, j)) {
+      if (game_get_status(g1, i, j) != game_get_status(g2, i, j) || game_get_color(g1, i, j) != game_get_color(g2, i, j)) {
         game_delete(g1);
         game_delete(g2);
         return false;
@@ -105,7 +104,7 @@ bool test_game_nb_neighbors(void) {
   return (result);
 }
 
-bool test_game_restart(void) {
+bool test_game_restart(void) { /* 07 */
   game g = game_default();
   game g2 = game_default();
   game_play_move(g2, 1, 1, WHITE);
