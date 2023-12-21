@@ -76,8 +76,8 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
   newGame->neighbourhoodType = neigh;
   newGame->redo = queue_new();
   newGame->undo = queue_new();
-  if(newGame->undo==NULL||newGame->redo==NULL){
-    fprintf(stderr,"Erreur d'allocation queues");
+  if (newGame->undo == NULL || newGame->redo == NULL) {
+    fprintf(stderr, "Erreur d'allocation queues");
     exit(EXIT_FAILURE);
   }
   return newGame;

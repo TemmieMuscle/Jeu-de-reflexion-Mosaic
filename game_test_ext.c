@@ -63,7 +63,7 @@ bool test_game_new_empty_ext(void) {
 bool test_game_nb_rows(void) {
   // Test cases for game_nb_rows
   game g = game_default();
-  assert(game_nb_rows(g) == 5);  // Assuming 5 rows for default game
+  assert(game_nb_rows(g) == DEFAULT_SIZE);  // Assuming 5 rows for default game
 
   game_delete(g);
   return true;
@@ -72,7 +72,8 @@ bool test_game_nb_rows(void) {
 bool test_game_nb_cols(void) {
   // Test cases for game_nb_cols
   game g = game_default();
-  assert(game_nb_cols(g) == 5);  // Assuming 5 columns for default game
+  assert(game_nb_cols(g) ==
+         DEFAULT_SIZE);  // Assuming 5 columns for default game
 
   game_delete(g);
   return true;
@@ -109,9 +110,10 @@ bool test_game_undo(void) {
 
   // Annuler un mouvement
   game_undo(g);
+  game_undo(g);
 
   // Vérifier si le mouvement a bien été annulé
-  if (game_get_color(g, 2, 2) != WHITE||game_get_color(g, 3, 2) != EMPTY) {
+  if (game_get_color(g, 2, 2) != WHITE || game_get_color(g, 3, 2) != EMPTY) {
     return false;
   }
 
