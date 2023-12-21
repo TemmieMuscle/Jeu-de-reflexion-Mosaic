@@ -123,6 +123,7 @@ void game_undo(game g) {
     element_t action = *(element_t *)queue_peek_tail(g->undo);
     queue_pop_tail(g->undo);
     queue_push_tail(g->redo, action);
+    g->redo->tail->couleur=game_get_color(g,action.i,action.j);
 
     game_set_color(g, action.i, action.j, action.couleur);
     // Pas besoin de libérer la mémoire car on manipule les éléments dans la
@@ -148,6 +149,7 @@ void game_redo(game g) {
     element_t action = *(element_t *)queue_peek_tail(g->redo);
     queue_pop_tail(g->redo);
     queue_push_tail(g->undo, action);
+    g->undo->tail->couleur=game_get_color(g,action.i,action.j);
 
     game_set_color(g, action.i, action.j, action.couleur);
     // Pas besoin de libérer la mémoire car on manipule les éléments dans la

@@ -386,7 +386,9 @@ void game_play_move(game g, uint i, uint j, color c) {
       exit(EXIT_FAILURE);
     }
   }
-
+  if(g->redo){
+    queue_clear(g->redo);
+  }
   element_t action;
   action.i = i;
   action.j = j;
