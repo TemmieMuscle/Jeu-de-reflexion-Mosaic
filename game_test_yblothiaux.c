@@ -39,7 +39,9 @@ bool test_game_equal(void) { /* 05 */
   game g3 = game_new_empty();
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
-      if (game_get_status(g1, i, j) != game_get_status(g2, i, j) || game_get_color(g1, i, j) != game_get_color(g2, i, j)) {
+      if (game_get_status(g1, i, j) != game_get_status(g2, i, j) ||
+          game_get_color(g1, i, j) != game_get_color(g2, i, j) ||
+          game_get_constraint(g1, i, j) != game_get_constraint(g2, i, j)) {
         game_delete(g1);
         game_delete(g2);
         return false;
