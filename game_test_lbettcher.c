@@ -172,6 +172,20 @@ bool test_game_won() {
     return false;
   }
   game_delete(g);
+  game gg = game_default();
+  for (int x = 0; x < DEFAULT_SIZE; x++) {
+    for (int y = 0; y < DEFAULT_SIZE; y++) {
+      game_set_color(gg, x, y, WHITE);
+    }
+  }
+
+  game_set_color(gg, 1, 1, BLACK);
+  game_set_constraint(gg, 1, 1, 6);
+  if (game_won(gg) != false) {
+    game_delete(gg);
+    return false;
+  }
+  game_delete(gg);
   constraint constraints[25] = {0,
                                 UNCONSTRAINED,
                                 UNCONSTRAINED,
@@ -201,10 +215,10 @@ bool test_game_won() {
                       WHITE, WHITE, WHITE, WHITE, WHITE, WHITE, WHITE,
                       WHITE, WHITE, WHITE, WHITE, WHITE, WHITE, WHITE,
                       WHITE, WHITE, WHITE, WHITE};
-  game gg = game_new(constraints,colors);
-  game_play_move(gg,0,0,WHITE);
-  assert(game_won(gg)==true);
-  game_delete(gg);
+  game g2 = game_new(constraints,colors);
+  game_play_move(g2,0,0,WHITE);
+  assert(game_won(g2)==true);
+  game_delete(g2);
   return true;
 }
 
