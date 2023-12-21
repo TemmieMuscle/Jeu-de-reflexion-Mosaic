@@ -8,7 +8,7 @@
 #include "game_aux.h"
 #include "game_struct.h"
 
-bool test_game_play_move(void) { /**/
+bool test_game_play_move(void) { 
   game g = game_default();
 
   game_play_move(g, 1, 2, WHITE);
@@ -21,6 +21,18 @@ bool test_game_play_move(void) { /**/
 
   game_play_move(g, 3, 4, EMPTY);
   assert(game_get_color(g, 3, 4) == EMPTY);
+
+  color avant = game_get_color(g,3,1);
+  if (avant == WHITE){
+  game_play_move(g,3,1,BLACK);
+  }
+  game_play_move(g,3,1,WHITE);
+  color apres = game_get_color(g,3,1);
+
+  if (avant == apres){
+    game_delete(g);
+    return false;
+  }
 
   game_delete(g);
   return true;
