@@ -74,8 +74,8 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
   newGame->nbRows = nb_rows;
   newGame->isWrapping = wrapping;
   newGame->neighbourhoodType = neigh;
-  newGame->redo=queue_new();
-  newGame->undo=queue_new();
+  newGame->redo = queue_new();
+  newGame->undo = queue_new();
   return newGame;
 }
 
@@ -117,7 +117,7 @@ void game_undo(game g) {
     element_t action = *(element_t *)queue_peek_tail(g->undo);
     queue_pop_tail(g->undo);
     queue_push_tail(g->redo, action);
-    g->redo->tail->couleur=game_get_color(g,action.i,action.j);
+    g->redo->tail->couleur = game_get_color(g, action.i, action.j);
 
     game_set_color(g, action.i, action.j, action.couleur);
     // Pas besoin de libérer la mémoire car on manipule les éléments dans la
@@ -135,13 +135,10 @@ void game_redo(game g) {
     element_t action = *(element_t *)queue_peek_tail(g->redo);
     queue_pop_tail(g->redo);
     queue_push_tail(g->undo, action);
-    g->undo->tail->couleur=game_get_color(g,action.i,action.j);
+    g->undo->tail->couleur = game_get_color(g, action.i, action.j);
 
     game_set_color(g, action.i, action.j, action.couleur);
     // Pas besoin de libérer la mémoire car on manipule les éléments dans la
     // file
   }
 }
-
-
-

@@ -108,8 +108,8 @@ int main(void) {
 
   game_print(g);
   char userInput;
-  int i, j, c;                                            
- 
+  int i, j, c;
+
   /*
   game_play_move(g,2,2,WHITE);
   game_print(g);
