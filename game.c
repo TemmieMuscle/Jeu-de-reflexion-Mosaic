@@ -401,10 +401,8 @@ bool game_won(cgame g) {
       if (game_get_color(g, i, j) == EMPTY) {
         return false;
       }
-      if (game_get_constraint(g, i, j) != UNCONSTRAINED) {
-        if (game_get_status(g, i, j) != SATISFIED) {
-          return false;
-        }
+      if (game_get_constraint(g, i, j) != UNCONSTRAINED && game_get_status(g, i, j) != SATISFIED) {
+        return false;
       }
     }
   }
