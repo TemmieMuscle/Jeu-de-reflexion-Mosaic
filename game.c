@@ -14,13 +14,12 @@ game game_new(constraint *constraints, color *colors) {
     exit(EXIT_FAILURE);
   }
   game newGame = game_new_empty();
-  if (newGame == NULL || newGame->constraints == NULL ||
-      newGame->colors == NULL) {
+  if (newGame == NULL || newGame->constraints == NULL) {
     fprintf(stderr, "erreur d'allocation");
     game_delete(newGame);
     exit(EXIT_FAILURE);
   }
-  for (unsigned i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE; i++) {
+  for (unsigned i = 0; i < newGame->nbCols * newGame->nbRows; i++) {
     if (colors != NULL) {
       newGame->colors[i] = colors[i];
     }
@@ -62,6 +61,10 @@ game game_new_empty(void) {
   newGame->neighbourhoodType = FULL;
   newGame->redo = queue_new();
   newGame->undo = queue_new();
+  if(newGame->undo==NULL||newGame->redo==NULL){
+    fprintf(stderr,"Erreur d'allocation queues");
+    exit(EXIT_FAILURE);
+  }
   return newGame;
 }
 
@@ -72,9 +75,6 @@ game game_copy(cgame g) {
   }
   game g2 = game_new_ext(g->nbRows, g->nbCols, g->constraints, g->colors,
                          g->isWrapping, g->neighbourhoodType);
-  if (g->undo) {
-    queue_copy(g->undo, g->redo);
-  }
   return g2;
 }
 
@@ -85,8 +85,7 @@ bool game_equal(cgame g1, cgame g2) {
   }
   if (g1->nbCols != g2->nbCols || g1->nbRows != g2->nbRows ||
       g1->isWrapping != g2->isWrapping ||
-      g1->neighbourhoodType != g2->neighbourhoodType || g1->redo != g2->redo ||
-      g1->undo != g2->undo) {
+      g1->neighbourhoodType != g2->neighbourhoodType) {
     return false;
   }
   for (int i = 0; i < g1->nbCols; i++) {
