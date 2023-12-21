@@ -61,8 +61,8 @@ game game_new_empty(void) {
   newGame->neighbourhoodType = FULL;
   newGame->redo = queue_new();
   newGame->undo = queue_new();
-  if(newGame->undo==NULL||newGame->redo==NULL){
-    fprintf(stderr,"Erreur d'allocation queues");
+  if (newGame->undo == NULL || newGame->redo == NULL) {
+    fprintf(stderr, "Erreur d'allocation queues");
     exit(EXIT_FAILURE);
   }
   return newGame;

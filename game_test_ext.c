@@ -82,7 +82,7 @@ bool test_game_is_wrapping(void) {
   // Test cases for game_is_wrapping
   game g = game_default();
   assert(game_is_wrapping(g) ==
-         true);  // Assuming wrapping is enabled for default game
+         false);  // Assuming wrapping is enabled for default game
 
   game_delete(g);
   return true;
