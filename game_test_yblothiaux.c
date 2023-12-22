@@ -61,48 +61,41 @@ bool test_game_copy(void) {
                       EMPTY, EMPTY, EMPTY, EMPTY};
 
   game g1 = game_new_ext(5, 5, constraints, colors, true, FULL);
-
   game g2 = game_copy(g1);
 
-  if (game_is_wrapping(g1) != game_is_wrapping(g2)) {
+  if (game_equal(g1, g2)==false){
     game_delete(g1);
     game_delete(g2);
     return false;
   }
-  if (game_get_neighbourhood(g1) != game_get_neighbourhood(g2)) {
+
+  g1 = game_new_ext(5, 5, constraints, colors, false, ORTHO);
+  g2 = game_copy(g1);
+
+  if (game_equal(g1, g2)==false){
     game_delete(g1);
     game_delete(g2);
     return false;
   }
-  if (game_nb_cols(g1) != game_nb_cols(g2)) {
+
+  g1 = game_new_ext(5, 5, constraints, colors, true, FULL_EXCLUDE);
+  g2 = game_copy(g1);
+
+  if (game_equal(g1, g2)==false){
     game_delete(g1);
     game_delete(g2);
     return false;
   }
-  if (game_nb_rows(g1) != game_nb_rows(g2)) {
+  
+  g1 = game_new_ext(5, 5, constraints, colors, false, ORTHO_EXCLUDE);
+  g2 = game_copy(g1);
+
+  if (game_equal(g1, g2)==false){
     game_delete(g1);
     game_delete(g2);
     return false;
   }
-  for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++) {
-      if (game_get_constraint(g1, i, j) != game_get_constraint(g2, i, j)) {
-        game_delete(g1);
-        game_delete(g2);
-        return false;
-      }
-      if (game_get_color(g1, i, j) != game_get_color(g2, i, j)) {
-        game_delete(g1);
-        game_delete(g2);
-        return false;
-      }
-      if (game_get_status(g1, i, j) != game_get_status(g2, i, j)) {
-        game_delete(g1);
-        game_delete(g2);
-        return false;
-      }
-    }
-  }
+
   game_delete(g1);
   game_delete(g2);
   return true;
