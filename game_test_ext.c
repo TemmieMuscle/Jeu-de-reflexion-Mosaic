@@ -71,7 +71,9 @@ bool test_game_new_ext(void) {
       }
     }
   }
-
+  
+  game_delete(g);
+  
   game g = game_new_ext(5, 5, constraints, colors, false, ORTHO);
 
   if(game_is_wrapping(g)!= false){
@@ -103,7 +105,7 @@ bool test_game_new_ext(void) {
       }
     }
   }
-
+  game_delete(g);
   game g = game_new_ext(5, 5, constraints, colors, true, FULL_EXCLUDE);
 
   if(game_is_wrapping(g)== false){
@@ -135,7 +137,7 @@ bool test_game_new_ext(void) {
       }
     }
   }
-
+  game_delete(g);
   game g = game_new_ext(5, 5, constraints, colors, false, ORTHO_EXCLUDE);
 
   if(game_is_wrapping(g)!= false){
@@ -209,7 +211,7 @@ bool test_game_new_empty_ext(void) {
       }
     }
   }
-
+  game_delete(g);
   game g = game_new_empty_ext(5, 5, false, ORTHO);
 
   if(game_is_wrapping(g)!= false){
@@ -240,9 +242,8 @@ bool test_game_new_empty_ext(void) {
       }
     }
   }
-
-
-    game g = game_new_empty_ext(5, 5, true, FULL_EXCLUDE);
+  game_delete(g);
+  game g = game_new_empty_ext(5, 5, true, FULL_EXCLUDE);
 
   if(game_is_wrapping(g)== false){
     game_delete(g);
@@ -272,7 +273,7 @@ bool test_game_new_empty_ext(void) {
       }
     }
   }
-
+  game_delete(g);
   game g = game_new_empty_ext(5, 5, false, ORTHO_EXCLUDE);
 
   if(game_is_wrapping(g)!= false){
