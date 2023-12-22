@@ -161,16 +161,27 @@ bool test_game_redo(void) {
 
   // Annuler un mouvement
   game_undo(g);
+  game_undo(g);
 
   // Refaire le mouvement annulé
   game_redo(g);
+  game_redo(g);
 
   // Vérifier si le mouvement a bien été refait
-  if (game_get_color(g, 2, 2) != BLACK) {
+  if (game_get_color(g, 2, 2) != BLACK || game_get_color(g,1,1)!=WHITE) {
     return false;
   }
+  game_undo(g);
+  game_undo(g);
+  game_undo(g);
 
+  game_redo(g);
   game_delete(g);
+
+  assert(game_get_color(g,0,0)==BLACK);
+  assert(game_get_color(g,1,1)==EMPTY);
+  assert(game_get_color(g,2,2)==EMPTY);
+
   return true;
 }
 
