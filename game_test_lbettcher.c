@@ -8,16 +8,7 @@
 #include "game_aux.h"
 #include "game_struct.h"
 
-bool test_dummy() { return true; }
-
-/*
-bool test_game_new_empty(){}
-bool test_game_default(){}
-bool test_game_get_status(){}
-bool test_game_get_constraint(){}
-bool test_game_set_constraint(){}
-bool test_game_won(){}
-*/
+bool test_dummy(void) { return true; }
 
 bool test_game_new_empty() {
   game g = game_new_empty();
@@ -34,6 +25,9 @@ bool test_game_new_empty() {
         return false;
       }
     }
+  }
+  if(game_nb_cols(g)!=DEFAULT_SIZE || game_nb_rows(g)!=DEFAULT_SIZE || game_is_wrapping(g)!=false || game_get_neighbourhood(g)!=FULL){
+    return false;
   }
   game_delete(g);
   return true;
@@ -73,14 +67,19 @@ bool test_game_default() {
                       EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
                       EMPTY, EMPTY, EMPTY, EMPTY};
   g = game_new(constraints, colors);
-  if (game_equal(g, g2)) {
+
+  if(game_nb_cols(g2)!=DEFAULT_SIZE || game_nb_rows(g2)!=DEFAULT_SIZE || game_is_wrapping(g2)!=false || game_get_neighbourhood(g2)!=FULL){
+    return false;
+  }
+
+  if (!game_equal(g, g2)) {
     game_delete(g);
     game_delete(g2);
-    return true;
+    return false;
   }
   game_delete(g);
   game_delete(g2);
-  return false;
+  return true;
 }
 
 bool test_game_get_status() {
