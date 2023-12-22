@@ -300,24 +300,21 @@ bool test_game_nb_neighbors(void) {
   game g4 = game_new_ext(5, 5, constraints, colors, true, ORTHO_EXCLUDE);
 
   result = ((game_nb_neighbors(g1, 1, 1, WHITE) == 4) &&
-            (game_nb_neighbors(g2, 1, 1, BLACK) == 5) &&
-            (game_nb_neighbors(g3, 3, 3, EMPTY) == 0));
+            (game_nb_neighbors(g1, 1, 1, BLACK) == 5) &&
+            (game_nb_neighbors(g1, 3, 3, EMPTY) == 0));
   if (result == false) {
-    printf("ici");
     return false;
   }
   result = ((game_nb_neighbors(g2, 1, 1, WHITE) == 3) &&
             (game_nb_neighbors(g2, 1, 1, BLACK) == 2) &&
             (game_nb_neighbors(g2, 3, 3, EMPTY) == 0));
   if (result == false) {
-    printf("ici");
     return false;
   }
   result = ((game_nb_neighbors(g3, 1, 1, WHITE) == 3) &&
             (game_nb_neighbors(g3, 1, 1, BLACK) == 5) &&
             (game_nb_neighbors(g3, 3, 3, EMPTY) == 0));
-  if (result == false) {    
-    printf("ici");
+  if (result == false) {
     return false;
   }
   result = ((game_nb_neighbors(g4, 1, 1, WHITE) == 2) &&
