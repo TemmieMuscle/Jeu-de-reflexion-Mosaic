@@ -67,6 +67,29 @@ bool test_game_new_empty_ext(void) {
   // Test cases for game_new_empty_ext
   game g = game_new_empty_ext(5, 5, true, FULL);
 
+  if(game_is_wrapping(g)== false){
+    return false;
+  }
+  if (game_get_neighbourhood(g)!= FULL){
+    return false;
+  }
+  if(game_nb_cols(g)!=5){
+    return false;
+  }
+  if (game_nb_rows(g)!=5){
+    return false;
+  }
+  for (uint i = 0; i < 5; i++) {
+    for (uint j = 0; j < 5; j++){
+      if (game_get_constraint(g,i,j)!=UNCONSTRAINED){
+        return false;
+      }
+      if (game_get_color(g,i,j)!=EMPTY){
+        return false;
+      }
+    }
+  }
+
   if (g != NULL) {
     game_delete(g);
     return true;
