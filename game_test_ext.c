@@ -147,6 +147,13 @@ bool test_game_undo(void) {
     return false;
   }
 
+  game_undo(g);
+  game_undo(g);
+
+  if (game_get_color(g, 2, 2) != EMPTY || game_get_color(g, 0, 0) != EMPTY) {
+    return false;
+  }
+
   game_delete(g);
   return true;
 }
@@ -176,11 +183,11 @@ bool test_game_redo(void) {
   game_undo(g);
 
   game_redo(g);
-  game_delete(g);
 
-  assert(game_get_color(g,0,0)==BLACK);
-  assert(game_get_color(g,1,1)==EMPTY);
-  assert(game_get_color(g,2,2)==EMPTY);
+  if (game_get_color(g,0,0)!=BLACK || game_get_color(g,1,1)!=EMPTY || game_get_color(g,2,2)!=EMPTY) {
+    return false;
+  }
+  game_delete(g);
 
   return true;
 }
