@@ -268,6 +268,47 @@ bool test_game_won() {
   game_play_move(g2, 0, 0, WHITE);
   assert(game_won(g2) == true);
   game_delete(g2);
+
+  constraint constraints2[25] = {3,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                2};
+  color colors2[25] = {WHITE, WHITE, WHITE, WHITE, WHITE, WHITE, WHITE,
+                      WHITE, WHITE, WHITE, WHITE, WHITE, WHITE, WHITE,
+                      WHITE, WHITE, WHITE, WHITE, WHITE, WHITE, WHITE,
+                      WHITE, WHITE, WHITE, WHITE};
+
+  g2=game_new_ext(5,5,constraints2,colors2,true,FULL);
+  game_set_color(g2,0,4,BLACK);
+  game_set_color(g2,0,1,BLACK);
+  game_set_color(g2,0,0,BLACK);
+  if (game_won(g2)!=true) {
+    game_delete(g2);
+    return false;
+  }
+  game_delete(g2);
+
   return true;
 }
 
