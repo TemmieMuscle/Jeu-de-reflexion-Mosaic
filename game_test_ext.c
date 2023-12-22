@@ -9,22 +9,51 @@
 #include "game_ext.h"
 #include "game_struct.h"
 
-bool test_game_new_ext() {
-  constraint constraints[5 * 5];
-  color colors[] = {WHITE, WHITE, BLACK, WHITE, WHITE, WHITE, WHITE,
-                    BLACK, WHITE, BLACK, BLACK, BLACK, BLACK, WHITE,
-                    WHITE, BLACK, BLACK, WHITE, WHITE, WHITE, BLACK,
-                    BLACK, BLACK, BLACK, WHITE};
+bool test_game_new_ext(void) {
+  // Test cases for game_new_ext
+  constraint constraints[25] = {0,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                3,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                5,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                4,
+                                UNCONSTRAINED,
+                                1,
+                                6,
+                                UNCONSTRAINED,
+                                6,
+                                3,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED};
+  color colors[25] = {EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
+                      EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
+                      EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
+                      EMPTY, EMPTY, EMPTY, EMPTY};
 
-  game g1 = game_new(constraints, colors);
-  game g2 = game_new_ext(5, 5, constraints, colors, false, FULL);
+  game g = game_new_ext(5, 5, constraints, colors, true, FULL);
 
-  return game_equal(g2, g1);
-}
-
-bool test_game_new_empty_ext(void) {
-  // Test cases for game_new_empty_ext
-  game g = game_new_empty_ext(5, 5, true, FULL);
+  if(game_is_wrapping(g)== false){
+    return false;
+  }
+  if (game_get_neighbourhood(g)!= FULL){
+    return false;
+  }
+  if(game_nb_cols(g)!=5){
+    return false;
+  }
+  if (game_nb_rows(g)!=5){
+    return false;
+  }
 
   if (g != NULL) {
     game_delete(g);
@@ -32,6 +61,7 @@ bool test_game_new_empty_ext(void) {
   }
   return false;
 }
+
 
 bool test_game_nb_rows(void) {
   // Test cases for game_nb_rows
