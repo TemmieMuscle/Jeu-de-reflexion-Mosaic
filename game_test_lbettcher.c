@@ -107,7 +107,7 @@ bool test_game_get_status() {
   }
   game_delete(g);
 
-  constraint constraints[25] = {3,
+  constraint constraints[25] = {UNCONSTRAINED,
                                 UNCONSTRAINED,
                                 UNCONSTRAINED,
                                 UNCONSTRAINED,
@@ -138,6 +138,7 @@ bool test_game_get_status() {
                       WHITE, WHITE, WHITE, WHITE};
 
   game g2=game_new_ext(5,5,constraints,colors,true,FULL);
+  game_set_constraint(g,0,0,3);
   game_set_color(g2,0,4,BLACK);
   game_set_color(g2,0,1,BLACK);
   game_set_color(g2,0,0,BLACK);
@@ -147,6 +148,41 @@ bool test_game_get_status() {
   }
   game_delete(g2);
 
+  g2=game_new_ext(5,5,constraints,colors,true,FULL_EXCLUDE);
+  game_set_constraint(g,0,0,2);
+  game_set_constraint(g,4,4,2);
+  game_set_color(g2,0,4,BLACK);
+  game_set_color(g2,4,3,BLACK);
+  game_set_color(g2,0,1,BLACK);
+  if (game_get_status(g2,0,0)!=SATISFIED || game_get_status(g2,4,4)!=SATISFIED) {
+    game_delete(g2);
+    return false;
+  }
+  game_delete(g2);
+
+  g2=game_new_ext(5,5,constraints,colors,true,ORTHO);
+  game_set_constraint(g,0,0,2);
+  game_set_constraint(g,4,4,2);
+  game_set_color(g2,0,4,BLACK);
+  game_set_color(g2,4,4,BLACK);
+  game_set_color(g2,0,1,BLACK);
+  if (game_get_status(g2,0,0)!=SATISFIED || game_get_status(g2,4,4)!=SATISFIED) {
+    game_delete(g2);
+    return false;
+  }
+  game_delete(g2);
+
+  g2=game_new_ext(5,5,constraints,colors,true,ORTHO_EXCLUDE);
+  game_set_constraint(g,0,0,2);
+  game_set_constraint(g,4,4,2);
+  game_set_color(g2,0,4,BLACK);
+  game_set_color(g2,4,3,BLACK);
+  game_set_color(g2,0,1,BLACK);
+  if (game_get_status(g2,0,0)!=SATISFIED || game_get_status(g2,4,4)!=SATISFIED) {
+    game_delete(g2);
+    return false;
+  }
+  game_delete(g2);
   return true;
 }
 
@@ -300,9 +336,47 @@ bool test_game_won() {
                       WHITE, WHITE, WHITE, WHITE};
 
   g2=game_new_ext(5,5,constraints2,colors2,true,FULL);
+  game_set_constraint(g,0,0,3);
+  game_set_constraint(g,4,4,2);
   game_set_color(g2,0,4,BLACK);
   game_set_color(g2,0,1,BLACK);
   game_set_color(g2,0,0,BLACK);
+  if (game_won(g2)!=true) {
+    game_delete(g2);
+    return false;
+  }
+  game_delete(g2);
+
+  g2=game_new_ext(5,5,constraints2,colors2,true,FULL_EXCLUDE);
+  game_set_constraint(g,0,0,2);
+  game_set_constraint(g,4,4,2);
+  game_set_color(g2,0,4,BLACK);
+  game_set_color(g2,4,3,BLACK);
+  game_set_color(g2,0,1,BLACK);
+  if (game_won(g2)!=true) {
+    game_delete(g2);
+    return false;
+  }
+  game_delete(g2);
+
+  g2=game_new_ext(5,5,constraints2,colors2,true,ORTHO);
+  game_set_constraint(g,0,0,2);
+  game_set_constraint(g,4,4,2);
+  game_set_color(g2,0,4,BLACK);
+  game_set_color(g2,4,4,BLACK);
+  game_set_color(g2,0,1,BLACK);
+  if (game_won(g2)!=true) {
+    game_delete(g2);
+    return false;
+  }
+  game_delete(g2);
+
+  g2=game_new_ext(5,5,constraints2,colors2,true,ORTHO_EXCLUDE);
+  game_set_constraint(g,0,0,2);
+  game_set_constraint(g,4,4,2);
+  game_set_color(g2,0,4,BLACK);
+  game_set_color(g2,4,3,BLACK);
+  game_set_color(g2,0,1,BLACK);
   if (game_won(g2)!=true) {
     game_delete(g2);
     return false;
