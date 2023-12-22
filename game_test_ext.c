@@ -54,6 +54,17 @@ bool test_game_new_ext(void) {
   if (game_nb_rows(g)!=5){
     return false;
   }
+  uint k=0;
+  for (uint i = 0; i < 5; i++) {
+    for (uint j = 0; j < 5; j++,k++){
+      if (game_get_constraint(g,i,j)!=constraints[k]){
+        return false;
+      }
+      if (game_get_color(g,i,j)!=colors[k]){
+        return false;
+      }
+    }
+  }
 
   if (g != NULL) {
     game_delete(g);
@@ -89,7 +100,6 @@ bool test_game_new_empty_ext(void) {
       }
     }
   }
-
   if (g != NULL) {
     game_delete(g);
     return true;
