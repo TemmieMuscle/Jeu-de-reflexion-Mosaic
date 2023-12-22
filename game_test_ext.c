@@ -92,14 +92,14 @@ bool test_game_new_ext(void) {
     game_delete(g1);
     return false;
   }
-  uint k=0;
+  uint k1=0;
   for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++,k++){
-      if (game_get_constraint(g1,i,j)!=constraints[k]){
+    for (uint j = 0; j < 5; j++,k1++){
+      if (game_get_constraint(g1,i,j)!=constraints[k1]){
         game_delete(g1);
         return false;
       }
-      if (game_get_color(g1,i,j)!=colors[k]){
+      if (game_get_color(g1,i,j)!=colors[k1]){
         game_delete(g1);
         return false;
       }
@@ -124,14 +124,14 @@ bool test_game_new_ext(void) {
     game_delete(g2);
     return false;
   }
-  uint k=0;
+  uint k2=0;
   for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++,k++){
-      if (game_get_constraint(g2,i,j)!=constraints[k]){
+    for (uint j = 0; j < 5; j++,k2++){
+      if (game_get_constraint(g2,i,j)!=constraints[k2]){
         game_delete(g2);
         return false;
       }
-      if (game_get_color(g2,i,j)!=colors[k]){
+      if (game_get_color(g2,i,j)!=colors[k2]){
         game_delete(g2);
         return false;
       }
@@ -156,14 +156,14 @@ bool test_game_new_ext(void) {
     game_delete(g3);
     return false;
   }
-  uint k=0;
+  uint k3=0;
   for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++,k++){
-      if (game_get_constraint(g3,i,j)!=constraints[k]){
+    for (uint j = 0; j < 5; j++,k3++){
+      if (game_get_constraint(g3,i,j)!=constraints[k3]){
         game_delete(g3);
         return false;
       }
-      if (game_get_color(g3,i,j)!=colors[k]){
+      if (game_get_color(g3,i,j)!=colors[k3]){
         game_delete(g3);
         return false;
       }
