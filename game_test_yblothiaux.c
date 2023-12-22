@@ -262,6 +262,65 @@ bool test_game_nb_neighbors(void) {
                  (game_nb_neighbors(g, 1, 1, BLACK) == 5) &&
                  (game_nb_neighbors(g, 3, 3, EMPTY) == 0));
   game_delete(g);
+
+  constraint constraints[25] = {0,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                3,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                5,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                4,
+                                UNCONSTRAINED,
+                                1,
+                                6,
+                                UNCONSTRAINED,
+                                6,
+                                3,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED};
+
+  color colors[25] = {WHITE, WHITE, BLACK, WHITE, WHITE, WHITE, WHITE,
+                      BLACK, WHITE, BLACK, BLACK, BLACK, BLACK, WHITE,
+                      WHITE, BLACK, BLACK, WHITE, WHITE, WHITE, BLACK,
+                      BLACK, BLACK, BLACK, WHITE};
+
+  game g1 = game_new_ext(5, 5, constraints, colors, true, FULL);
+  game g2 = game_new_ext(5, 5, constraints, colors, false, ORTHO);
+  game g3 = game_new_ext(5, 5, constraints, colors, true, FULL_EXCLUDE);
+  game g4 = game_new_ext(5, 5, constraints, colors, true, ORTHO_EXCLUDE);
+  
+  bool result = ((game_nb_neighbors(g1, 1, 1, WHITE) == 4) &&
+                 (game_nb_neighbors(g2, 1, 1, BLACK) == 5) &&
+                 (game_nb_neighbors(g3, 3, 3, EMPTY) == 0));
+  if (result == false){
+    return false;
+  }
+  bool result = ((game_nb_neighbors(g2, 1, 1, WHITE) == 4) &&
+                 (game_nb_neighbors(g2, 1, 1, BLACK) == 5) &&
+                 (game_nb_neighbors(g2, 3, 3, EMPTY) == 0));
+  if (result == false){
+    return false;
+  }
+  bool result = ((game_nb_neighbors(g3, 1, 1, WHITE) == 4) &&
+                 (game_nb_neighbors(g3, 1, 1, BLACK) == 5) &&
+                 (game_nb_neighbors(g3, 3, 3, EMPTY) == 0));
+  if (result == false){
+    return false;
+  }
+  bool result = ((game_nb_neighbors(g4, 1, 1, WHITE) == 4) &&
+                 (game_nb_neighbors(g4, 1, 1, BLACK) == 5) &&
+                 (game_nb_neighbors(g4, 3, 3, EMPTY) == 0));
+
   return (result);
 }
 
