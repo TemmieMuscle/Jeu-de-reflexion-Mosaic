@@ -125,7 +125,8 @@ bool test_game_equal(void) {
         game_delete(game2);
         return false;
       }
-      if (game_get_constraint(game1, i, j) != game_get_constraint(game2, i, j)) {
+      if (game_get_constraint(game1, i, j) !=
+          game_get_constraint(game2, i, j)) {
         game_delete(game1);
         game_delete(game2);
         return false;
@@ -216,7 +217,6 @@ bool test_game_equal(void) {
   game_delete(g1);
   game_delete(g2);
   return true;
-
 }
 
 bool test_game_default_solution(void) {
@@ -298,28 +298,28 @@ bool test_game_nb_neighbors(void) {
   game g2 = game_new_ext(5, 5, constraints, colors, false, ORTHO);
   game g3 = game_new_ext(5, 5, constraints, colors, true, FULL_EXCLUDE);
   game g4 = game_new_ext(5, 5, constraints, colors, true, ORTHO_EXCLUDE);
-  
-  bool result = ((game_nb_neighbors(g1, 1, 1, WHITE) == 4) &&
-                 (game_nb_neighbors(g2, 1, 1, BLACK) == 5) &&
-                 (game_nb_neighbors(g3, 3, 3, EMPTY) == 0));
-  if (result == false){
+
+  result = ((game_nb_neighbors(g1, 1, 1, WHITE) == 4) &&
+            (game_nb_neighbors(g2, 1, 1, BLACK) == 5) &&
+            (game_nb_neighbors(g3, 3, 3, EMPTY) == 0));
+  if (result == false) {
     return false;
   }
-  bool result = ((game_nb_neighbors(g2, 1, 1, WHITE) == 4) &&
-                 (game_nb_neighbors(g2, 1, 1, BLACK) == 5) &&
-                 (game_nb_neighbors(g2, 3, 3, EMPTY) == 0));
-  if (result == false){
+  result = ((game_nb_neighbors(g2, 1, 1, WHITE) == 4) &&
+            (game_nb_neighbors(g2, 1, 1, BLACK) == 5) &&
+            (game_nb_neighbors(g2, 3, 3, EMPTY) == 0));
+  if (result == false) {
     return false;
   }
-  bool result = ((game_nb_neighbors(g3, 1, 1, WHITE) == 4) &&
-                 (game_nb_neighbors(g3, 1, 1, BLACK) == 5) &&
-                 (game_nb_neighbors(g3, 3, 3, EMPTY) == 0));
-  if (result == false){
+  result = ((game_nb_neighbors(g3, 1, 1, WHITE) == 4) &&
+            (game_nb_neighbors(g3, 1, 1, BLACK) == 5) &&
+            (game_nb_neighbors(g3, 3, 3, EMPTY) == 0));
+  if (result == false) {
     return false;
   }
-  bool result = ((game_nb_neighbors(g4, 1, 1, WHITE) == 4) &&
-                 (game_nb_neighbors(g4, 1, 1, BLACK) == 5) &&
-                 (game_nb_neighbors(g4, 3, 3, EMPTY) == 0));
+  result = ((game_nb_neighbors(g4, 1, 1, WHITE) == 4) &&
+            (game_nb_neighbors(g4, 1, 1, BLACK) == 5) &&
+            (game_nb_neighbors(g4, 3, 3, EMPTY) == 0));
 
   return (result);
 }
