@@ -9,44 +9,17 @@
 #include "game_ext.h"
 #include "game_struct.h"
 
-bool test_game_new_ext(void) {
-  // Test cases for game_new_ext
-  constraint constraints[25] = {0,
-                                UNCONSTRAINED,
-                                UNCONSTRAINED,
-                                3,
-                                UNCONSTRAINED,
-                                UNCONSTRAINED,
-                                5,
-                                UNCONSTRAINED,
-                                UNCONSTRAINED,
-                                UNCONSTRAINED,
-                                UNCONSTRAINED,
-                                UNCONSTRAINED,
-                                4,
-                                UNCONSTRAINED,
-                                1,
-                                6,
-                                UNCONSTRAINED,
-                                6,
-                                3,
-                                UNCONSTRAINED,
-                                UNCONSTRAINED,
-                                UNCONSTRAINED,
-                                UNCONSTRAINED,
-                                UNCONSTRAINED};
-  color colors[25] = {EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
-                      EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
-                      EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
-                      EMPTY, EMPTY, EMPTY, EMPTY};
+bool test_game_new_ext() {
+  constraint constraints[5 * 5];
+  color colors[] = {WHITE, WHITE, BLACK, WHITE, WHITE, WHITE, WHITE,
+                    BLACK, WHITE, BLACK, BLACK, BLACK, BLACK, WHITE,
+                    WHITE, BLACK, BLACK, WHITE, WHITE, WHITE, BLACK,
+                    BLACK, BLACK, BLACK, WHITE};
 
-  game g = game_new_ext(5, 5, constraints, colors, true, FULL);
+  game g1 = game_new(constraints, colors);
+  game g2 = game_new_ext(5, 5, constraints, colors, false, FULL);
 
-  if (g != NULL) {
-    game_delete(g);
-    return true;
-  }
-  return false;
+  return game_equal(g2, g1);
 }
 
 bool test_game_new_empty_ext(void) {
@@ -65,8 +38,8 @@ bool test_game_nb_rows(void) {
   game g = game_default();
   assert(game_nb_rows(g) == DEFAULT_SIZE);  // Assuming 5 rows for default game
 
-  game g2 = game_new_empty_ext(5,4,true,FULL);
-  assert(game_nb_rows(g2) == 5); 
+  game g2 = game_new_empty_ext(5, 4, true, FULL);
+  assert(game_nb_rows(g2) == 5);
 
   game_delete(g);
   game_delete(g2);
@@ -74,13 +47,11 @@ bool test_game_nb_rows(void) {
 }
 
 bool test_game_nb_cols(void) {
-  // Test cases for game_nb_cols
   game g = game_default();
-  assert(game_nb_cols(g) ==
-         DEFAULT_SIZE);  // Assuming 5 columns for default game
+  assert(game_nb_cols(g) == DEFAULT_SIZE);
 
-  game g2 = game_new_empty_ext(5,4,true,FULL);
-  assert(game_nb_cols(g2) == 4); 
+  game g2 = game_new_empty_ext(5, 4, true, FULL);
+  assert(game_nb_cols(g2) == 4);
 
   game_delete(g);
   game_delete(g2);
@@ -93,9 +64,8 @@ bool test_game_is_wrapping(void) {
   assert(game_is_wrapping(g) ==
          false);  // Assuming wrapping is enabled for default game
 
-  game g2 = game_new_empty_ext(5,4,true,FULL);
-  assert(game_is_wrapping(g2) ==
-         true);
+  game g2 = game_new_empty_ext(5, 4, true, FULL);
+  assert(game_is_wrapping(g2) == true);
 
   game_delete(g);
   game_delete(g2);
@@ -108,18 +78,14 @@ bool test_game_get_neighbourhood(void) {
   assert(game_get_neighbourhood(g) ==
          FULL);  // Assuming unknown neighborhood for default game
 
-  game g1 = game_new_empty_ext(5,4,true,FULL);
-  assert(game_get_neighbourhood(g1) ==
-         FULL);
-  game g2 = game_new_empty_ext(5,4,true,ORTHO);
-  assert(game_get_neighbourhood(g2) ==
-         ORTHO);
-  game g3 = game_new_empty_ext(5,4,true,FULL_EXCLUDE);
-  assert(game_get_neighbourhood(g3) ==
-         FULL_EXCLUDE);
-  game g4 = game_new_empty_ext(5,4,true,ORTHO_EXCLUDE);
-  assert(game_get_neighbourhood(g4) ==
-         ORTHO_EXCLUDE);
+  game g1 = game_new_empty_ext(5, 4, true, FULL);
+  assert(game_get_neighbourhood(g1) == FULL);
+  game g2 = game_new_empty_ext(5, 4, true, ORTHO);
+  assert(game_get_neighbourhood(g2) == ORTHO);
+  game g3 = game_new_empty_ext(5, 4, true, FULL_EXCLUDE);
+  assert(game_get_neighbourhood(g3) == FULL_EXCLUDE);
+  game g4 = game_new_empty_ext(5, 4, true, ORTHO_EXCLUDE);
+  assert(game_get_neighbourhood(g4) == ORTHO_EXCLUDE);
 
   game_delete(g);
   game_delete(g1);
@@ -175,7 +141,7 @@ bool test_game_redo(void) {
   game_redo(g);
 
   // Vérifier si le mouvement a bien été refait
-  if (game_get_color(g, 2, 2) != BLACK || game_get_color(g,1,1)!=WHITE) {
+  if (game_get_color(g, 2, 2) != BLACK || game_get_color(g, 1, 1) != WHITE) {
     return false;
   }
   game_undo(g);
@@ -184,7 +150,8 @@ bool test_game_redo(void) {
 
   game_redo(g);
 
-  if (game_get_color(g,0,0)!=BLACK || game_get_color(g,1,1)!=EMPTY || game_get_color(g,2,2)!=EMPTY) {
+  if (game_get_color(g, 0, 0) != BLACK || game_get_color(g, 1, 1) != EMPTY ||
+      game_get_color(g, 2, 2) != EMPTY) {
     return false;
   }
   game_delete(g);
