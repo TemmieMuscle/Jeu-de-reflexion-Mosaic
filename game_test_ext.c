@@ -209,6 +209,103 @@ bool test_game_new_empty_ext(void) {
       }
     }
   }
+
+  game g = game_new_empty_ext(5, 5, false, ORTHO);
+
+  if(game_is_wrapping(g)!= false){
+    game_delete(g);
+    return false;
+  }
+  if (game_get_neighbourhood(g)!= ORTHO){
+    game_delete(g);
+    return false;
+  }
+  if(game_nb_cols(g)!=5){
+    game_delete(g);
+    return false;
+  }
+  if (game_nb_rows(g)!=5){
+    game_delete(g);
+    return false;
+  }
+  for (uint i = 0; i < 5; i++) {
+    for (uint j = 0; j < 5; j++){
+      if (game_get_constraint(g,i,j)!=UNCONSTRAINED){
+        game_delete(g);
+        return false;
+      }
+      if (game_get_color(g,i,j)!=EMPTY){
+        game_delete(g);
+        return false;
+      }
+    }
+  }
+
+
+    game g = game_new_empty_ext(5, 5, true, FULL_EXCLUDE);
+
+  if(game_is_wrapping(g)== false){
+    game_delete(g);
+    return false;
+  }
+  if (game_get_neighbourhood(g)!= FULL_EXCLUDE){
+    game_delete(g);
+    return false;
+  }
+  if(game_nb_cols(g)!=5){
+    game_delete(g);
+    return false;
+  }
+  if (game_nb_rows(g)!=5){
+    game_delete(g);
+    return false;
+  }
+  for (uint i = 0; i < 5; i++) {
+    for (uint j = 0; j < 5; j++){
+      if (game_get_constraint(g,i,j)!=UNCONSTRAINED){
+        game_delete(g);
+        return false;
+      }
+      if (game_get_color(g,i,j)!=EMPTY){
+        game_delete(g);
+        return false;
+      }
+    }
+  }
+
+  game g = game_new_empty_ext(5, 5, false, ORTHO_EXCLUDE);
+
+  if(game_is_wrapping(g)!= false){
+    game_delete(g);
+    return false;
+  }
+  if (game_get_neighbourhood(g)!= ORTHO_EXCLUDE){
+    game_delete(g);
+    return false;
+  }
+  if(game_nb_cols(g)!=5){
+    game_delete(g);
+    return false;
+  }
+  if (game_nb_rows(g)!=5){
+    game_delete(g);
+    return false;
+  }
+  for (uint i = 0; i < 5; i++) {
+    for (uint j = 0; j < 5; j++){
+      if (game_get_constraint(g,i,j)!=UNCONSTRAINED){
+        game_delete(g);
+        return false;
+      }
+      if (game_get_color(g,i,j)!=EMPTY){
+        game_delete(g);
+        return false;
+      }
+    }
+  }
+
+
+
   if (g != NULL) {
     game_delete(g);
     return true;
