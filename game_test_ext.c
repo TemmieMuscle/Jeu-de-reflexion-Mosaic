@@ -43,24 +43,30 @@ bool test_game_new_ext(void) {
   game g = game_new_ext(5, 5, constraints, colors, true, FULL);
 
   if(game_is_wrapping(g)== false){
+    game_delete(g);
     return false;
   }
   if (game_get_neighbourhood(g)!= FULL){
+    game_delete(g);
     return false;
   }
   if(game_nb_cols(g)!=5){
+    game_delete(g);
     return false;
   }
   if (game_nb_rows(g)!=5){
+    game_delete(g);
     return false;
   }
   uint k=0;
   for (uint i = 0; i < 5; i++) {
     for (uint j = 0; j < 5; j++,k++){
       if (game_get_constraint(g,i,j)!=constraints[k]){
+        game_delete(g);
         return false;
       }
       if (game_get_color(g,i,j)!=colors[k]){
+        game_delete(g);
         return false;
       }
     }
@@ -70,32 +76,38 @@ bool test_game_new_ext(void) {
     game_delete(g);
     return true;
   }
+  game_delete(g);
   return false;
 }
-
 
 bool test_game_new_empty_ext(void) {
   // Test cases for game_new_empty_ext
   game g = game_new_empty_ext(5, 5, true, FULL);
 
   if(game_is_wrapping(g)== false){
+    game_delete(g);
     return false;
   }
   if (game_get_neighbourhood(g)!= FULL){
+    game_delete(g);
     return false;
   }
   if(game_nb_cols(g)!=5){
+    game_delete(g);
     return false;
   }
   if (game_nb_rows(g)!=5){
+    game_delete(g);
     return false;
   }
   for (uint i = 0; i < 5; i++) {
     for (uint j = 0; j < 5; j++){
       if (game_get_constraint(g,i,j)!=UNCONSTRAINED){
+        game_delete(g);
         return false;
       }
       if (game_get_color(g,i,j)!=EMPTY){
+        game_delete(g);
         return false;
       }
     }
@@ -104,6 +116,7 @@ bool test_game_new_empty_ext(void) {
     game_delete(g);
     return true;
   }
+  game_delete(g);
   return false;
 }
 

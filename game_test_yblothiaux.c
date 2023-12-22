@@ -33,7 +33,7 @@ bool test_game_copy(void) {
   return false;
 }
 
-bool test_game_equal(void) { /* 05 */
+bool test_game_equal(void) { 
   game g1 = game_default();
   game g2 = game_copy(g1);
   game g3 = game_default();
@@ -115,7 +115,7 @@ bool test_game_nb_neighbors(void) {
   return (result);
 }
 
-bool test_game_restart(void) { /* 07 */
+bool test_game_restart(void) { 
   game g = game_default();
   game g2 = game_default();
 
