@@ -23,14 +23,61 @@ bool test_game_restart(void){}
 bool test_game_copy(void) {
   game g = game_default();
   game g_copy = game_copy(g);
-  if (game_equal(g, g_copy)) {
+  if (game_equal(g, g_copy)==false) {
     game_delete(g);
     game_delete(g_copy);
-    return true;
+    return false;
   }
   game_delete(g);
   game_delete(g_copy);
-  return false;
+
+  constraint constraints[25] = {0,UNCONSTRAINED, UNCONSTRAINED,3, UNCONSTRAINED, UNCONSTRAINED,5,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,UNCONSTRAINED,4,UNCONSTRAINED,1,6, UNCONSTRAINED, 6,3,UNCONSTRAINED,UNCONSTRAINED, UNCONSTRAINED, UNCONSTRAINED,UNCONSTRAINED};
+  color colors[25] = {EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
+                      EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
+                      EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
+                      EMPTY, EMPTY, EMPTY, EMPTY};
+
+  game g1 = game_new_ext(5, 5, constraints, colors, true, FULL);
+
+  game g2 = game_copy(g1);
+
+  if(game_is_wrapping(g1)!= game_is_wrapping(g2)){
+    game_delete(g1);
+    game_delete(g2);
+    return false;
+  }
+  if (game_get_neighbourhood(g1)!= game_get_neighbourhood(g2)){
+    game_delete(g1);
+    game_delete(g2);
+    return false;
+  }
+  if(game_nb_cols(g1)!=game_nb_cols(g2)){
+    game_delete(g1);
+    game_delete(g2);
+    return false;
+  }
+  if (game_nb_rows(g1)!=game_nb_rows(g2)){
+    game_delete(g1);
+    game_delete(g2);
+    return false;
+  }
+  for (uint i = 0; i < 5; i++) {
+    for (uint j = 0; j < 5; j++){
+      if (game_get_constraint(g1,i,j)!=game_get_constraint(g2,i,j)){
+        game_delete(g1);
+        game_delete(g2);
+        return false;
+      }
+      if (game_get_color(g1,i,j)!=game_get_color(g2,i,j)){
+        game_delete(g1);
+        game_delete(g2);
+        return false;
+      }
+    }
+  }
+  game_delete(g1);
+  game_delete(g2);
+  return true;
 }
 
 bool test_game_equal(void) { 
