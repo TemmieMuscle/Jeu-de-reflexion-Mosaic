@@ -106,6 +106,47 @@ bool test_game_get_status() {
     return false;
   }
   game_delete(g);
+
+  constraint constraints[25] = {3,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED,
+                                UNCONSTRAINED};
+  color colors[25] = {WHITE, WHITE, WHITE, WHITE, WHITE, WHITE, WHITE,
+                      WHITE, WHITE, WHITE, WHITE, WHITE, WHITE, WHITE,
+                      WHITE, WHITE, WHITE, WHITE, WHITE, WHITE, WHITE,
+                      WHITE, WHITE, WHITE, WHITE};
+
+  game g2=game_new_ext(5,5,constraints,colors,true,FULL);
+  game_set_color(g2,0,4,BLACK);
+  game_set_color(g2,0,1,BLACK);
+  game_set_color(g2,0,0,BLACK);
+  if (game_get_status(g2,0,0) != SATISFIED) {
+    game_delete(g2);
+    return false;
+  }
+  game_delete(g2);
+
   return true;
 }
 
@@ -114,6 +155,8 @@ bool test_game_get_constraint() {
   constraint c1 = 0;
   constraint c2 = 3;
   constraint c3 = UNCONSTRAINED;
+  game_set_constraint(g,3,3,6);
+
   if (game_get_constraint(g, 0, 0) != c1) {
     game_delete(g);
     return false;
@@ -123,6 +166,10 @@ bool test_game_get_constraint() {
     return false;
   }
   if (game_get_constraint(g, 0, 1) != c3) {
+    game_delete(g);
+    return false;
+  }
+  if (game_get_constraint(g, 3, 3) != 6) {
     game_delete(g);
     return false;
   }
@@ -248,7 +295,6 @@ int main(int argc, char* argv[]) {
   if (strcmp(argv[1], "game_won") == 0) {
     ok = test_game_won();
   }
-
   if (ok == true) {
     return EXIT_SUCCESS;
   }
