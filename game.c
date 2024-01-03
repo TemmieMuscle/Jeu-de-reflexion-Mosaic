@@ -64,6 +64,11 @@ game game_new_empty(void) {
   if (newGame->undo == NULL || newGame->redo == NULL) {
     fprintf(stderr, "Erreur d'allocation queues");
     exit(EXIT_FAILURE);
+    queue_clear(newGame->undo);
+    queue_clear(newGame->redo);
+    free(newGame);
+    free(newGame->constraints);
+    free(newGame->colors);
   }
   return newGame;
 }

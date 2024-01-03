@@ -82,8 +82,8 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
     queue_clear(newGame->undo);
     queue_clear(newGame->redo);
     free(newGame);
-    free(Constraints);
-    free(Colors);
+    free(newGame->constraints);
+    free(newGame->colors);
   }
   return newGame;
 }
