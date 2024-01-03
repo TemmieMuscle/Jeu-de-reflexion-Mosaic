@@ -80,6 +80,10 @@ game game_copy(cgame g) {
   }
   game g2 = game_new_ext(g->nbRows, g->nbCols, g->constraints, g->colors,
                          g->isWrapping, g->neighbourhoodType);
+  if(g2==NULL){
+    fprintf(stderr, "Pointeur NULL pour la copie");
+    exit(EXIT_FAILURE);
+  }
   return g2;
 }
 
