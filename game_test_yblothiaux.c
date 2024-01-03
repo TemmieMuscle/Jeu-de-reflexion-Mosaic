@@ -63,7 +63,7 @@ bool test_game_copy(void) {
   game g1 = game_new_ext(5, 5, constraints, colors, true, FULL);
   game g2 = game_copy(g1);
 
-  if (game_equal(g1, g2)==false){
+  if (game_equal(g1, g2) == false) {
     game_delete(g1);
     game_delete(g2);
     return false;
@@ -72,7 +72,7 @@ bool test_game_copy(void) {
   g1 = game_new_ext(5, 5, constraints, colors, false, ORTHO);
   g2 = game_copy(g1);
 
-  if (game_equal(g1, g2)==false){
+  if (game_equal(g1, g2) == false) {
     game_delete(g1);
     game_delete(g2);
     return false;
@@ -81,16 +81,16 @@ bool test_game_copy(void) {
   g1 = game_new_ext(5, 5, constraints, colors, true, FULL_EXCLUDE);
   g2 = game_copy(g1);
 
-  if (game_equal(g1, g2)==false){
+  if (game_equal(g1, g2) == false) {
     game_delete(g1);
     game_delete(g2);
     return false;
   }
-  
+
   g1 = game_new_ext(5, 5, constraints, colors, false, ORTHO_EXCLUDE);
   g2 = game_copy(g1);
 
-  if (game_equal(g1, g2)==false){
+  if (game_equal(g1, g2) == false) {
     game_delete(g1);
     game_delete(g2);
     return false;
