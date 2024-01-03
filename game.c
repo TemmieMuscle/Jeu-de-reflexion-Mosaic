@@ -73,6 +73,10 @@ game game_copy(cgame g) {
     fprintf(stderr, "Pointeur NULL passé en argument");
     exit(EXIT_FAILURE);
   }
+  if (g->constraints == NULL) {
+    fprintf(stderr, "Game sans contraintes");
+    exit(EXIT_FAILURE);
+  }
   game g2 = game_new_ext(g->nbRows, g->nbCols, g->constraints, g->colors,
                          g->isWrapping, g->neighbourhoodType);
   return g2;
