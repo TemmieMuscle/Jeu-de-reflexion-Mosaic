@@ -79,6 +79,8 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
   if (newGame->undo == NULL || newGame->redo == NULL) {
     fprintf(stderr, "Erreur d'allocation queues");
     exit(EXIT_FAILURE);
+    queue_clear(newGame->undo);
+    queue_clear(newGame->redo);
     free(newGame);
     free(Constraints);
     free(Colors);
