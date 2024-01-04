@@ -172,12 +172,11 @@ void queue_clear(queue *q) {
 
 /* *********************************************************** */
 
-void queue_clear_full(queue *q, void (*destroy)(void *)) {
+void queue_clear_full(queue *q) {
   assert(q);
   element_t *e = q->head;
   while (e) {
     element_t *tmp = e;
-    if (destroy) destroy(e);
     e = e->next;
     free(tmp);
   }
@@ -194,8 +193,8 @@ void queue_free(queue *q) {
 
 /* *********************************************************** */
 
-void queue_free_full(queue *q, void (*destroy)(void *)) {
-  queue_clear_full(q, destroy);
+void queue_free_full(queue *q) {
+  queue_clear_full(q);
   free(q);
 }
 
