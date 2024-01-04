@@ -160,8 +160,8 @@ element_t *queue_peek_tail(queue *q) {
 
 void queue_clear(queue *q) {
   if (q == NULL) {
-        return;
-    }
+    return;
+  }
   element_t *e = q->head;
   while (e) {
     element_t *tmp = e;
@@ -177,8 +177,8 @@ void queue_clear(queue *q) {
 
 void queue_clear_full(queue *q, void (*destroy)(void *)) {
   if (q == NULL) {
-        return;
-    }
+    return;
+  }
   element_t *e = q->head;
   while (e) {
     element_t *tmp = e;
@@ -196,8 +196,8 @@ void queue_clear_full(queue *q, void (*destroy)(void *)) {
 
 void queue_free(queue *q) {
   if (q == NULL) {
-        return;
-    }
+    return;
+  }
   queue_clear(q);
   free(q);
 }
@@ -206,8 +206,8 @@ void queue_free(queue *q) {
 
 void queue_free_full(queue *q, void (*destroy)(void *)) {
   if (q == NULL) {
-        return;
-    }
+    return;
+  }
   queue_clear_full(q, destroy);
   free(q);
 }
