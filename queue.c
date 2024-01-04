@@ -159,42 +159,56 @@ element_t *queue_peek_tail(queue *q) {
 /* *********************************************************** */
 
 void queue_clear(queue *q) {
-  assert(q);
+  if (q == NULL) {
+        return;
+    }
   element_t *e = q->head;
   while (e) {
     element_t *tmp = e;
     e = e->next;
     free(tmp);
   }
-  q->head = q->tail = NULL;
+  q->head = NULL;
+  q->tail = NULL;
   q->length = 0;
 }
 
 /* *********************************************************** */
 
-void queue_clear_full(queue *q) {
-  assert(q);
+void queue_clear_full(queue *q, void (*destroy)(void *)) {
+  if (q == NULL) {
+        return;
+    }
   element_t *e = q->head;
   while (e) {
     element_t *tmp = e;
+    if (destroy) destroy(e);
     e = e->next;
+    free(e->next->prev);
     free(tmp);
   }
-  q->head = q->tail = NULL;
+  q->head = NULL;
+  q->tail = NULL;
   q->length = 0;
 }
 
 /* *********************************************************** */
 
 void queue_free(queue *q) {
+  if (q == NULL) {
+        return;
+    }
   queue_clear(q);
   free(q);
 }
 
 /* *********************************************************** */
 
-void queue_free_full(queue *q) {
-  queue_clear_full(q);
+void queue_free_full(queue *q, void (*destroy)(void *)) {
+  if (q == NULL) {
+        return;
+    }
+  queue_clear_full(q, destroy);
   free(q);
 }
 

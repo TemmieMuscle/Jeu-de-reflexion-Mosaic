@@ -70,7 +70,7 @@ void queue_clear(queue *q);
 
 /** Convenience method, which frees all the memory used by a queue, and calls
  * the provided destroy function on each element in the queue. */
-void queue_clear_full(queue *q);
+void queue_clear_full(queue *q, void (*destroy)(void *));
 
 /** Frees the memory allocated for the queue. If queue elements contain
 dynamically-allocated memory, you should either use queue_free_full() or free
@@ -79,9 +79,11 @@ void queue_free(queue *q);
 
 /** Convenience method, which frees all the memory used by a queue, and calls
 the provided destroy function on every element's data. */
-void queue_free_full(queue *q);
+void queue_free_full(queue *q, void (*destroy)(void *));
 
 void queue_copy(queue *q1, queue *q2);
+
+void destroy_element(void *data);
 
 //@}
 
