@@ -93,7 +93,7 @@ bool game_equal(cgame g1, cgame g2) {
     exit(EXIT_FAILURE);
   }
   if (g1->nbCols != g2->nbCols || g1->nbRows != g2->nbRows ||
-      g1->isWrapping != g2->isWrapping ||
+      /*g1->isWrapping != g2->isWrapping ||*/
       g1->neighbourhoodType != g2->neighbourhoodType) {
     return false;
   }
