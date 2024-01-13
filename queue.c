@@ -205,7 +205,7 @@ void queue_free_full(queue *q, void (*destroy)(void *)) {
   if (q == NULL) {
     return;
   }
-  queue_clear_full(q, destroy);
+  queue_clear_full(q, NULL);
   free(q);
 }
 
