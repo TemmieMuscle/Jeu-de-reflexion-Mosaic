@@ -320,57 +320,46 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
   int count = 0;
   neighbourhood neight_type = game_get_neighbourhood(g);
 
+  uint dir_size;
+  direction* directions;
   if (neight_type == FULL) {
-    direction directions[9] = {HERE, UP,        UP_RIGHT, RIGHT,  DOWN_RIGHT,
-                               DOWN, DOWN_LEFT, LEFT,     UP_LEFT};
-    uint dir_size = 9;
-    uint ei;
-    uint ej;
-    for (uint a = 0; a < dir_size; a++) {
-      if (game_get_next_square(g, i, j, directions[a], &ei, &ej) == true) {
-        if (game_get_color(g, ei, ej) == c) {
-          count++;
-        }
-      }
+    dir_size=9;
+    directions=malloc(dir_size*sizeof(direction));
+    for(int i=0,y=0;i<dir_size;i++,y++){
+      directions[y]=(direction)i;
     }
   } else if (neight_type == ORTHO) {
-    direction directions[5] = {HERE, UP, RIGHT, DOWN, LEFT};
-    uint dir_size = 5;
-    uint ei;
-    uint ej;
-    for (uint a = 0; a < dir_size; a++) {
-      if (game_get_next_square(g, i, j, directions[a], &ei, &ej) == true) {
-        if (game_get_color(g, ei, ej) == c) {
-          count++;
-        }
-      }
+    dir_size=5;
+    directions=malloc(dir_size*sizeof(direction));
+    for(int i=0,y=0;i<5;i++,y++){
+      directions[y]=(direction)i;
     }
   } else if (neight_type == FULL_EXCLUDE) {
-    direction directions[8] = {UP,   UP_RIGHT,  RIGHT, DOWN_RIGHT,
-                               DOWN, DOWN_LEFT, LEFT,  UP_LEFT};
-    uint dir_size = 8;
-    uint ei;
-    uint ej;
-    for (uint a = 0; a < dir_size; a++) {
-      if (game_get_next_square(g, i, j, directions[a], &ei, &ej) == true) {
-        if (game_get_color(g, ei, ej) == c) {
-          count++;
-        }
-      }
+    dir_size=8;
+    directions=malloc(dir_size*sizeof(direction));
+    for(int i=1,y=0;i<9;i++,y++){
+      directions[y]=(direction)i;
     }
-  } else {
-    direction directions[4] = {UP, RIGHT, DOWN, LEFT};
-    uint dir_size = 4;
-    uint ei;
-    uint ej;
-    for (uint a = 0; a < dir_size; a++) {
-      if (game_get_next_square(g, i, j, directions[a], &ei, &ej) == true) {
-        if (game_get_color(g, ei, ej) == c) {
-          count++;
-        }
+  } else if (neight_type == ORTHO_EXCLUDE){
+    dir_size=4;
+    directions=malloc(dir_size*sizeof(direction));
+    for(int i=1,y=0;i<5;i++,y++){
+      directions[y]=(direction)i;
+    }
+  }
+
+  uint ei;
+  uint ej;
+  for (uint a = 0; a < dir_size; a++) {
+    if (game_get_next_square(g, i, j, directions[a], &ei, &ej) == true) {
+      if (game_get_color(g, ei, ej) == c) {
+        count++;
       }
     }
   }
+
+  free(directions);
+
   return count;
 }
 
