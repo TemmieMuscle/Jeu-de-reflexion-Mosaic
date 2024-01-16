@@ -68,6 +68,8 @@ bool test_game_copy(void) {
     game_delete(g2);
     return false;
   }
+  game_delete(g1);
+  game_delete(g2);
 
   g1 = game_new_ext(5, 5, constraints, colors, false, ORTHO);
   g2 = game_copy(g1);
@@ -77,7 +79,9 @@ bool test_game_copy(void) {
     game_delete(g2);
     return false;
   }
-
+  game_delete(g1);
+  game_delete(g2);
+  
   g1 = game_new_ext(5, 5, constraints, colors, true, FULL_EXCLUDE);
   g2 = game_copy(g1);
 
@@ -86,7 +90,9 @@ bool test_game_copy(void) {
     game_delete(g2);
     return false;
   }
-
+  game_delete(g1);
+  game_delete(g2);
+  
   g1 = game_new_ext(5, 5, constraints, colors, false, ORTHO_EXCLUDE);
   g2 = game_copy(g1);
 
@@ -296,23 +302,33 @@ bool test_game_nb_neighbors(void) {
             (game_nb_neighbors(g1, 1, 1, BLACK) == 5) &&
             (game_nb_neighbors(g1, 3, 3, EMPTY) == 0));
   if (result == false) {
+    game_delete(g1);
     return false;
   }
+  game_delete(g1);
+
   result = ((game_nb_neighbors(g2, 1, 1, WHITE) == 3) &&
             (game_nb_neighbors(g2, 1, 1, BLACK) == 2) &&
             (game_nb_neighbors(g2, 3, 3, EMPTY) == 0));
   if (result == false) {
+    game_delete(g2);
     return false;
   }
+  game_delete(g2);
+
   result = ((game_nb_neighbors(g3, 1, 1, WHITE) == 3) &&
             (game_nb_neighbors(g3, 1, 1, BLACK) == 5) &&
             (game_nb_neighbors(g3, 3, 3, EMPTY) == 0));
   if (result == false) {
+    game_delete(g3);
     return false;
   }
+  game_delete(g3);
+
   result = ((game_nb_neighbors(g4, 1, 1, WHITE) == 2) &&
             (game_nb_neighbors(g4, 1, 1, BLACK) == 2) &&
             (game_nb_neighbors(g4, 3, 3, EMPTY) == 0));
+  game_delete(g4);
 
   return (result);
 }
