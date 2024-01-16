@@ -142,7 +142,7 @@ color game_get_color(cgame g, uint i, uint j) {
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - get color");
     exit(EXIT_FAILURE);
   }
   return g->colors[(i * game_nb_cols(g)) + j];
@@ -154,7 +154,7 @@ void game_set_color(game g, uint i, uint j, color c) {
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - set color");
     exit(EXIT_FAILURE);
   }
   if (c != WHITE && c != BLACK && c != EMPTY) {
@@ -170,7 +170,7 @@ constraint game_get_constraint(cgame g, uint i, uint j) {
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - get constraint");
     exit(EXIT_FAILURE);
   }
   return g->constraints[(i * game_nb_cols(g)) + j];
@@ -183,7 +183,7 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - get next square");
     exit(EXIT_FAILURE);
   }
 
@@ -282,7 +282,7 @@ status game_get_status(cgame g, uint i, uint j) {
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - get status");
     exit(EXIT_FAILURE);
   }
   int valueW = game_nb_neighbors(g, i, j, WHITE);
@@ -311,7 +311,7 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - nb neighbours");
     exit(EXIT_FAILURE);
   }
   if (c != WHITE && c != BLACK && c != EMPTY) {
@@ -370,7 +370,7 @@ void game_play_move(game g, uint i, uint j, color c) {
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - play move");
     exit(EXIT_FAILURE);
   }
   if (c != WHITE && c != BLACK && c != EMPTY) {
