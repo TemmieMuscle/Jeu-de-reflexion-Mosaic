@@ -8,6 +8,7 @@
 #include "game_struct.h"
 #include "queue.h"
 
+
 game game_new(constraint *constraints, color *colors) {
   if (constraints == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
@@ -379,12 +380,12 @@ void game_play_move(game g, uint i, uint j, color c) {
   if (g->redo) {
     queue_clear(g->redo);
   }
-  element_t action;
+  element action;
   action.i = i;
   action.j = j;
   action.couleur = game_get_color(g, i, j);
 
-  queue_push_tail(g->undo, action);
+  queue_push_tail(g->undo, &action);
   game_set_color(g, i, j, c);
 }
 

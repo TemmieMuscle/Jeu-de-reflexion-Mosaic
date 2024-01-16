@@ -16,4 +16,10 @@ struct game_s {
   uint nbCols;
 };
 
+typedef struct element{
+  int i;
+  int j;
+  color couleur;
+} element;
+
 #endif /*STRUCT_H*/

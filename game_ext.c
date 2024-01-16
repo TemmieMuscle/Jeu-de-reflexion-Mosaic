@@ -119,10 +119,14 @@ void game_undo(game g) {
   }
 
   if (!queue_is_empty(g->undo)) {
-    element_t action = *(element_t *)queue_peek_tail(g->undo);
+    element action = *(element *)queue_peek_tail(g->undo);
     queue_pop_tail(g->undo);
-    queue_push_tail(g->redo, action);
-    g->redo->tail->couleur = game_get_color(g, action.i, action.j);
+    queue_push_tail(g->redo, &action);
+
+    color couleur_transfer= game_get_color(g, action.i, action.j);
+    element* replace=queue_pop_tail(g->redo);
+    replace->couleur=couleur_transfer;
+    queue_push_tail(g->redo,replace);
 
     game_set_color(g, action.i, action.j, action.couleur);
     // Pas besoin de libérer la mémoire car on manipule les éléments dans la
@@ -137,10 +141,14 @@ void game_redo(game g) {
   }
 
   if (!queue_is_empty(g->redo)) {
-    element_t action = *(element_t *)queue_peek_tail(g->redo);
+    element action = *(element *)queue_peek_tail(g->redo);
     queue_pop_tail(g->redo);
-    queue_push_tail(g->undo, action);
-    g->undo->tail->couleur = game_get_color(g, action.i, action.j);
+    queue_push_tail(g->undo, &action);
+
+    color couleur_transfer= game_get_color(g, action.i, action.j);
+    element* replace=queue_pop_tail(g->undo);
+    replace->couleur=couleur_transfer;
+    queue_push_tail(g->undo,replace);
 
     game_set_color(g, action.i, action.j, action.couleur);
     // Pas besoin de libérer la mémoire car on manipule les éléments dans la
