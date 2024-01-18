@@ -8,7 +8,12 @@
 #include "game_struct.h"
 #include "queue.h"
 
-
+/*
+Creates a new game, dynamically allocate, pointed by a "newGame" var,
+Give it default size and initializes it with arrays arguments "constraints" and "colors"
+Only initialize tiles with "EMPTY" if colors array is NULL
+This fonction use game_new_empty()
+*/
 game game_new(constraint *constraints, color *colors) {
   if (constraints == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
