@@ -131,6 +131,10 @@ bool game_equal(cgame g1, cgame g2) {
   return true;
 }
 
+/*
+Free the game g and every suballowed member of the struct
+Never exit even if g is NULL
+*/
 void game_delete(game g) {
   if (g != NULL) {
     free(g->constraints);
