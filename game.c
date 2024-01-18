@@ -16,12 +16,12 @@ This fonction use game_new_empty()
 */
 game game_new(constraint *constraints, color *colors) {
   if (constraints == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
   }
   game newGame = game_new_empty();
   if (newGame == NULL || newGame->constraints == NULL) {
-    fprintf(stderr, "erreur d'allocation");
+    fprintf(stderr, "erreur d'allocation\n");
     game_delete(newGame);
     exit(EXIT_FAILURE);
   }
@@ -37,14 +37,14 @@ game game_new(constraint *constraints, color *colors) {
 game game_new_empty(void) {
   game newGame = malloc(sizeof(struct game_s));
   if (newGame == NULL) {
-    fprintf(stderr, "erreur d'allocation");
+    fprintf(stderr, "erreur d'allocation\n");
     exit(EXIT_FAILURE);
   }
   constraint *arrayOfConstraint =
       malloc(DEFAULT_SIZE * DEFAULT_SIZE * sizeof(constraint));
   if (arrayOfConstraint == NULL) {
     free(newGame);
-    fprintf(stderr, "erreur d'allocation");
+    fprintf(stderr, "erreur d'allocation\n");
     exit(EXIT_FAILURE);
   }
 
@@ -52,7 +52,7 @@ game game_new_empty(void) {
   if (arrayOfColor == NULL) {
     free(newGame);
     free(arrayOfConstraint);
-    fprintf(stderr, "erreur d'allocation");
+    fprintf(stderr, "erreur d'allocation\n");
     exit(EXIT_FAILURE);
   }
   for (int i = 0; i < DEFAULT_SIZE * DEFAULT_SIZE; i++) {
@@ -68,7 +68,7 @@ game game_new_empty(void) {
   newGame->redo = queue_new();
   newGame->undo = queue_new();
   if (newGame->undo == NULL || newGame->redo == NULL) {
-    fprintf(stderr, "Erreur d'allocation queues");
+    fprintf(stderr, "Erreur d'allocation queues\n");
     exit(EXIT_FAILURE);
     game_delete(newGame);
   }
@@ -77,17 +77,17 @@ game game_new_empty(void) {
 
 game game_copy(cgame g) {
   if (g == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
   }
   if (g->constraints == NULL) {
-    fprintf(stderr, "Game sans contraintes");
+    fprintf(stderr, "Game sans contraintes\n");
     exit(EXIT_FAILURE);
   }
   game g2 = game_new_ext(g->nbRows, g->nbCols, g->constraints, g->colors,
                          g->isWrapping, g->neighbourhoodType);
   if (g2 == NULL) {
-    fprintf(stderr, "Pointeur NULL pour la copie");
+    fprintf(stderr, "Pointeur NULL pour la copie\n");
     exit(EXIT_FAILURE);
   }
   return g2;
@@ -95,7 +95,7 @@ game game_copy(cgame g) {
 
 bool game_equal(cgame g1, cgame g2) {
   if (g1 == NULL || g2 == NULL) {
-    fprintf(stderr, "arguments invalides");
+    fprintf(stderr, "arguments invalides\n");
     exit(EXIT_FAILURE);
   }
   if (g1->nbCols != g2->nbCols || g1->nbRows != g2->nbRows ||
@@ -143,11 +143,11 @@ void game_set_constraint(game g, uint i, uint j, constraint n) {
 
 color game_get_color(cgame g, uint i, uint j) {
   if (g == NULL) {
-    fprintf(stderr, "arguments invalides");
+    fprintf(stderr, "arguments invalides\n");
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites - get color");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - get color\n");
     exit(EXIT_FAILURE);
   }
   return g->colors[(i * game_nb_cols(g)) + j];
@@ -155,15 +155,15 @@ color game_get_color(cgame g, uint i, uint j) {
 
 void game_set_color(game g, uint i, uint j, color c) {
   if (g == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites - set color");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - set color\n");
     exit(EXIT_FAILURE);
   }
   if (c != WHITE && c != BLACK && c != EMPTY) {
-    fprintf(stderr, "indices 'c' est une mauvaise couleur");
+    fprintf(stderr, "indices 'c' est une mauvaise couleur\n");
     exit(EXIT_FAILURE);
   }
   g->colors[(i * game_nb_cols(g)) + j] = c;
@@ -171,11 +171,11 @@ void game_set_color(game g, uint i, uint j, color c) {
 
 constraint game_get_constraint(cgame g, uint i, uint j) {
   if (g == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites - get constraint");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - get constraint\n");
     exit(EXIT_FAILURE);
   }
   return g->constraints[(i * game_nb_cols(g)) + j];
@@ -184,11 +184,11 @@ constraint game_get_constraint(cgame g, uint i, uint j) {
 bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
                           uint *pj_next) {
   if (g == NULL || pi_next == NULL || pj_next == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites - get next square");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - get next square\n");
     exit(EXIT_FAILURE);
   }
 
@@ -283,11 +283,11 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
 
 status game_get_status(cgame g, uint i, uint j) {
   if (g == NULL) {
-    fprintf(stderr, "un pointeur en arguments est NULL");
+    fprintf(stderr, "un pointeur en arguments est NULL\n");
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites - get status");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - get status\n");
     exit(EXIT_FAILURE);
   }
   int valueW = game_nb_neighbors(g, i, j, WHITE);
@@ -312,15 +312,15 @@ status game_get_status(cgame g, uint i, uint j) {
 
 int game_nb_neighbors(cgame g, uint i, uint j, color c) {
   if (g == NULL) {
-    fprintf(stderr, "arguments invalides");
+    fprintf(stderr, "arguments invalides\n");
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites - nb neighbours");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - nb neighbours\n");
     exit(EXIT_FAILURE);
   }
   if (c != WHITE && c != BLACK && c != EMPTY) {
-    fprintf(stderr, "indices 'c' est une mauvaise couleur");
+    fprintf(stderr, "indices 'c' est une mauvaise couleur\n");
     exit(EXIT_FAILURE);
   }
   int count = 0;
@@ -371,24 +371,24 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
 
 void game_play_move(game g, uint i, uint j, color c) {
   if (g == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
   }
   if (i >= g->nbRows || j >= g->nbCols) {
-    fprintf(stderr, "indices 'i' ou 'j' hors limites - play move");
+    fprintf(stderr, "indices 'i' ou 'j' hors limites - play move\n");
     exit(EXIT_FAILURE);
   }
   if (c != WHITE && c != BLACK && c != EMPTY) {
-    fprintf(stderr, "indices 'c' est une mauvaise couleur");
+    fprintf(stderr, "indices 'c' est une mauvaise couleur\n");
     exit(EXIT_FAILURE);
   }
   if (g->redo) {
-    queue_clear(g->redo);
+    queue_clear_full(g->redo,free);
   }
-  element action;
-  action.i = i;
-  action.j = j;
-  action.couleur = game_get_color(g, i, j);
+  element* action=malloc(sizeof(element));
+  action->i = i;
+  action->j = j;
+  action->couleur = game_get_color(g, i, j);
 
   queue_push_tail(g->undo, &action);
   game_set_color(g, i, j, c);
@@ -396,7 +396,7 @@ void game_play_move(game g, uint i, uint j, color c) {
 
 bool game_won(cgame g) {
   if (g == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
   }
   for (int i = 0; i < game_nb_rows(g); i++) {
@@ -415,7 +415,7 @@ bool game_won(cgame g) {
 
 void game_restart(game g) {
   if (g == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
   }
   if (g->undo) {
