@@ -100,40 +100,44 @@ This function use queue_new() of queue lib, to initialize undo and redo member
   return newGame;
 }
 
-/*
-Return number of rows of a game g
-*/
+
 uint game_nb_rows(cgame g) {
+  /*
+  Return number of rows of a game g
+  */
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
   return g->nbRows;
 }
 
-/*
-Return number of columns of a game g
-*/
+
 uint game_nb_cols(cgame g) {
-  if (g == NULL) {
+ /*
+ Return number of columns of a game g
+ */
+ if (g == NULL) {
     exit(EXIT_FAILURE);
   }
   return g->nbCols;
 }
 
-/*
-Return the wrapping of the game g
-*/
+
 bool game_is_wrapping(cgame g) {
+  /*
+  Return the wrapping of the game g
+  */
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
   return g->isWrapping;
 }
 
-/*
-Return the neighbourhood type of a game
-*/
+
 neighbourhood game_get_neighbourhood(cgame g) {
+  /*
+  Return the neighbourhood type of a game
+  */
   if (g == NULL) {
     exit(EXIT_FAILURE);
   }
