@@ -162,7 +162,7 @@ void game_undo(game g) {
     queue_push_tail(g->redo, replace);
 
     game_set_color(g, action->i, action->j, action->couleur);
-    // free(action);
+    free(action);
     //  Pas besoin de libérer la mémoire car on manipule les éléments dans la
     //  file
   }
@@ -186,7 +186,7 @@ void game_redo(game g) {
     queue_push_tail(g->undo, replace);
 
     game_set_color(g, action->i, action->j, action->couleur);
-    // free(action);
+    free(action);
     //  Pas besoin de libérer la mémoire car on manipule les éléments dans la
     //  file
   }

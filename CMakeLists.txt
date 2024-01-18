@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 2.6)
 project(game_text C)
-
+set(CMAKE_BUILD_TYPE=Debug)
 include(CTest)
 enable_testing()
 
 link_directories(${CMAKE_SOURCE_DIR})
 
-set(CMAKE_C_FLAGS "-std=c99 -g -Wall -DNDEBUG")
+set(CMAKE_C_FLAGS "-std=c99 -g -Wall -DNDEBUG --coverage")
 
 add_library(game game.c game_aux.c game_ext.c queue.c)  
 
