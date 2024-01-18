@@ -84,6 +84,9 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
   return newGame;
 }
 
+/*
+Return number of rows of a game g
+*/
 uint game_nb_rows(cgame g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
@@ -91,6 +94,9 @@ uint game_nb_rows(cgame g) {
   return g->nbRows;
 }
 
+/*
+Return number of columns of a game g
+*/
 uint game_nb_cols(cgame g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
@@ -98,6 +104,9 @@ uint game_nb_cols(cgame g) {
   return g->nbCols;
 }
 
+/*
+Return the wrapping of the game g
+*/
 bool game_is_wrapping(cgame g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);
@@ -105,6 +114,9 @@ bool game_is_wrapping(cgame g) {
   return g->isWrapping;
 }
 
+/*
+Return the neighbourhood type of a game
+*/
 neighbourhood game_get_neighbourhood(cgame g) {
   if (g == NULL) {
     exit(EXIT_FAILURE);

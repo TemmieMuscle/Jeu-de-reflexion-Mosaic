@@ -9,8 +9,9 @@
 #include "queue.h"
 
 /*
-Creates a new game, dynamically allocate, pointed by a "newGame" var,
-Give it default size and initializes it with arrays arguments "constraints" and "colors"
+Creates a new game, dynamically allocate, pointed by a "newGame" variable
+Give it the default size (DEFAULT_SIZE), wrapping (FALSE) and neighbourhood (FULL)
+Initializes tiles with arrays arguments "constraints" and "colors"
 Only initialize tiles with "EMPTY" if colors array is NULL
 This fonction use game_new_empty() (read it for more infos)
 */
@@ -35,9 +36,10 @@ game game_new(constraint *constraints, color *colors) {
 }
 
 /*
-Creates a new game, dynamically allocate, pointed by a "newGame" var
+Creates a new game, dynamically allocate, pointed by a "newGame" variable
 Also allocate 2 arrays member of the struct, temporarily pointed in arrayOfConstraint and arrayOfColors var
-Give it default size and initializes every tiles with EMPTY colors and UNCONSTRAINT constraint
+Give it the default size (DEFAULT_SIZE), wrapping (FALSE) and neighbourhood (FULL)
+Initializes every tiles with EMPTY colors and UNCONSTRAINT constraint
 This function use queue_new() of queue lib, to initialize undo and redo member 
 */
 game game_new_empty(void) {
