@@ -12,7 +12,7 @@
 Creates a new game, dynamically allocate, pointed by a "newGame" var,
 Give it default size and initializes it with arrays arguments "constraints" and "colors"
 Only initialize tiles with "EMPTY" if colors array is NULL
-This fonction use game_new_empty()
+This fonction use game_new_empty() (read it for more infos)
 */
 game game_new(constraint *constraints, color *colors) {
   if (constraints == NULL) {
@@ -34,6 +34,12 @@ game game_new(constraint *constraints, color *colors) {
   return newGame;
 }
 
+/*
+Creates a new game, dynamically allocate, pointed by a "newGame" var
+Also allocate 2 arrays member of the struct, temporarily pointed in arrayOfConstraint and arrayOfColors var
+Give it default size and initializes every tiles with EMPTY colors and UNCONSTRAINT constraint
+This function use queue_new() of queue lib, to initialize undo and redo member 
+*/
 game game_new_empty(void) {
   game newGame = malloc(sizeof(struct game_s));
   if (newGame == NULL) {
@@ -93,6 +99,12 @@ game game_copy(cgame g) {
   return g2;
 }
 
+/*
+Test if 2 game pointed by g1 and g2 are equals
+Games need to have the same number of colones, Rows, neighbourhoodType but not the same wrapping
+This fonction test every tiles of both games and test if they have the same color, constraint and status
+This function use get_color, get constraint and get_status fonctions
+*/
 bool game_equal(cgame g1, cgame g2) {
   if (g1 == NULL || g2 == NULL) {
     fprintf(stderr, "arguments invalides\n");
@@ -119,6 +131,10 @@ bool game_equal(cgame g1, cgame g2) {
   return true;
 }
 
+/*
+Free the game g and every suballowed member of the struct
+Never exit even if g is NULL
+*/
 void game_delete(game g) {
   if (g != NULL) {
     free(g->constraints);
@@ -153,6 +169,11 @@ color game_get_color(cgame g, uint i, uint j) {
   return g->colors[(i * game_nb_cols(g)) + j];
 }
 
+/*
+Set the tile of position i/j with the color c of the game g
+i/j must be contain in the game size
+Use the function game_nb_cols  
+*/
 void game_set_color(game g, uint i, uint j, color c) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
@@ -169,6 +190,11 @@ void game_set_color(game g, uint i, uint j, color c) {
   g->colors[(i * game_nb_cols(g)) + j] = c;
 }
 
+/*
+Return the constraint of the tile of position i/j of the game g
+i/j must be contain in the game size
+Use the function game_nb_cols  
+*/
 constraint game_get_constraint(cgame g, uint i, uint j) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
