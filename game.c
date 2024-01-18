@@ -8,14 +8,14 @@
 #include "game_struct.h"
 #include "queue.h"
 
-/*
-Creates a new game, dynamically allocate, pointed by a "newGame" variable
-Give it the default size (DEFAULT_SIZE), wrapping (FALSE) and neighbourhood (FULL)
-Initializes tiles with arrays arguments "constraints" and "colors"
-Only initialize tiles with "EMPTY" if colors array is NULL
-This fonction use game_new_empty() (read it for more infos)
-*/
 game game_new(constraint *constraints, color *colors) {
+  /*
+  Creates a new game, dynamically allocate, pointed by a "newGame" variable
+  Give it the default size (DEFAULT_SIZE), wrapping (FALSE) and neighbourhood
+  (FULL) Initializes tiles with arrays arguments "constraints" and "colors" Only
+  initialize tiles with "EMPTY" if colors array is NULL This fonction use
+  game_new_empty() (read it for more infos)
+  */
   if (constraints == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -35,14 +35,15 @@ game game_new(constraint *constraints, color *colors) {
   return newGame;
 }
 
-/*
-Creates a new game, dynamically allocate, pointed by a "newGame" variable
-Also allocate 2 arrays member of the struct, temporarily pointed in arrayOfConstraint and arrayOfColors var
-Give it the default size (DEFAULT_SIZE), wrapping (FALSE) and neighbourhood (FULL)
-Initializes every tiles with EMPTY colors and UNCONSTRAINT constraint
-This function use queue_new() of queue lib, to initialize undo and redo member 
-*/
 game game_new_empty(void) {
+  /*
+  Creates a new game, dynamically allocate, pointed by a "newGame" variable
+  Also allocate 2 arrays member of the struct, temporarily pointed in
+  arrayOfConstraint and arrayOfColors var Give it the default size
+  (DEFAULT_SIZE), wrapping (FALSE) and neighbourhood (FULL) Initializes every
+  tiles with EMPTY colors and UNCONSTRAINT constraint This function use
+  queue_new() of queue lib, to initialize undo and redo member
+  */
   game newGame = malloc(sizeof(struct game_s));
   if (newGame == NULL) {
     fprintf(stderr, "erreur d'allocation\n");
@@ -84,6 +85,11 @@ game game_new_empty(void) {
 }
 
 game game_copy(cgame g) {
+  /*
+  Take a cgame variable g and create a exact copy of this game, including the
+  number of rows, collums, all the constaints and colors, the wapping and
+  neighbourhood Type settings.
+  */
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -103,9 +109,10 @@ game game_copy(cgame g) {
 
 /*
 Test if 2 game pointed by g1 and g2 are equals
-Games need to have the same number of colones, Rows, neighbourhoodType but not the same wrapping
-This fonction test every tiles of both games and test if they have the same color, constraint and status
-This function use get_color, get constraint and get_status fonctions
+Games need to have the same number of colones, Rows, neighbourhoodType but not
+the same wrapping This fonction test every tiles of both games and test if they
+have the same color, constraint and status This function use get_color, get
+constraint and get_status fonctions
 */
 bool game_equal(cgame g1, cgame g2) {
   if (g1 == NULL || g2 == NULL) {
@@ -152,6 +159,11 @@ void game_delete(game g) {
 }
 
 void game_set_constraint(game g, uint i, uint j, constraint n) {
+  /*
+  Set the tile of position i/j with the constraint c of the game g
+  i/j must be contain in the game size
+  Use the function game_nb_cols
+  */
   if (g == NULL || i >= g->nbRows || j >= g->nbCols || n < -1 || n > 9) {
     fprintf(stderr, "Paramètres invalides pour game_set_constraint\n");
     exit(EXIT_FAILURE);
@@ -160,6 +172,11 @@ void game_set_constraint(game g, uint i, uint j, constraint n) {
 }
 
 color game_get_color(cgame g, uint i, uint j) {
+  /*
+  Return the color of the tile of position i/j of the game g
+  i/j must be in the game size
+  Use the function game_nb_cols
+  */
   if (g == NULL) {
     fprintf(stderr, "arguments invalides\n");
     exit(EXIT_FAILURE);
@@ -174,7 +191,7 @@ color game_get_color(cgame g, uint i, uint j) {
 /*
 Set the tile of position i/j with the color c of the game g
 i/j must be contain in the game size
-Use the function game_nb_cols  
+Use the function game_nb_cols
 */
 void game_set_color(game g, uint i, uint j, color c) {
   if (g == NULL) {
@@ -195,7 +212,7 @@ void game_set_color(game g, uint i, uint j, color c) {
 /*
 Return the constraint of the tile of position i/j of the game g
 i/j must be contain in the game size
-Use the function game_nb_cols  
+Use the function game_nb_cols
 */
 constraint game_get_constraint(cgame g, uint i, uint j) {
   if (g == NULL) {
@@ -355,30 +372,30 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
   neighbourhood neight_type = game_get_neighbourhood(g);
 
   uint dir_size;
-  direction* directions;
+  direction *directions;
   if (neight_type == FULL) {
-    dir_size=9;
-    directions=malloc(dir_size*sizeof(direction));
-    for(int i=0,y=0;i<dir_size;i++,y++){
-      directions[y]=(direction)i;
+    dir_size = 9;
+    directions = malloc(dir_size * sizeof(direction));
+    for (int i = 0, y = 0; i < dir_size; i++, y++) {
+      directions[y] = (direction)i;
     }
   } else if (neight_type == ORTHO) {
-    dir_size=5;
-    directions=malloc(dir_size*sizeof(direction));
-    for(int i=0,y=0;i<5;i++,y++){
-      directions[y]=(direction)i;
+    dir_size = 5;
+    directions = malloc(dir_size * sizeof(direction));
+    for (int i = 0, y = 0; i < 5; i++, y++) {
+      directions[y] = (direction)i;
     }
   } else if (neight_type == FULL_EXCLUDE) {
-    dir_size=8;
-    directions=malloc(dir_size*sizeof(direction));
-    for(int i=1,y=0;i<9;i++,y++){
-      directions[y]=(direction)i;
+    dir_size = 8;
+    directions = malloc(dir_size * sizeof(direction));
+    for (int i = 1, y = 0; i < 9; i++, y++) {
+      directions[y] = (direction)i;
     }
-  } else if (neight_type == ORTHO_EXCLUDE){
-    dir_size=4;
-    directions=malloc(dir_size*sizeof(direction));
-    for(int i=1,y=0;i<5;i++,y++){
-      directions[y]=(direction)i;
+  } else if (neight_type == ORTHO_EXCLUDE) {
+    dir_size = 4;
+    directions = malloc(dir_size * sizeof(direction));
+    for (int i = 1, y = 0; i < 5; i++, y++) {
+      directions[y] = (direction)i;
     }
   }
 
@@ -411,9 +428,9 @@ void game_play_move(game g, uint i, uint j, color c) {
     exit(EXIT_FAILURE);
   }
   if (g->redo) {
-    queue_clear_full(g->redo,free);
+    queue_clear_full(g->redo, free);
   }
-  element* action=malloc(sizeof(element));
+  element *action = malloc(sizeof(element));
   action->i = i;
   action->j = j;
   action->couleur = game_get_color(g, i, j);
