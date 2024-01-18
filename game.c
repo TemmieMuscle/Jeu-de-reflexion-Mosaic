@@ -169,6 +169,11 @@ color game_get_color(cgame g, uint i, uint j) {
   return g->colors[(i * game_nb_cols(g)) + j];
 }
 
+/*
+Set the tile of position i/j with the color c of the game g
+i/j must be contain in the game size
+Use the function game_nb_cols  
+*/
 void game_set_color(game g, uint i, uint j, color c) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
