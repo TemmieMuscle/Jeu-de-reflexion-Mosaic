@@ -133,10 +133,11 @@ void game_undo(game g) {
   if (!queue_is_empty(g->undo)) {
     element* action = (element *)queue_peek_tail(g->undo);
     queue_pop_tail(g->undo);
-    queue_push_tail(g->redo, action);
 
     color couleur_transfer= game_get_color(g, action->i, action->j);
-    element* replace=queue_pop_tail(g->redo);
+    element* replace=malloc(sizeof(element));
+    replace->i=action->i;
+    replace->j=action->j;
     replace->couleur=couleur_transfer;
     queue_push_tail(g->redo,replace);
 
@@ -156,10 +157,11 @@ void game_redo(game g) {
   if (!queue_is_empty(g->redo)) {
     element* action = (element *)queue_peek_tail(g->redo);
     queue_pop_tail(g->redo);
-    queue_push_tail(g->undo, action);
-
+    
     color couleur_transfer= game_get_color(g, action->i, action->j);
-    element* replace=queue_pop_tail(g->undo);
+    element* replace=malloc(sizeof(element));
+    replace->i=action->i;
+    replace->j=action->j;
     replace->couleur=couleur_transfer;
     queue_push_tail(g->undo,replace);
 
