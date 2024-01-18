@@ -190,6 +190,11 @@ void game_set_color(game g, uint i, uint j, color c) {
   g->colors[(i * game_nb_cols(g)) + j] = c;
 }
 
+/*
+Return the constraint of the tile of position i/j of the game g
+i/j must be contain in the game size
+Use the function game_nb_cols  
+*/
 constraint game_get_constraint(cgame g, uint i, uint j) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument");
