@@ -99,6 +99,12 @@ game game_copy(cgame g) {
   return g2;
 }
 
+/*
+Test if 2 game pointed by g1 and g2 are equals
+Games need to have the same number of colones, Rows, neighbourhoodType but not the same wrapping
+This fonction test every tiles of both games and test if they have the same color, constraint and status
+This function use get_color, get constraint and get_status fonctions
+*/
 bool game_equal(cgame g1, cgame g2) {
   if (g1 == NULL || g2 == NULL) {
     fprintf(stderr, "arguments invalides");
