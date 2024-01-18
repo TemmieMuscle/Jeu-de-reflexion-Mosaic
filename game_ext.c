@@ -11,6 +11,15 @@
 
 game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
                   color *colors, bool wrapping, neighbourhood neigh) {
+  /*
+  Creates a new game with all the new specifications of the 2th version,
+  dynamically allocate, pointed by a "newGame" variable. Give this pointer the
+  size, wrapping and neighbourhood put in parameter.  Initializes tiles with
+  arrays arguments "constraints" and "colors" Only initialize tiles with "EMPTY"
+  if colors array is NULL
+  This fonction use game_new_empty_ext() (read it for more infos)
+  */
+
   if (constraints == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -43,6 +52,13 @@ game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
 
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
                         neighbourhood neigh) {
+/*
+Creates a new game, dynamically allocate, pointed by a "newGame" variable
+Also allocate 2 arrays member of the struct, temporarily pointed in arrayOfConstraint and arrayOfColors var
+Give it the default size (DEFAULT_SIZE), wrapping (FALSE) and neighbourhood (FULL)
+Initializes every tiles with EMPTY colors and UNCONSTRAINT constraint
+This function use queue_new() of queue lib, to initialize undo and redo member 
+*/
   game newGame = malloc(sizeof(struct game_s));
   if (newGame == NULL) {
     fprintf(stderr, "erreur d'allocation\n");
@@ -131,20 +147,20 @@ void game_undo(game g) {
   }
 
   if (!queue_is_empty(g->undo)) {
-    element* action = (element *)queue_peek_tail(g->undo);
+    element *action = (element *)queue_peek_tail(g->undo);
     queue_pop_tail(g->undo);
 
-    color couleur_transfer= game_get_color(g, action->i, action->j);
-    element* replace=malloc(sizeof(element));
-    replace->i=action->i;
-    replace->j=action->j;
-    replace->couleur=couleur_transfer;
-    queue_push_tail(g->redo,replace);
+    color couleur_transfer = game_get_color(g, action->i, action->j);
+    element *replace = malloc(sizeof(element));
+    replace->i = action->i;
+    replace->j = action->j;
+    replace->couleur = couleur_transfer;
+    queue_push_tail(g->redo, replace);
 
     game_set_color(g, action->i, action->j, action->couleur);
-    free(action);
-    // Pas besoin de libérer la mémoire car on manipule les éléments dans la
-    // file
+    // free(action);
+    //  Pas besoin de libérer la mémoire car on manipule les éléments dans la
+    //  file
   }
 }
 
@@ -155,19 +171,19 @@ void game_redo(game g) {
   }
 
   if (!queue_is_empty(g->redo)) {
-    element* action = (element *)queue_peek_tail(g->redo);
+    element *action = (element *)queue_peek_tail(g->redo);
     queue_pop_tail(g->redo);
-    
-    color couleur_transfer= game_get_color(g, action->i, action->j);
-    element* replace=malloc(sizeof(element));
-    replace->i=action->i;
-    replace->j=action->j;
-    replace->couleur=couleur_transfer;
-    queue_push_tail(g->undo,replace);
+
+    color couleur_transfer = game_get_color(g, action->i, action->j);
+    element *replace = malloc(sizeof(element));
+    replace->i = action->i;
+    replace->j = action->j;
+    replace->couleur = couleur_transfer;
+    queue_push_tail(g->undo, replace);
 
     game_set_color(g, action->i, action->j, action->couleur);
-    free(action);
-    // Pas besoin de libérer la mémoire car on manipule les éléments dans la
-    // file
+    // free(action);
+    //  Pas besoin de libérer la mémoire car on manipule les éléments dans la
+    //  file
   }
 }
