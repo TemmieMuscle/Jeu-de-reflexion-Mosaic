@@ -416,7 +416,7 @@ void game_play_move(game g, uint i, uint j, color c) {
   action->j = j;
   action->couleur = game_get_color(g, i, j);
 
-  queue_push_tail(g->undo, &action);
+  queue_push_tail(g->undo, action);
   game_set_color(g, i, j, c);
 }
 
