@@ -12,7 +12,7 @@
 Creates a new game, dynamically allocate, pointed by a "newGame" var,
 Give it default size and initializes it with arrays arguments "constraints" and "colors"
 Only initialize tiles with "EMPTY" if colors array is NULL
-This fonction use game_new_empty()
+This fonction use game_new_empty() (read it for more infos)
 */
 game game_new(constraint *constraints, color *colors) {
   if (constraints == NULL) {
@@ -34,6 +34,12 @@ game game_new(constraint *constraints, color *colors) {
   return newGame;
 }
 
+/*
+Creates a new game, dynamically allocate, pointed by a "newGame" var
+Also allocate 2 arrays member of the struct, temporarily pointed in arrayOfConstraint and arrayOfColors var
+Give it default size and initializes every tiles with EMPTY colors and UNCONSTRAINT constraint
+This function use queue_new() of queue lib, to initialize undo and redo member 
+*/
 game game_new_empty(void) {
   game newGame = malloc(sizeof(struct game_s));
   if (newGame == NULL) {
