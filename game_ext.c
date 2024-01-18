@@ -12,7 +12,7 @@
 game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
                   color *colors, bool wrapping, neighbourhood neigh) {
   if (constraints == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
   }
 
@@ -45,14 +45,14 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
                         neighbourhood neigh) {
   game newGame = malloc(sizeof(struct game_s));
   if (newGame == NULL) {
-    fprintf(stderr, "erreur d'allocation");
+    fprintf(stderr, "erreur d'allocation\n");
     exit(EXIT_FAILURE);
   }
 
   constraint *Constraints = malloc(nb_rows * nb_cols * sizeof(constraint));
   if (Constraints == NULL) {
     free(newGame);
-    fprintf(stderr, "erreur d'allocation");
+    fprintf(stderr, "erreur d'allocation\n");
     exit(EXIT_FAILURE);
   }
 
@@ -60,7 +60,7 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
   if (Colors == NULL) {
     free(newGame);
     free(Constraints);
-    fprintf(stderr, "erreur d'allocation");
+    fprintf(stderr, "erreur d'allocation\n");
     exit(EXIT_FAILURE);
   }
 
@@ -77,7 +77,7 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
   newGame->redo = queue_new();
   newGame->undo = queue_new();
   if (newGame->undo == NULL || newGame->redo == NULL) {
-    fprintf(stderr, "Erreur d'allocation queues");
+    fprintf(stderr, "Erreur d'allocation queues\n");
     exit(EXIT_FAILURE);
     game_delete(newGame);
   }
@@ -126,7 +126,7 @@ neighbourhood game_get_neighbourhood(cgame g) {
 
 void game_undo(game g) {
   if (g == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
   }
 
@@ -148,7 +148,7 @@ void game_undo(game g) {
 
 void game_redo(game g) {
   if (g == NULL) {
-    fprintf(stderr, "Pointeur NULL passé en argument");
+    fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
   }
 
