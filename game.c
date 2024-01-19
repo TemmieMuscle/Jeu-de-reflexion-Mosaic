@@ -176,6 +176,7 @@ color game_get_color(cgame g, uint i, uint j) {
   Return the color of the tile of position i/j of the game g
   i/j must be in the game size
   Use the function game_nb_cols
+  Can return 3 values : WHITE , BLACK , EMPTY
   */
   if (g == NULL) {
     fprintf(stderr, "arguments invalides\n");
@@ -213,7 +214,7 @@ constraint game_get_constraint(cgame g, uint i, uint j) {
   /*
   Return the constraint of the tile of position i/j of the game g
   i/j must be contain in the game size
-  Use the function game_nb_cols
+  Can return either the constraint values or UNCONSTRAINED
   */
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
@@ -332,6 +333,11 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
 }
 
 status game_get_status(cgame g, uint i, uint j) {
+  /*
+  Return the status of the tile of position i/j of the game g
+  i/j must be in the game size
+  Can return 3 values : ERROR , UNSATISFIED , SATISFIED 
+  */
   if (g == NULL) {
     fprintf(stderr, "un pointeur en arguments est NULL\n");
     exit(EXIT_FAILURE);
