@@ -188,12 +188,12 @@ color game_get_color(cgame g, uint i, uint j) {
   return g->colors[(i * game_nb_cols(g)) + j];
 }
 
-/*
-Set the tile of position i/j with the color c of the game g
-i/j must be contain in the game size
-Use the function game_nb_cols
-*/
 void game_set_color(game g, uint i, uint j, color c) {
+  /*
+  Set the tile of position i/j with the color c of the game g
+  i/j must be contain in the game size
+  Use the function game_nb_cols
+  */
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -209,12 +209,12 @@ void game_set_color(game g, uint i, uint j, color c) {
   g->colors[(i * game_nb_cols(g)) + j] = c;
 }
 
-/*
-Return the constraint of the tile of position i/j of the game g
-i/j must be contain in the game size
-Use the function game_nb_cols
-*/
 constraint game_get_constraint(cgame g, uint i, uint j) {
+  /*
+  Return the constraint of the tile of position i/j of the game g
+  i/j must be contain in the game size
+  Use the function game_nb_cols
+  */
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -228,6 +228,10 @@ constraint game_get_constraint(cgame g, uint i, uint j) {
 
 bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
                           uint *pj_next) {
+  /*
+  Return true if the square next to the i/j square,in the choosen direction, if in the grid, false otherwise.
+  Use the function game_nb_cols and game_nb_rows
+  */
   if (g == NULL || pi_next == NULL || pj_next == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
