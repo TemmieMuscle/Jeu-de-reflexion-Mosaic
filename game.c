@@ -336,7 +336,7 @@ status game_get_status(cgame g, uint i, uint j) {
   /*
   Return the status of the tile of position i/j of the game g
   i/j must be in the game size
-  Can return 3 values : ERROR , UNSATISFIED , SATISFIED 
+  Can return 3 values : ERROR , UNSATISFIED , SATISFIED
   */
   if (g == NULL) {
     fprintf(stderr, "un pointeur en arguments est NULL\n");
@@ -451,6 +451,11 @@ void game_play_move(game g, uint i, uint j, color c) {
 }
 
 bool game_won(cgame g) {
+  /*
+  Return a boolean, it can be either true if all constraints are valid and all
+  squares colored, or false if these conditions aren't valid.
+  This fonction use game_nb_rows and game_nb_cols
+  */
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -470,6 +475,10 @@ bool game_won(cgame g) {
 }
 
 void game_restart(game g) {
+  /*
+  Restart the game.
+  Resetting colors with the EMPTY value.
+  */
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
