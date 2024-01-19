@@ -107,14 +107,14 @@ game game_copy(cgame g) {
   return g2;
 }
 
-/*
-Test if 2 game pointed by g1 and g2 are equals
-Games need to have the same number of colones, Rows, neighbourhoodType but not
-the same wrapping This fonction test every tiles of both games and test if they
-have the same color, constraint and status This function use get_color, get
-constraint and get_status fonctions
-*/
 bool game_equal(cgame g1, cgame g2) {
+  /*
+  Test if 2 game pointed by g1 and g2 are equals
+  Games need to have the same number of colones, Rows, neighbourhoodType but not
+  the same wrapping This fonction test every tiles of both games and test if
+  they have the same color, constraint and status This function use get_color,
+  get constraint and get_status fonctions
+  */
   if (g1 == NULL || g2 == NULL) {
     fprintf(stderr, "arguments invalides\n");
     exit(EXIT_FAILURE);
@@ -140,11 +140,11 @@ bool game_equal(cgame g1, cgame g2) {
   return true;
 }
 
-/*
-Free the game g and every suballowed member of the struct
-Never exit even if g is NULL
-*/
 void game_delete(game g) {
+  /*
+  Free the game g and every suballowed member of the struct
+  Never exit even if g is NULL
+  */
   if (g != NULL) {
     free(g->constraints);
     free(g->colors);
@@ -229,7 +229,8 @@ constraint game_get_constraint(cgame g, uint i, uint j) {
 bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
                           uint *pj_next) {
   /*
-  Return true if the square next to the i/j square,in the choosen direction, if in the grid, false otherwise.
+  Return true if the square next to the i/j square,in the choosen direction, if
+  in the grid, return false otherwise.
   Use the function game_nb_cols and game_nb_rows
   */
   if (g == NULL || pi_next == NULL || pj_next == NULL) {
