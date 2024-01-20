@@ -493,10 +493,10 @@ void game_restart(game g) {
     exit(EXIT_FAILURE);
   }
   if (g->undo) {
-    queue_clear(g->undo);
+    queue_clear_full(g->undo,free);
   }
   if (g->redo) {
-    queue_clear(g->redo);
+    queue_clear_full(g->redo,free);
   }
   for (int i = 0; i < g->nbRows * g->nbCols; i++) {
     g->colors[i] = EMPTY;
