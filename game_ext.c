@@ -145,6 +145,9 @@ neighbourhood game_get_neighbourhood(cgame g) {
 }
 
 void game_undo(game g) {
+  /*
+  Undo the last move played.
+  */
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -169,6 +172,9 @@ void game_undo(game g) {
 }
 
 void game_redo(game g) {
+  /*
+  Redoes thes last moves, which has been undone by undo.
+  */
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
