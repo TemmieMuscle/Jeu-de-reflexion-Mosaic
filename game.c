@@ -367,6 +367,12 @@ status game_get_status(cgame g, uint i, uint j) {
 }
 
 int game_nb_neighbors(cgame g, uint i, uint j, color c) {
+  /*
+  Returns the number of neighbors of the same color.
+
+  This function counts the number of squares of color c in the 3x3 neighborhood of the square at coordinate (i, j), including the square itself 
+  in this count. 
+*/
   if (g == NULL) {
     fprintf(stderr, "arguments invalides\n");
     exit(EXIT_FAILURE);
@@ -426,6 +432,9 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
 }
 
 void game_play_move(game g, uint i, uint j, color c) {
+  /*
+  Plays a move in a given square. With given indices i and j, and the game and color wanted.
+  */
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
