@@ -9,17 +9,6 @@
 
 bool test_dummy(void) { return true; }
 
-/*
-bool test_game_copy(void){}
-bool test_game_equal(void){}
-bool test_game_default_solution(void){}
-bool test_game_get_color(void){}
-bool test_game_nb_neighbors(void){}
-bool test_game_restart(void){}
-*/
-
-/**************************************************************************************/
-
 bool test_game_copy(void) {
   game g = game_default();
   game g_copy = game_copy(g);
@@ -111,23 +100,27 @@ bool test_game_equal(void) {
   game game1 = game_default();
   game game2 = game_copy(game1);
   game game3 = game_default();
+
   game_play_move(game3, 1, 2, WHITE);
   for (int i = 0; i < DEFAULT_SIZE; i++) {
     for (int j = 0; j < DEFAULT_SIZE; j++) {
       if (game_get_status(game1, i, j) != game_get_status(game2, i, j)) {
         game_delete(game1);
         game_delete(game2);
+        game_delete(game3);
         return false;
       }
       if (game_get_color(game1, i, j) != game_get_color(game2, i, j)) {
         game_delete(game1);
         game_delete(game2);
+        game_delete(game3);
         return false;
       }
       if (game_get_constraint(game1, i, j) !=
           game_get_constraint(game2, i, j)) {
         game_delete(game1);
         game_delete(game2);
+        game_delete(game3);
         return false;
       }
     }
