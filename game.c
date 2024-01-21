@@ -370,8 +370,8 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
   /*
   Returns the number of neighbors of the same color.
 
-  This function counts the number of squares of color c in the 3x3 neighborhood of the square at coordinate (i, j), including the square itself 
-  in this count. 
+  This function counts the number of squares of color c in the 3x3 neighborhood
+  of the square at coordinate (i, j), including the square itself in this count.
 */
   if (g == NULL) {
     fprintf(stderr, "arguments invalides\n");
@@ -433,7 +433,8 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
 
 void game_play_move(game g, uint i, uint j, color c) {
   /*
-  Plays a move in a given square. With given indices i and j, and the game and color wanted.
+  Plays a move in a given square. With given indices i and j, and the game and
+  color wanted.
   */
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
@@ -493,10 +494,10 @@ void game_restart(game g) {
     exit(EXIT_FAILURE);
   }
   if (g->undo) {
-    queue_clear_full(g->undo,free);
+    queue_clear_full(g->undo, free);
   }
   if (g->redo) {
-    queue_clear_full(g->redo,free);
+    queue_clear_full(g->redo, free);
   }
   for (int i = 0; i < g->nbRows * g->nbCols; i++) {
     g->colors[i] = EMPTY;

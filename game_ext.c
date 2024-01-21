@@ -52,13 +52,14 @@ game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
 
 game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
                         neighbourhood neigh) {
-/*
-Creates a new game, dynamically allocate, pointed by a "newGame" variable
-Also allocate 2 arrays member of the struct, temporarily pointed in arrayOfConstraint and arrayOfColors var
-Give it the default size (DEFAULT_SIZE), wrapping (FALSE) and neighbourhood (FULL)
-Initializes every tiles with EMPTY colors and UNCONSTRAINT constraint
-This function use queue_new() of queue lib, to initialize undo and redo member 
-*/
+  /*
+  Creates a new game, dynamically allocate, pointed by a "newGame" variable
+  Also allocate 2 arrays member of the struct, temporarily pointed in
+  arrayOfConstraint and arrayOfColors var Give it the default size
+  (DEFAULT_SIZE), wrapping (FALSE) and neighbourhood (FULL) Initializes every
+  tiles with EMPTY colors and UNCONSTRAINT constraint This function use
+  queue_new() of queue lib, to initialize undo and redo member
+  */
   game newGame = malloc(sizeof(struct game_s));
   if (newGame == NULL) {
     fprintf(stderr, "erreur d'allocation\n");
@@ -100,7 +101,6 @@ This function use queue_new() of queue lib, to initialize undo and redo member
   return newGame;
 }
 
-
 uint game_nb_rows(cgame g) {
   /*
   Return number of rows of a game g
@@ -111,17 +111,15 @@ uint game_nb_rows(cgame g) {
   return g->nbRows;
 }
 
-
 uint game_nb_cols(cgame g) {
- /*
- Return number of columns of a game g
- */
- if (g == NULL) {
+  /*
+  Return number of columns of a game g
+  */
+  if (g == NULL) {
     exit(EXIT_FAILURE);
   }
   return g->nbCols;
 }
-
 
 bool game_is_wrapping(cgame g) {
   /*
@@ -132,7 +130,6 @@ bool game_is_wrapping(cgame g) {
   }
   return g->isWrapping;
 }
-
 
 neighbourhood game_get_neighbourhood(cgame g) {
   /*

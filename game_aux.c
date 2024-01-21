@@ -61,8 +61,8 @@ void game_print(cgame g) {
 
 /*
 Return the default game (see in the documentation)
-Create 2 arrays "constraints" and "colors" who contains these colors and constraints
-Use game_new fonction
+Create 2 arrays "constraints" and "colors" who contains these colors and
+constraints Use game_new fonction
 */
 game game_default(void) {
   constraint constraints[25] = {0,

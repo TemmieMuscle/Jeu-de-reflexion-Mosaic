@@ -81,7 +81,7 @@ bool test_game_copy(void) {
   }
   game_delete(g1);
   game_delete(g2);
-  
+
   g1 = game_new_ext(5, 5, constraints, colors, true, FULL_EXCLUDE);
   g2 = game_copy(g1);
 
@@ -92,7 +92,7 @@ bool test_game_copy(void) {
   }
   game_delete(g1);
   game_delete(g2);
-  
+
   g1 = game_new_ext(5, 5, constraints, colors, false, ORTHO_EXCLUDE);
   g2 = game_copy(g1);
 
