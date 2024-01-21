@@ -305,10 +305,10 @@ bool test_game_new_empty_ext(void) {
 bool test_game_nb_rows(void) {
   // Test cases for game_nb_rows
   game g = game_default();
-  assert(game_nb_rows(g) == DEFAULT_SIZE);  // Assuming 5 rows for default game
+  assert(game_nb_rows(g) == 5);  // Assuming 5 rows for default game
 
-  game g2 = game_new_empty_ext(5, 4, true, FULL);
-  assert(game_nb_rows(g2) == 5);
+  game g2 = game_new_empty_ext(4, 3, true, FULL);
+  assert(game_nb_rows(g2) == 4);
 
   game_delete(g);
   game_delete(g2);
@@ -317,10 +317,10 @@ bool test_game_nb_rows(void) {
 
 bool test_game_nb_cols(void) {
   game g = game_default();
-  assert(game_nb_cols(g) == DEFAULT_SIZE);
+  assert(game_nb_cols(g) == 5);
 
-  game g2 = game_new_empty_ext(5, 4, true, FULL);
-  assert(game_nb_cols(g2) == 4);
+  game g2 = game_new_empty_ext(4, 3, true, FULL);
+  assert(game_nb_cols(g2) == 3);
 
   game_delete(g);
   game_delete(g2);
