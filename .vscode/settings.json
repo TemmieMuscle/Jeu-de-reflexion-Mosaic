@@ -2,6 +2,7 @@
     "files.associations": {
         "stdbool.h": "c",
         "game_struct.h": "c",
-        "game_ext.h": "c"
+        "game_ext.h": "c",
+        "game.h": "c"
     }
 }

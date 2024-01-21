@@ -7,7 +7,8 @@
 
 /*
 To represent the game with this struct, we use theses member:
-- 2 array of constraints/colors "constraints" and "colors" to represent every tiles
+- 2 array of constraints/colors "constraints" and "colors" to represent every
+tiles
 - 2 pointers to queue type for "undo" and "redo" actions
 - A bool type "isWrapping" to represent the wrapping of the game
 - A neighbourhood type, the one of the game
@@ -24,7 +25,7 @@ struct game_s {
   uint nbCols;
 };
 
-typedef struct element{
+typedef struct element {
   int i;
   int j;
   color couleur;
