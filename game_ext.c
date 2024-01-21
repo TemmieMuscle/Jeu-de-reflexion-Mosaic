@@ -55,10 +55,10 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
   /*
   Creates a new game, dynamically allocate, pointed by a "newGame" variable
   Also allocate 2 arrays member of the struct, temporarily pointed in
-  arrayOfConstraint and arrayOfColors var Give it the default size
-  (DEFAULT_SIZE), wrapping (FALSE) and neighbourhood (FULL) Initializes every
-  tiles with EMPTY colors and UNCONSTRAINT constraint This function use
-  queue_new() of queue lib, to initialize undo and redo member
+  arrayOfConstraint and arrayOfColors var Give it the size define with nb_rows
+  and nb_cols, wrapping and neighbourhood. Initializes every tiles with EMPTY
+  colors and UNCONSTRAINT constraint This function use queue_new() of queue lib,
+  to initialize undo and redo member
   */
   game newGame = malloc(sizeof(struct game_s));
   if (newGame == NULL) {
