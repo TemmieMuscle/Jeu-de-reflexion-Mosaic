@@ -40,7 +40,7 @@ bool test_game_new_ext(void) {
                       EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, EMPTY,
                       EMPTY, EMPTY, EMPTY, EMPTY};
 
-  game g = game_new_ext(5, 5, constraints, colors, true, FULL);
+  game g = game_new_ext(4, 4, constraints, colors, true, FULL);
 
   if (game_is_wrapping(g) == false) {
     game_delete(g);
@@ -50,17 +50,17 @@ bool test_game_new_ext(void) {
     game_delete(g);
     return false;
   }
-  if (game_nb_cols(g) != 5) {
+  if (game_nb_cols(g) != 4) {
     game_delete(g);
     return false;
   }
-  if (game_nb_rows(g) != 5) {
+  if (game_nb_rows(g) != 4) {
     game_delete(g);
     return false;
   }
   uint k = 0;
-  for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++, k++) {
+  for (uint i = 0; i < 4; i++) {
+    for (uint j = 0; j < 4; j++, k++) {
       if (game_get_constraint(g, i, j) != constraints[k]) {
         game_delete(g);
         return false;
@@ -74,7 +74,7 @@ bool test_game_new_ext(void) {
 
   game_delete(g);
 
-  game g1 = game_new_ext(5, 5, constraints, colors, false, ORTHO);
+  game g1 = game_new_ext(4, 4, constraints, colors, false, ORTHO);
 
   if (game_is_wrapping(g1) != false) {
     game_delete(g1);
@@ -84,17 +84,17 @@ bool test_game_new_ext(void) {
     game_delete(g1);
     return false;
   }
-  if (game_nb_cols(g1) != 5) {
+  if (game_nb_cols(g1) != 4) {
     game_delete(g1);
     return false;
   }
-  if (game_nb_rows(g1) != 5) {
+  if (game_nb_rows(g1) != 4) {
     game_delete(g1);
     return false;
   }
   uint k1 = 0;
-  for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++, k1++) {
+  for (uint i = 0; i < 4; i++) {
+    for (uint j = 0; j < 4; j++, k1++) {
       if (game_get_constraint(g1, i, j) != constraints[k1]) {
         game_delete(g1);
         return false;
@@ -106,7 +106,7 @@ bool test_game_new_ext(void) {
     }
   }
   game_delete(g1);
-  game g2 = game_new_ext(5, 5, constraints, colors, true, FULL_EXCLUDE);
+  game g2 = game_new_ext(4, 4, constraints, colors, true, FULL_EXCLUDE);
 
   if (game_is_wrapping(g2) == false) {
     game_delete(g2);
@@ -116,17 +116,17 @@ bool test_game_new_ext(void) {
     game_delete(g2);
     return false;
   }
-  if (game_nb_cols(g2) != 5) {
+  if (game_nb_cols(g2) != 4) {
     game_delete(g2);
     return false;
   }
-  if (game_nb_rows(g2) != 5) {
+  if (game_nb_rows(g2) != 4) {
     game_delete(g2);
     return false;
   }
   uint k2 = 0;
-  for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++, k2++) {
+  for (uint i = 0; i < 4; i++) {
+    for (uint j = 0; j < 4; j++, k2++) {
       if (game_get_constraint(g2, i, j) != constraints[k2]) {
         game_delete(g2);
         return false;
@@ -138,7 +138,7 @@ bool test_game_new_ext(void) {
     }
   }
   game_delete(g2);
-  game g3 = game_new_ext(5, 5, constraints, colors, false, ORTHO_EXCLUDE);
+  game g3 = game_new_ext(4, 4, constraints, colors, false, ORTHO_EXCLUDE);
 
   if (game_is_wrapping(g3) != false) {
     game_delete(g3);
@@ -148,17 +148,17 @@ bool test_game_new_ext(void) {
     game_delete(g3);
     return false;
   }
-  if (game_nb_cols(g3) != 5) {
+  if (game_nb_cols(g3) != 4) {
     game_delete(g3);
     return false;
   }
-  if (game_nb_rows(g3) != 5) {
+  if (game_nb_rows(g3) != 4) {
     game_delete(g3);
     return false;
   }
   uint k3 = 0;
-  for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++, k3++) {
+  for (uint i = 0; i < 4; i++) {
+    for (uint j = 0; j < 4; j++, k3++) {
       if (game_get_constraint(g3, i, j) != constraints[k3]) {
         game_delete(g3);
         return false;
@@ -175,7 +175,7 @@ bool test_game_new_ext(void) {
 
 bool test_game_new_empty_ext(void) {
   // Test cases for game_new_empty_ext
-  game g = game_new_empty_ext(5, 5, true, FULL);
+  game g = game_new_empty_ext(4, 4, true, FULL);
 
   if (game_is_wrapping(g) == false) {
     game_delete(g);
@@ -185,16 +185,16 @@ bool test_game_new_empty_ext(void) {
     game_delete(g);
     return false;
   }
-  if (game_nb_cols(g) != 5) {
+  if (game_nb_cols(g) != 4) {
     game_delete(g);
     return false;
   }
-  if (game_nb_rows(g) != 5) {
+  if (game_nb_rows(g) != 4) {
     game_delete(g);
     return false;
   }
-  for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++) {
+  for (uint i = 0; i < 4; i++) {
+    for (uint j = 0; j < 4; j++) {
       if (game_get_constraint(g, i, j) != UNCONSTRAINED) {
         game_delete(g);
         return false;
@@ -206,7 +206,7 @@ bool test_game_new_empty_ext(void) {
     }
   }
   game_delete(g);
-  game g1 = game_new_empty_ext(5, 5, false, ORTHO);
+  game g1 = game_new_empty_ext(4, 4, false, ORTHO);
 
   if (game_is_wrapping(g1) != false) {
     game_delete(g1);
@@ -216,16 +216,16 @@ bool test_game_new_empty_ext(void) {
     game_delete(g1);
     return false;
   }
-  if (game_nb_cols(g1) != 5) {
+  if (game_nb_cols(g1) != 4) {
     game_delete(g1);
     return false;
   }
-  if (game_nb_rows(g1) != 5) {
+  if (game_nb_rows(g1) != 4) {
     game_delete(g1);
     return false;
   }
-  for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++) {
+  for (uint i = 0; i < 4; i++) {
+    for (uint j = 0; j < 4; j++) {
       if (game_get_constraint(g1, i, j) != UNCONSTRAINED) {
         game_delete(g1);
         return false;
@@ -237,7 +237,7 @@ bool test_game_new_empty_ext(void) {
     }
   }
   game_delete(g1);
-  game g2 = game_new_empty_ext(5, 5, true, FULL_EXCLUDE);
+  game g2 = game_new_empty_ext(4, 4, true, FULL_EXCLUDE);
 
   if (game_is_wrapping(g2) == false) {
     game_delete(g2);
@@ -247,16 +247,16 @@ bool test_game_new_empty_ext(void) {
     game_delete(g2);
     return false;
   }
-  if (game_nb_cols(g2) != 5) {
+  if (game_nb_cols(g2) != 4) {
     game_delete(g2);
     return false;
   }
-  if (game_nb_rows(g2) != 5) {
+  if (game_nb_rows(g2) != 4) {
     game_delete(g2);
     return false;
   }
-  for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++) {
+  for (uint i = 0; i < 4; i++) {
+    for (uint j = 0; j < 4; j++) {
       if (game_get_constraint(g2, i, j) != UNCONSTRAINED) {
         game_delete(g2);
         return false;
@@ -268,7 +268,7 @@ bool test_game_new_empty_ext(void) {
     }
   }
   game_delete(g2);
-  game g3 = game_new_empty_ext(5, 5, false, ORTHO_EXCLUDE);
+  game g3 = game_new_empty_ext(4, 4, false, ORTHO_EXCLUDE);
 
   if (game_is_wrapping(g3) != false) {
     game_delete(g3);
@@ -278,16 +278,16 @@ bool test_game_new_empty_ext(void) {
     game_delete(g3);
     return false;
   }
-  if (game_nb_cols(g3) != 5) {
+  if (game_nb_cols(g3) != 4) {
     game_delete(g3);
     return false;
   }
-  if (game_nb_rows(g3) != 5) {
+  if (game_nb_rows(g3) != 4) {
     game_delete(g3);
     return false;
   }
-  for (uint i = 0; i < 5; i++) {
-    for (uint j = 0; j < 5; j++) {
+  for (uint i = 0; i < 4; i++) {
+    for (uint j = 0; j < 4; j++) {
       if (game_get_constraint(g3, i, j) != UNCONSTRAINED) {
         game_delete(g3);
         return false;
