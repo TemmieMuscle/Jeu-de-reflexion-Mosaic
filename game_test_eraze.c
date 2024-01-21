@@ -43,9 +43,10 @@ bool test_game_play_move(void) {
 bool test_game_get_next_square(void) {
   game g = game_new_empty();
 
-  unsigned int pi_next=0;
-  unsigned int pj_next=0;
-  if(pi_next || pj_next){}
+  unsigned int pi_next = 0;
+  unsigned int pj_next = 0;
+  if (pi_next || pj_next) {
+  }
 
   assert(game_get_next_square(g, 1, 1, UP, &pi_next, &pj_next) == true);
   assert(game_get_next_square(g, 1, 1, LEFT, &pi_next, &pj_next) == true);

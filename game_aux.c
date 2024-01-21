@@ -6,6 +6,9 @@
 #include "game_struct.h"
 
 void game_print(cgame g) {
+/*
+Print the game g in argument
+*/
   if (g == NULL) {
     fprintf(stderr, "Mauvais argument\n");
     return;
