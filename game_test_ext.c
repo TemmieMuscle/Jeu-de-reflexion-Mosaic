@@ -303,7 +303,6 @@ bool test_game_new_empty_ext(void) {
 }
 
 bool test_game_nb_rows(void) {
-
   game g2 = game_new_empty_ext(4, 3, true, FULL);
   assert(game_nb_rows(g2) == 4);
   assert(game_nb_rows(g2) != 3);
@@ -313,7 +312,6 @@ bool test_game_nb_rows(void) {
 }
 
 bool test_game_nb_cols(void) {
-
   game g2 = game_new_empty_ext(4, 3, true, FULL);
   assert(game_nb_cols(g2) == 3);
   assert(game_nb_cols(g2) != 4);
