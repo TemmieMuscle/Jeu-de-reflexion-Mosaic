@@ -14,7 +14,7 @@ game game_new(constraint *constraints, color *colors) {
   Give it the default size (DEFAULT_SIZE), wrapping (FALSE) and neighbourhood
   (FULL) Initializes tiles with arrays arguments "constraints" and "colors" Only
   initialize tiles with "EMPTY" if colors array is NULL This fonction use
-  game_new_empty() (read it for more infos)
+  game_new_empty() (read it for more infos).
   */
   if (constraints == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
