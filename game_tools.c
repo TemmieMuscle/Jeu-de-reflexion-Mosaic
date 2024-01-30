@@ -13,27 +13,40 @@ void game_save(cgame g, char *filename){
     if (resultat != NULL){
         exit(EXIT_FAILURE);
     }
-    int nb_cols = game_nb_cols(g);
-    int nb_rows = game_nb_rows(g);
-    int wapping = game_is_wrapping(g);
+    char nb_cols = game_nb_cols(g)+'0';
+    char nb_rows = game_nb_rows(g)+'0';
+    char wapping = game_is_wrapping(g)+'0';
     neighbourhood neigh_type = game_get_neighbourhood(g);
-    int neigh_type_int;
+    char neigh_type_int;
     if(neigh_type == FULL){
-        neigh_type_int = 0;
+        neigh_type_int = '0';
     }
     else if(neigh_type == ORTHO){
-        neigh_type_int = 1;
+        neigh_type_int = '1';
     }
     else if(neigh_type == FULL_EXCLUDE){
-        neigh_type_int = 2;
+        neigh_type_int = '2';
     }
     else if(neigh_type == ORTHO_EXCLUDE){
-        neigh_type_int = 3;
+        neigh_type_int = '3';
     }
     fprintf(resultat, nb_rows+" "+nb_cols+" "+wapping+" "+neigh_type_int+"\n");
     for (int i = 0; i<nb_rows; i++){
         for(int j =0; j<nb_cols;j++){
+            char constaint = "-";
+            if (game_get_constraint(g) != UNCONSTRAINED){
+                constaint = game_get_constraint(g)+'0';
+            }
 
+            char color = 'e';
+            if(game_get_color == WHITE){
+                color = 'w';
+            }
+            if(game_get_color == BLACK){
+                color = 'b';
+            }
+            fprintf(resultat, constaint+color)
         }
+        fprintf(resultat, "\n");
     }
 }
