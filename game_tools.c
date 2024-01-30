@@ -44,22 +44,24 @@ void game_save(cgame g, char *filename){
     else if(neigh_type == ORTHO_EXCLUDE){
         neigh_type_int = '3';
     }
-    fprintf(resultat, nb_rows+" "+nb_cols+" "+wapping+" "+neigh_type_int+"\n");
+    char* test = nb_rows+" "+nb_cols;
+    test += +" "+wapping+" "+neigh_type_int+"\n";
+    fprintf(resultat, test);
     for (int i = 0; i<nb_rows; i++){
         for(int j =0; j<nb_cols;j++){
-            char constaint = "-";
+            char* constaint = "-";
             if (game_get_constraint(g) != UNCONSTRAINED){
                 constaint = game_get_constraint(g)+'0';
             }
 
-            char color = 'e';
-            if(game_get_color == WHITE){
+            char* color = 'e';
+            if(game_get_color(g) == WHITE){
                 color = 'w';
             }
-            if(game_get_color == BLACK){
+            if(game_get_color(g) == BLACK){
                 color = 'b';
             }
-            fprintf(resultat, constaint+color)
+            fprintf(resultat, constaint+color);
         }
         fprintf(resultat, "\n");
     }
