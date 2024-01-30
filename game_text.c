@@ -6,6 +6,7 @@
 #include "game_ext.h"
 #include "game_struct.h"
 #include "queue.h"
+#include "game_tools.h"
 
 void print_help() {
   printf("- press 'w <i> <j>' to set square (i,j) white\n");
@@ -15,6 +16,8 @@ void print_help() {
   printf("- press 'y' to redo\n");
   printf("- press 'r' to restart\n");
   printf("- press 'q' to quit\n");
+  printf("- press 's' to save\n");
+  printf("- press 'l' to load\n");
 }
 
 void print_error(game g) {
@@ -36,6 +39,7 @@ int main(void) {
   game g;
   g = game_default();
   char userInput;
+  char file;
   int i, j, c;
   game_print(g);
 
@@ -54,6 +58,14 @@ int main(void) {
     } else if (userInput == 'y' || userInput == 'Y') {
       printf("action : redo\n");
       game_redo(g);
+    } else if (userInput == 's' || userInput == 'S') {
+      printf("action : save\n");
+      scanf("%d", &file);
+      game_save(g,file);
+    } else if (userInput == 'l' || userInput == 'L') {
+      printf("action : load\n");
+      scanf("%d", &file);
+      game_load(file);
     } else if (userInput == 'r' || userInput == 'R') {
       printf("action : restart\n");
       game_restart(g);
