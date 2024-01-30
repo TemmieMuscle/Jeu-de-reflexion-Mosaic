@@ -70,27 +70,40 @@ void game_save(cgame g, char *filename){
     if (resultat != NULL){
         exit(EXIT_FAILURE);
     }
-    int nb_cols = game_nb_cols(g);
-    int nb_rows = game_nb_rows(g);
-    int wapping = game_is_wrapping(g);
+    char nb_cols = game_nb_cols(g)+'0';
+    char nb_rows = game_nb_rows(g)+'0';
+    char wapping = game_is_wrapping(g)+'0';
     neighbourhood c = game_get_neighbourhood(g);
-    int neigh_type;
+    char neigh_type;
     if(c == FULL){
-        neigh_type = 0;
+        neigh_type = '0';
     }
-    else if(c == ORTHO){
-        neigh_type = 1;
+    else if(neigh_type == ORTHO){
+        neigh_type_int = 1;
     }
-    else if(c == FULL_EXCLUDE){
-        neigh_type = 2;
+    else if(neigh_type == FULL_EXCLUDE){
+        neigh_type_int = 2;
     }
-    else if(c == ORTHO_EXCLUDE){
-        neigh_type = 3;
+    else if(neigh_type == ORTHO_EXCLUDE){
+        neigh_type_int = 3;
     }
-    fprintf(resultat, nb_rows+" "+nb_cols+" "+wapping+" "+neigh_type+"\n");
+    fprintf(resultat, nb_rows+" "+nb_cols+" "+wapping+" "+neigh_type_int+"\n");
     for (int i = 0; i<nb_rows; i++){
         for(int j =0; j<nb_cols;j++){
+            char* constaint = "-";
+            if (game_get_constraint(g) != UNCONSTRAINED){
+                constaint = game_get_constraint(g)+'0';
+            }
 
+            char* color = 'e';
+            if(game_get_color(g) == WHITE){
+                color = 'w';
+            }
+            if(game_get_color(g) == BLACK){
+                color = 'b';
+            }
+            fprintf(resultat, constaint+color);
         }
+        fprintf(resultat, "\n");
     }
 }
