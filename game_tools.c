@@ -6,7 +6,7 @@
 #include "game.h"
 #include "game_ext.h"
 
-game game_load(char *filename) {
+/*game game_load(char *filename) {
     FILE *file = fopen(filename, "r");
 
     if (file == NULL) {
@@ -64,6 +64,7 @@ game game_load(char *filename) {
 
     fclose(file);
 }
+*/
 
 void game_save(cgame g, char *filename){
     FILE* resultat = fopen(filename, "w");
@@ -78,32 +79,36 @@ void game_save(cgame g, char *filename){
     if(c == FULL){
         neigh_type = '0';
     }
-    else if(neigh_type == ORTHO){
-        neigh_type_int = 1;
+    else if(c == ORTHO){
+        neigh_type = 1;
     }
-    else if(neigh_type == FULL_EXCLUDE){
-        neigh_type_int = 2;
+    else if(c == FULL_EXCLUDE){
+        neigh_type = 2;
     }
-    else if(neigh_type == ORTHO_EXCLUDE){
-        neigh_type_int = 3;
+    else if(c == ORTHO_EXCLUDE){
+        neigh_type = 3;
     }
-    fprintf(resultat, nb_rows+" "+nb_cols+" "+wapping+" "+neigh_type_int+"\n");
+    fprintf(resultat, "%c%c%c%s" ,nb_rows, nb_cols, wapping, neigh_type+"\n");
     for (int i = 0; i<nb_rows; i++){
         for(int j =0; j<nb_cols;j++){
-            char* constaint = "-";
-            if (game_get_constraint(g) != UNCONSTRAINED){
-                constaint = game_get_constraint(g)+'0';
+            char constaint;
+            if (game_get_constraint(g,i,j) != UNCONSTRAINED){
+                constaint = game_get_constraint(g,i,j)+'0';
+            }
+            else {
+                constaint = '-';
             }
 
-            char* color = 'e';
-            if(game_get_color(g) == WHITE){
+            char color = 'e';
+            if(game_get_color(g,i,j) == WHITE){
                 color = 'w';
             }
-            if(game_get_color(g) == BLACK){
+            if(game_get_color(g,i,j) == BLACK){
                 color = 'b';
             }
-            fprintf(resultat, constaint+color);
+            fprintf(resultat,"%c%c", constaint,color);
         }
         fprintf(resultat, "\n");
     }
+    fclose(resultat);
 }
