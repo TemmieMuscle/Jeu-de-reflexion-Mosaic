@@ -17,7 +17,6 @@ void print_help() {
   printf("- press 'r' to restart\n");
   printf("- press 'q' to quit\n");
   printf("- press 's' to save\n");
-  printf("- press 'l' to load\n");
 }
 
 void print_error(game g) {
@@ -35,9 +34,17 @@ void print_error(game g) {
   }
 }
 
-int main(void) {
+int main(int argc, char *argv[]) {
   game g;
-  g = game_default();
+  if (argc == 2) {
+    g = game_load(argv[1]);
+    if (g == NULL) {
+      fprintf(stderr, "Erreur en chargeant %s\n", argv[1]);
+      return EXIT_FAILURE;
+    }
+  } else {
+    g = game_default();
+  }
   char userInput;
   char file[100];
   int i, j, c;
@@ -62,10 +69,6 @@ int main(void) {
       printf("action : save\n");
       scanf("%s", file);
       game_save(g,file);
-    } else if (userInput == 'l' || userInput == 'L') {
-      printf("action : load\n");
-      scanf("%s", file);
-      game_load(file);
     } else if (userInput == 'r' || userInput == 'R') {
       printf("action : restart\n");
       game_restart(g);

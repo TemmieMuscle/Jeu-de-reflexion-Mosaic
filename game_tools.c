@@ -10,27 +10,29 @@ game game_load(char *filename) {
     FILE *file = fopen(filename, "r");
 
     if (file == NULL) {
-        fprintf(stderr,"Erreur lors de l'ouverture du fichier");
+        fprintf(stderr,"Erreur lors de l'ouverture du fichier\n");
         exit(EXIT_FAILURE);
     }
 
     int c;
+    int pos;
     int count=0;
     int rows;
     int col;
     bool wrap;
     int neigh_type;
     int i=0,j=0;
-    bool isColor;
-    char color;
-    char constraint;
+    //bool isColor;
+    //char color;
+    //char constraint;
     game g;
     while ((c = fgetc(file)) != EOF) {
-        count += 1;
+        count ++;
+        pos++;
         if (count <= 4) {
             if (count == 1) {
                 rows = c - '0';
-
+            }
             if (count == 2) {
                 col = c - '0';
             }
@@ -52,21 +54,20 @@ game game_load(char *filename) {
             } else if( c== 'b' || c== 'B'){
                 game_set_color(g, i, j, BLACK);
                 count++;
-            } else if( 0<=c - '0'<=9){
+            } else if( 0<=c - '0' && c - '0'<=9){
                 game_set_constraint(g, i, j, c-'0');
                 count++;
             } else {
-                fprintf(stderr,"Erreur de charactères dans le fichier save");
+                fprintf(stderr,"Erreur de charactères dans le fichier save : '%c' avec pos = %d\n",c,pos);
                 exit(EXIT_FAILURE);
             }
+        }
         if (count==2){
             i += 1;
             if (i == rows) {
                 i = 0;
                 j += 1;
-                }
             }
-        }
         }
     }
 
@@ -77,7 +78,7 @@ game game_load(char *filename) {
 void game_save(cgame g, char *filename){
     FILE* resultat = fopen(filename, "w");
     if (resultat != NULL){
-        fprintf(stderr,"Création du fichier save ratée");
+        fprintf(stderr,"Création du fichier save ratée\n");
         exit(EXIT_FAILURE);
     }
     char nb_cols = game_nb_cols(g)+'0';
