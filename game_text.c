@@ -39,7 +39,7 @@ int main(void) {
   game g;
   g = game_default();
   char userInput;
-  char file;
+  char file[100];
   int i, j, c;
   game_print(g);
 
@@ -60,11 +60,11 @@ int main(void) {
       game_redo(g);
     } else if (userInput == 's' || userInput == 'S') {
       printf("action : save\n");
-      scanf("%s", &file);
+      scanf("%s", file);
       game_save(g,file);
     } else if (userInput == 'l' || userInput == 'L') {
       printf("action : load\n");
-      scanf("%s", &file);
+      scanf("%s", file);
       game_load(file);
     } else if (userInput == 'r' || userInput == 'R') {
       printf("action : restart\n");
