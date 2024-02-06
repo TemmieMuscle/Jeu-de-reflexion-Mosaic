@@ -15,7 +15,7 @@ game game_load(char *filename) {
     }
 
     int c;
-    int pos;
+    int pos=0;
     int count=0;
     int rows;
     int col;
@@ -62,11 +62,14 @@ game game_load(char *filename) {
                 exit(EXIT_FAILURE);
             }
         }
-        if (count==2){
-            i += 1;
-            if (i == rows) {
+        if (count == 2) {
+            i++;
+            if (i == col-1) {
                 i = 0;
-                j += 1;
+                j++;
+            }
+            if (j == rows-1) {
+                break; // Exit the loop if we have read all the rows
             }
         }
     }
