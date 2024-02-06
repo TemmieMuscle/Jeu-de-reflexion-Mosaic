@@ -5,6 +5,8 @@
 #include "game_tools.h"
 #include "game.h"
 #include "game_ext.h"
+#include "game_aux.h"
+
 
 game game_load(char *filename) {
     FILE *file = fopen(filename, "r");
@@ -17,6 +19,7 @@ game game_load(char *filename) {
     int c;
     int pos=0;
     int count=0;
+    int count2=0;
     int rows;
     int col;
     bool wrap;
@@ -29,40 +32,42 @@ game game_load(char *filename) {
     while ((c = fgetc(file)) != EOF) {
         count ++;
         pos++;
-        if (count <= 4) {
+        if (count <= 7) {
             if (count == 1) {
                 rows = c - '0';
             }
-            if (count == 2) {
+            if (count == 3) {
                 col = c - '0';
             }
-            if (count == 3) {
+            if (count == 5) {
                 wrap = c - '0';
             }
-            if (count == 4) {
+            if (count == 7) {
                 neigh_type = c - '0';
+                printf("\nrow=%d, col=%d, wrap=%d, neight=%d\n",rows,col,wrap,neigh_type);
+
                 g=game_new_empty_ext(rows,col,wrap,neigh_type);
-                count=0;
+                printf("ff\n\n");
             }
         } else {
             if (c == 'e' || c == 'E') {
                 game_set_color(g, i, j, EMPTY);
-                count++;
+                count2++;
             } else if( c== 'w' || c== 'W'){
                 game_set_color(g, i, j, WHITE);
-                count++;
+                count2++;
             } else if( c== 'b' || c== 'B'){
                 game_set_color(g, i, j, BLACK);
-                count++;
+                count2++;
             } else if( 0<=c - '0' && c - '0'<=9){
                 game_set_constraint(g, i, j, c-'0');
-                count++;
+                count2++;
             } else {
                 fprintf(stderr,"Erreur de charactères dans le fichier save : '%c' avec pos = %d\n",c,pos);
                 exit(EXIT_FAILURE);
             }
         }
-        if (count == 2) {
+        if (c==10) {
             i++;
             if (i == col) {
                 i = 0;

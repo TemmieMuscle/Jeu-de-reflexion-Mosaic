@@ -48,8 +48,10 @@ int main(int argc, char *argv[]) {
   char userInput;
   char file[100];
   int i, j, c;
+  printf("\nDd\n");
   game_print(g);
 
+  /*
   while (game_won(g) == false) {
     printf("\n");
     printf("? [<h> for help]\n>");
@@ -110,8 +112,9 @@ int main(int argc, char *argv[]) {
     printf("\n");
     print_error(g);
   }
+  
   printf("Congratulation, you win\n");
   game_print(g);
-  game_delete(g);
+  game_delete(g);*/
   return EXIT_SUCCESS;
 }
