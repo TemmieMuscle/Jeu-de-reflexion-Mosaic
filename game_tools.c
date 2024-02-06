@@ -115,7 +115,9 @@ void game_save(cgame g, char *filename){
             }
             fprintf(resultat,"%c%c", constaint,color);
         }
-        fprintf(resultat, "\n");
+        if(i!=nb_rows){
+            fprintf(resultat, "\n");
+        }
     }
     fclose(resultat);
 }
