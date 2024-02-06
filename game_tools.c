@@ -44,13 +44,9 @@ game game_load(char *filename) {
             }
             if (count == 7) {
                 neigh_type = c - '0';
-                printf("\nrow=%d, col=%d, wrap=%d, neight=%d\n",rows,col,wrap,neigh_type);
-
                 g=game_new_empty_ext(rows,col,wrap,neigh_type);
-                printf("ff\n\n");
             }
         } else {
-            printf("i=%d j=%d c=%c count2=%d\n",i,j,c,count2);
             if(count2==2){
                 i++;
                 count2=0;
