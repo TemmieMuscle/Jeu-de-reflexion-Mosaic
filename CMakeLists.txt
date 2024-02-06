@@ -6,6 +6,9 @@ enable_testing()
 
 link_directories(${CMAKE_SOURCE_DIR})
 
+# file copy for game_load test
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/test_save_1.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall -DNDEBUG --coverage")
 
 add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c)  
@@ -28,6 +31,8 @@ target_compile_definitions(game_test_lbettcher PRIVATE -DNDEBUG)
 add_executable(game_test_ext game_test_ext.c)
 target_compile_definitions(game_test_ext PRIVATE -DNDEBUG)
 
+add_executable(game_test_tools game_test_tools.c)
+target_compile_definitions(game_test_tools PRIVATE -DNDEBUG)
 
 ######## TEST ############ 
 
@@ -38,6 +43,8 @@ target_link_libraries(game_test_lbettcher game)
 target_link_libraries(game_test_yblothiaux game)
 
 target_link_libraries(game_test_ext game)
+
+target_link_libraries(game_test_tools game)
 
 add_test(test_eraze_dummy ./game_test_eraze dummy)
 add_test(test_eraze_game_play_move ./game_test_eraze game_play_move)
@@ -71,3 +78,6 @@ add_test(test_game_is_wrapping ./game_test_ext game_is_wrapping)
 add_test(test_game_get_neighbourhood ./game_test_ext game_get_neighbourhood)
 add_test(test_game_undo ./game_test_ext game_undo)
 add_test(test_game_redo ./game_test_ext game_redo)
+
+add_test(test_game_save ./game_test_tools game_save)
+add_test(test_game_load ./game_test_tools game_load)
