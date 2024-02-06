@@ -95,7 +95,7 @@ void game_save(cgame g, char *filename){
     else if(c == ORTHO_EXCLUDE){
         neigh_type = 3;
     }
-    fprintf(resultat, "%d%d%d%d\n" ,nb_rows, nb_cols, wapping, neigh_type);
+    fprintf(resultat, "%d %d %d %d\n" ,nb_rows, nb_cols, wapping, neigh_type);
     for (int i = 0; i<nb_rows; i++){
         for(int j =0; j<nb_cols;j++){
             char constaint;
