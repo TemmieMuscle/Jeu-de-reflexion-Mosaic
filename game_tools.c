@@ -24,7 +24,7 @@ game game_load(char *filename) {
     int col;
     bool wrap;
     int neigh_type;
-    int i=0,j=0;
+    int i=0,j=-1;
     //bool isColor;
     //char color;
     //char constraint;
@@ -50,31 +50,34 @@ game game_load(char *filename) {
                 printf("ff\n\n");
             }
         } else {
+            printf("i=%d j=%d c=%c count2=%d\n",i,j,c,count2);
+            if(count2==2){
+                i++;
+                count2=0;
+            }
             if (c == 'e' || c == 'E') {
-                game_set_color(g, i, j, EMPTY);
+                game_set_color(g, j, i, EMPTY);
                 count2++;
             } else if( c== 'w' || c== 'W'){
-                game_set_color(g, i, j, WHITE);
+                game_set_color(g, j, i, WHITE);
                 count2++;
             } else if( c== 'b' || c== 'B'){
-                game_set_color(g, i, j, BLACK);
+                game_set_color(g, j, i, BLACK);
                 count2++;
             } else if( 0<=c - '0' && c - '0'<=9){
-                game_set_constraint(g, i, j, c-'0');
+                game_set_constraint(g, j, i, c-'0');
                 count2++;
+            } else if( c== '-'){
+                count2++;
+            } else if (c==10) {
+                i=0;
+                j++;
+                if (j == rows) {
+                    break;
+                }
             } else {
                 fprintf(stderr,"Erreur de charactères dans le fichier save : '%c' avec pos = %d\n",c,pos);
                 exit(EXIT_FAILURE);
-            }
-        }
-        if (c==10) {
-            i++;
-            if (i == col) {
-                i = 0;
-                j++;
-            }
-            if (j == rows) {
-                break; // Exit the loop if we have read all the rows
             }
         }
     }
