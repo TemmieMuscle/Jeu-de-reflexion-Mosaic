@@ -77,19 +77,16 @@ game game_load(char *filename) {
 
 void game_save(cgame g, char *filename){
     FILE* resultat = fopen(filename, "w");
-    if (resultat != NULL){
+    if (resultat == NULL){
         fprintf(stderr,"Création du fichier save ratée\n");
         exit(EXIT_FAILURE);
     }
-    char nb_cols = game_nb_cols(g)+'0';
-    char nb_rows = game_nb_rows(g)+'0';
-    char wapping = game_is_wrapping(g)+'0';
+    int nb_cols = game_nb_cols(g);
+    int nb_rows = game_nb_rows(g);
+    int wapping = game_is_wrapping(g);
     neighbourhood c = game_get_neighbourhood(g);
-    char neigh_type;
-    if(c == FULL){
-        neigh_type = '0';
-    }
-    else if(c == ORTHO){
+    int neigh_type = 0; //De base initialisé a 0 pour FULL
+    if(c == ORTHO){
         neigh_type = 1;
     }
     else if(c == FULL_EXCLUDE){
@@ -98,7 +95,7 @@ void game_save(cgame g, char *filename){
     else if(c == ORTHO_EXCLUDE){
         neigh_type = 3;
     }
-    fprintf(resultat, "%c%c%c%s" ,nb_rows, nb_cols, wapping, neigh_type+"\n");
+    fprintf(resultat, "%d%d%d%d\n" ,nb_rows, nb_cols, wapping, neigh_type);
     for (int i = 0; i<nb_rows; i++){
         for(int j =0; j<nb_cols;j++){
             char constaint;
