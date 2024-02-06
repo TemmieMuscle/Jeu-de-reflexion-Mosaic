@@ -27,15 +27,82 @@ bool test_game_save(){
 }
 
 bool test_game_load(){
-    game g1 = game_load("test_save_1.txt");
+    game g1;
     game g2 = game_default();
-
-    bool res = game_equal(g1,g2);
-
+    
+    g1 = game_load("test_save_1.txt");
+    if(game_equal(g1,g2)==false){
+        game_delete(g1);
+        game_delete(g2);
+        return false;
+    }    
     game_delete(g1);
-    game_delete(g2);
 
-    return res;
+    g1 = game_load("test_save_2.txt");
+    g2->neighbourhoodType=ORTHO;
+    if(game_equal(g1,g2)==false){
+        game_delete(g2);
+        return false;
+    }    
+    game_delete(g1);
+
+    g1 = game_load("test_save_3.txt");
+    g2->neighbourhoodType=FULL_EXCLUDE;
+    if(game_equal(g1,g2)==false){
+        game_delete(g1);
+        game_delete(g2);
+        return false;
+    }    
+    game_delete(g1);
+
+    g1 = game_load("test_save_4.txt");
+    g2->neighbourhoodType=ORTHO_EXCLUDE;
+    if(game_equal(g1,g2)==false){
+        game_delete(g1);
+        game_delete(g2);
+        return false;
+    }       
+    game_delete(g1);
+
+    g1 = game_load("test_save_5.txt");
+    g2->neighbourhoodType=FULL;
+    g2->isWrapping=true;
+    if(game_equal(g1,g2)==false){
+        game_delete(g1);
+        game_delete(g2);
+        return false;
+    }      
+    game_delete(g1);
+
+    g1 = game_load("test_save_6.txt");
+    g2->neighbourhoodType=ORTHO;
+    if(game_equal(g1,g2)==false){
+        game_delete(g1);
+        game_delete(g2);
+        return false;
+    }       
+    game_delete(g1);
+
+    g1 = game_load("test_save_7.txt");
+    g2->neighbourhoodType=FULL_EXCLUDE;
+    if(game_equal(g1,g2)==false){
+        game_delete(g1);
+        game_delete(g2);
+        return false;
+    }      
+    game_delete(g1);
+
+    g1 = game_load("test_save_8.txt");
+    g2->neighbourhoodType=ORTHO_EXCLUDE;
+    if(game_equal(g1,g2)==false){
+        game_delete(g1);
+        game_delete(g2);
+        return false;
+    }   
+    game_delete(g1);
+
+    game_delete(g2);
+    return true;
 }
 
 int main(int argc, char* argv[]) {
