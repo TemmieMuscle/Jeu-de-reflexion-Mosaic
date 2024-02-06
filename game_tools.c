@@ -64,11 +64,11 @@ game game_load(char *filename) {
         }
         if (count == 2) {
             i++;
-            if (i == col-1) {
+            if (i == col) {
                 i = 0;
                 j++;
             }
-            if (j == rows-1) {
+            if (j == rows) {
                 break; // Exit the loop if we have read all the rows
             }
         }
