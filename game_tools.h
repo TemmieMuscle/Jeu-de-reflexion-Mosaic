@@ -36,4 +36,4 @@ void game_save(cgame g, char *filename);
  * @}
  */
 
-#endif // __GAME_TOOLS_H__
+#endif  // __GAME_TOOLS_H__
