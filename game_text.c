@@ -5,8 +5,8 @@
 #include "game_aux.h"
 #include "game_ext.h"
 #include "game_struct.h"
-#include "queue.h"
 #include "game_tools.h"
+#include "queue.h"
 
 void print_help() {
   printf("- press 'w <i> <j>' to set square (i,j) white\n");
@@ -68,7 +68,7 @@ int main(int argc, char *argv[]) {
     } else if (userInput == 's' || userInput == 'S') {
       printf("action : save\n");
       scanf("%s", file);
-      game_save(g,file);
+      game_save(g, file);
     } else if (userInput == 'r' || userInput == 'R') {
       printf("action : restart\n");
       game_restart(g);
@@ -110,6 +110,7 @@ int main(int argc, char *argv[]) {
     printf("\n");
     print_error(g);
   }
+
   printf("Congratulation, you win\n");
   game_print(g);
   game_delete(g);

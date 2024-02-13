@@ -3,7 +3,8 @@
         "stdbool.h": "c",
         "game_struct.h": "c",
         "game_ext.h": "c",
-        "game.h": "c"
+        "game.h": "c",
+        "game_tools.h": "c"
     },
     "C_Cpp.errorSquiggles": "disabled"
 }

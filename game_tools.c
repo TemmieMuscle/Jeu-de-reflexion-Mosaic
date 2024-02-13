@@ -1,124 +1,136 @@
+#include "game_tools.h"
+
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "game_tools.h"
 #include "game.h"
+#include "game_aux.h"
 #include "game_ext.h"
 
 game game_load(char *filename) {
-    FILE *file = fopen(filename, "r");
+  FILE *file = fopen(filename, "r");
 
-    if (file == NULL) {
-        fprintf(stderr,"Erreur lors de l'ouverture du fichier\n");
+  if (file == NULL) {
+    fprintf(stderr, "Erreur lors de l'ouverture du fichier\n");
+    exit(EXIT_FAILURE);
+  }
+
+  int c;
+  int pos = 0;
+  int count = 0;
+  int count2 = 0;
+  int rows;
+  int col;
+  bool wrap;
+  int neigh_type;
+  int i = 0, j = -1;
+  // bool isColor;
+  // char color;
+  // char constraint;
+  game g;
+  while ((c = fgetc(file)) != EOF) {
+    count++;
+    pos++;
+    if (count <= 7) {
+      if (count == 1) {
+        rows = c - '0';
+      }
+      if (count == 3) {
+        col = c - '0';
+      }
+      if (count == 5) {
+        wrap = c - '0';
+      }
+      if (count == 7) {
+        neigh_type = c - '0';
+        g = game_new_empty_ext(rows, col, wrap, neigh_type);
+      }
+    } else {
+      if (count2 == 2) {
+        i++;
+        count2 = 0;
+      }
+      if (c == 'e' || c == 'E') {
+        game_set_color(g, j, i, EMPTY);
+        count2++;
+      } else if (c == 'w' || c == 'W') {
+        game_set_color(g, j, i, WHITE);
+        count2++;
+      } else if (c == 'b' || c == 'B') {
+        game_set_color(g, j, i, BLACK);
+        count2++;
+      } else if (0 <= c - '0' && c - '0' <= 9) {
+        game_set_constraint(g, j, i, c - '0');
+        count2++;
+      } else if (c == '-') {
+        count2++;
+      } else if (c == 10) {
+        i = 0;
+        j++;
+        if (j == rows) {
+          break;
+        }
+      } else {
+        fprintf(
+            stderr,
+            "Erreur de charactères dans le fichier save : '%c' avec pos = %d\n",
+            c, pos);
         exit(EXIT_FAILURE);
+      }
     }
+  }
 
-    int c;
-    int pos;
-    int count=0;
-    int rows;
-    int col;
-    bool wrap;
-    int neigh_type;
-    int i=0,j=0;
-    //bool isColor;
-    //char color;
-    //char constraint;
-    game g;
-    while ((c = fgetc(file)) != EOF) {
-        count ++;
-        pos++;
-        if (count <= 4) {
-            if (count == 1) {
-                rows = c - '0';
-            }
-            if (count == 2) {
-                col = c - '0';
-            }
-            if (count == 3) {
-                wrap = c - '0';
-            }
-            if (count == 4) {
-                neigh_type = c - '0';
-                g=game_new_empty_ext(rows,col,wrap,neigh_type);
-                count=0;
-            }
-        } else {
-            if (c == 'e' || c == 'E') {
-                game_set_color(g, i, j, EMPTY);
-                count++;
-            } else if( c== 'w' || c== 'W'){
-                game_set_color(g, i, j, WHITE);
-                count++;
-            } else if( c== 'b' || c== 'B'){
-                game_set_color(g, i, j, BLACK);
-                count++;
-            } else if( 0<=c - '0' && c - '0'<=9){
-                game_set_constraint(g, i, j, c-'0');
-                count++;
-            } else {
-                fprintf(stderr,"Erreur de charactères dans le fichier save : '%c' avec pos = %d\n",c,pos);
-                exit(EXIT_FAILURE);
-            }
-        }
-        if (count==2){
-            i += 1;
-            if (i == rows) {
-                i = 0;
-                j += 1;
-            }
-        }
-    }
-
-    fclose(file);
-    return g;
+  fclose(file);
+  return g;
 }
 
-void game_save(cgame g, char *filename){
-    FILE* resultat = fopen(filename, "w");
-    if (resultat != NULL){
-        fprintf(stderr,"Création du fichier save ratée\n");
-        exit(EXIT_FAILURE);
-    }
-    char nb_cols = game_nb_cols(g)+'0';
-    char nb_rows = game_nb_rows(g)+'0';
-    char wapping = game_is_wrapping(g)+'0';
-    neighbourhood c = game_get_neighbourhood(g);
-    char neigh_type;
-    if(c == FULL){
-        neigh_type = '0';
-    }
-    else if(c == ORTHO){
-        neigh_type = 1;
-    }
-    else if(c == FULL_EXCLUDE){
-        neigh_type = 2;
-    }
-    else if(c == ORTHO_EXCLUDE){
-        neigh_type = 3;
-    }
-    fprintf(resultat, "%c%c%c%s" ,nb_rows, nb_cols, wapping, neigh_type+"\n");
-    for (int i = 0; i<nb_rows; i++){
-        for(int j =0; j<nb_cols;j++){
-            char constaint;
-            if (game_get_constraint(g,i,j) != UNCONSTRAINED){
-                constaint = game_get_constraint(g,i,j)+'0';
-            }
-            else {
-                constaint = '-';
-            }
+void game_save(cgame g, char *filename) {
+  FILE *resultat = fopen(filename, "w");
+  if (resultat == NULL) {
+    fprintf(stderr, "Création du fichier save ratée\n");
+    exit(EXIT_FAILURE);
+  }
+  int nb_cols = game_nb_cols(g);
+  int nb_rows = game_nb_rows(g);
+  int wapping = game_is_wrapping(g);
+  neighbourhood c = game_get_neighbourhood(g);
+  int neigh_type = 0;  // De base initialisé a 0 pour FULL
+  if (c == ORTHO) {
+    neigh_type = 1;
+  } else if (c == FULL_EXCLUDE) {
+    neigh_type = 2;
+  } else if (c == ORTHO_EXCLUDE) {
+    neigh_type = 3;
+  }
+  fprintf(resultat, "%d %d %d %d\n", nb_rows, nb_cols, wapping, neigh_type);
+  for (int i = 0; i < nb_rows; i++) {
+    for (int j = 0; j < nb_cols; j++) {
+      char constaint;
+      if (game_get_constraint(g, i, j) != UNCONSTRAINED) {
+        constaint = game_get_constraint(g, i, j) + '0';
+      } else {
+        constaint = '-';
+      }
 
-            char color = 'e';
-            if(game_get_color(g,i,j) == WHITE){
-                color = 'w';
-            }
-            if(game_get_color(g,i,j) == BLACK){
-                color = 'b';
-            }
-            fprintf(resultat,"%c%c", constaint,color);
-        }
-        fprintf(resultat, "\n");
+      char color = 'e';
+      if (game_get_color(g, i, j) == WHITE) {
+        color = 'w';
+      }
+      if (game_get_color(g, i, j) == BLACK) {
+        color = 'b';
+      }
+      fprintf(resultat, "%c%c", constaint, color);
     }
-    fclose(resultat);
+    if (i != nb_rows) {
+      fprintf(resultat, "\n");
+    }
+  }
+  fclose(resultat);
 }
+
+
+bool game_solve(game g);
+
+
+uint game_nb_solutions(cgame g);
