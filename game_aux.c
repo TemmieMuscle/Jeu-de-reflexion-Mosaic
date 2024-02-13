@@ -19,46 +19,46 @@ void game_print(cgame g) {
   char* squares[] = {"□", "■"};
 
   for (int i = 0; i < game_nb_cols(g); i++) {
-    printf("  %d", i);
+    printf(" %d", i);
   }
-  printf("\n ");
+  printf("\n   ");
 
-  for (int i = 0; i < game_nb_cols(g) * 3 + 1; i++) {
+  for (int i = 0; i < game_nb_cols(g) * 2; i++) {
     printf("-");
   }
   printf("\n");
 
   for (int i = 0; i < game_nb_rows(g); i++) {
-    printf("%d|", i);
+    printf("%d |", i);
     for (int j = 0; j < game_nb_cols(g); j++) {
       int val = game_get_constraint(g, i, j);
 
       if (val != -1) {
         color c = game_get_color(g, i, j);
         if (c == BLACK) {
-          printf("%s |", btab[val]);
+          printf("%s ", btab[val]);
         } else if (c == WHITE) {
-          printf("%s |", wtab[val]);
+          printf("%s ", wtab[val]);
         } else {
-          printf("%d |", val);
+          printf("%d ", val);
         }
       } else {
         color c = game_get_color(g, i, j);
         if (c == WHITE) {
-          printf("%s |", squares[0]);
+          printf("%s ", squares[0]);
         } else if (c == BLACK) {
-          printf("%s |", squares[1]);
+          printf("%s ", squares[1]);
         } else {
-          printf("  |");
+          printf("  ");
         }
       }
     }
-    printf("\n ");
+    printf("|\n");
+  }
 
-    for (int k = 0; k < game_nb_cols(g) * 3 + 1; k++) { /* c'est un j */
-      printf("-");
-    }
-    printf("\n");
+  printf("   ");
+  for (int i = 0; i < game_nb_cols(g) * 2; i++) {
+    printf("-");
   }
 }
 
