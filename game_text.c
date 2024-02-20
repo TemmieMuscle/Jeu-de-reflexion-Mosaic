@@ -37,10 +37,14 @@ void print_error(game g) {
 int main(int argc, char *argv[]) {
 
 
-  game g1= game_default();
+  game g1= game_new_empty_ext(3,3,false,FULL);
+  game_set_constraint(g1,0,0,0);
+  game_set_constraint(g1,1,1,2);
+  game_set_constraint(g1,2,2,2);
+
   printf("%d\n\n\n\n", game_nb_solutions(g1));
 
-  printf("%d",game_solve(g1));
+  //printf("%d",game_solve(g1));
   game_print(g1);
 
   game_delete(g1);

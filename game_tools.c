@@ -132,10 +132,13 @@ void game_save(cgame g, char *filename) {
 
 void genGames(game g, bool version, int pos, int* compteur)
 {
+  //printf("%d\n",*compteur);
   // stop recursive calls
   if (pos == g->nbCols*g->nbRows)
   {
-    if(game_won(g)){
+    if(game_won(g)==true){
+          game_print(g);
+
       (*compteur)++;
     }
     return;
@@ -143,11 +146,11 @@ void genGames(game g, bool version, int pos, int* compteur)
 
   // extend current word recursively with value 0 at position pos
   g->colors[pos]=WHITE;
-  return genGames(g,version,pos+1,compteur);
+  genGames(g,version,pos+1,compteur);
 
   // extend current word recursively with value 1 at position pos
   g->colors[pos]=BLACK;
-  return genGames(g,version,pos+1,compteur);
+  genGames(g,version,pos+1,compteur);
 }
 
 bool game_solve(game g){
