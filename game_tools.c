@@ -7,6 +7,7 @@
 #include "game.h"
 #include "game_aux.h"
 #include "game_ext.h"
+#include "game_struct.h"
 
 game game_load(char *filename) {
   FILE *file = fopen(filename, "r");
@@ -129,28 +130,29 @@ void game_save(cgame g, char *filename) {
   fclose(resultat);
 }
 
-void genGames(game g, bool version, int pos=0)
+void genGames(game g, bool version, int pos, int* compteur)
 {
   // stop recursive calls
-  if (pos == g->nb_cols*g->game_nb_rows)
+  if (pos == g->nbCols*g->nbRows)
   {
     if(game_won(g)){
-      game_print(g);
+      (*compteur)++;
     }
     return;
   }
 
   // extend current word recursively with value 0 at position pos
   g->colors[pos]=WHITE;
-  genGames(g,version,pos+1);
+  return genGames(g,version,pos+1,compteur);
 
   // extend current word recursively with value 1 at position pos
   g->colors[pos]=BLACK;
-  genGames(g,version,pos+1);
+  return genGames(g,version,pos+1,compteur);
 }
 
 bool game_solve(game g){
-  int comp=genGames(game g, true);
+  int comp=0;
+  genGames(g, true, 0, &comp);
   if(comp==0){
     return false;
   }
@@ -158,6 +160,9 @@ bool game_solve(game g){
 }
 
 uint game_nb_solutions(cgame g){
-  int count=genGames(g, false);
-  return count;
+  int comp=0;
+  game gameCopy = game_copy(g);
+  genGames(gameCopy, false, 0, &comp);
+  game_delete(gameCopy);
+  return comp;
 }

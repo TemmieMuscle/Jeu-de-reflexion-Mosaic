@@ -35,6 +35,20 @@ void print_error(game g) {
 }
 
 int main(int argc, char *argv[]) {
+
+
+  game g1= game_default();
+  printf("%d\n\n\n\n", game_nb_solutions(g1));
+
+  printf("%d",game_solve(g1));
+  game_print(g1);
+
+  game_delete(g1);
+
+
+
+
+
   game g;
   if (argc == 2) {
     g = game_load(argv[1]);
