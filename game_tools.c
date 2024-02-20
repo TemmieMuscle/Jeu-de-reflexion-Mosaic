@@ -130,40 +130,41 @@ void game_save(cgame g, char *filename) {
   fclose(resultat);
 }
 
-void genGames(game g, bool version, int pos, int* compteur)
-{
-  //printf("%d\n",*compteur);
-  // stop recursive calls
-  if (pos == g->nbCols*g->nbRows)
-  {
-    if(game_won(g)==true){
-          game_print(g);
-
+void genGames(game g, bool version, int pos, int *compteur) {
+  // stop recursive calls in case of the end of the "word"
+  if (pos == g->nbCols * g->nbRows) {
+    if (game_won(g) == true) {
       (*compteur)++;
     }
     return;
   }
 
-  // extend current word recursively with value 0 at position pos
-  g->colors[pos]=WHITE;
-  genGames(g,version,pos+1,compteur);
+  // put the value WHITE at position pos of the game color array
+  g->colors[pos] = WHITE;
+  genGames(g, version, pos + 1, compteur);
 
-  // extend current word recursively with value 1 at position pos
-  g->colors[pos]=BLACK;
-  genGames(g,version,pos+1,compteur);
+  // stop recursive calls in case of a call of game_solve, and if a solution has
+  // already been found
+  if (version == true && *(compteur) > 0) {
+    return;
+  }
+
+  // put the value BLACK at position pos of the game color array
+  g->colors[pos] = BLACK;
+  genGames(g, version, pos + 1, compteur);
 }
 
-bool game_solve(game g){
-  int comp=0;
+bool game_solve(game g) {
+  int comp = 0;
   genGames(g, true, 0, &comp);
-  if(comp==0){
+  if (comp == 0) {
     return false;
   }
   return true;
 }
 
-uint game_nb_solutions(cgame g){
-  int comp=0;
+uint game_nb_solutions(cgame g) {
+  int comp = 0;
   game gameCopy = game_copy(g);
   genGames(gameCopy, false, 0, &comp);
   game_delete(gameCopy);

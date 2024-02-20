@@ -35,23 +35,21 @@ void print_error(game g) {
 }
 
 int main(int argc, char *argv[]) {
+  printf("Test nb solution\n");
+  game g1 = game_new_empty_ext(4, 4, false, FULL);
+  game_set_constraint(g1, 0, 0, 0);
+  game_set_constraint(g1, 1, 1, 2);
+  game_set_constraint(g1, 2, 2, 2);
+  printf("\n%d\n", game_nb_solutions(g1));
 
-
-  game g1= game_new_empty_ext(3,3,false,FULL);
-  game_set_constraint(g1,0,0,0);
-  game_set_constraint(g1,1,1,2);
-  game_set_constraint(g1,2,2,2);
-
-  printf("%d\n\n\n\n", game_nb_solutions(g1));
-
-  //printf("%d",game_solve(g1));
-  game_print(g1);
+  printf("Test solve\n");
+  game g2 = game_default();
+  printf("%d", game_solve(g2));
+  game_print(g2);
+  printf("\n");
 
   game_delete(g1);
-
-
-
-
+  game_delete(g2);
 
   game g;
   if (argc == 2) {
