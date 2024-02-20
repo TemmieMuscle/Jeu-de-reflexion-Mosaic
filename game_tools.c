@@ -129,6 +129,15 @@ void game_save(cgame g, char *filename) {
   fclose(resultat);
 }
 
-bool game_solve(game g);
+bool game_solve(game g){
+  int comp=genGames(game g, true);
+  if(comp==0){
+    return false;
+  }
+  return true;
+}
 
-uint game_nb_solutions(cgame g);
+uint game_nb_solutions(cgame g){
+  int count=genGames(g, false);
+  return count;
+}
