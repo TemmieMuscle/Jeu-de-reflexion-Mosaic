@@ -149,7 +149,15 @@ void genGames(game g, bool version, int pos=0)
   genGames(g,version,pos+1);
 }
 
-bool game_solve(game g);
+bool game_solve(game g){
+  int comp=genGames(game g, true);
+  if(comp==0){
+    return false;
+  }
+  return true;
+}
 
-
-uint game_nb_solutions(cgame g);
+uint game_nb_solutions(cgame g){
+  int count=genGames(g, false);
+  return count;
+}
