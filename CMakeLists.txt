@@ -19,13 +19,18 @@ file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/test_save_8.txt DESTINATION ${CMAKE_CURREN
 
 set(CMAKE_C_FLAGS "-std=c99 -g -Wall -DNDEBUG --coverage")
 
-add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c)  
+add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c)
+add_library(game2 game.c game_aux.c game_ext.c queue.c game_tools.c)  
 
 add_library(queue queue.c)
 
 add_executable(game_text game_text.c)
 
 target_link_libraries(game_text game)
+
+add_executable(game_solve game_solve.c)
+
+target_link_libraries(game_solve game2)
 
 add_executable(game_test_eraze game_test_eraze.c)
 target_compile_definitions(game_test_eraze PRIVATE -DNDEBUG)
