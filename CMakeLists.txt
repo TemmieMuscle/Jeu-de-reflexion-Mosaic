@@ -29,7 +29,6 @@ add_executable(game_text game_text.c)
 target_link_libraries(game_text game)
 
 add_executable(game_solve game_solve.c)
-
 target_link_libraries(game_solve game2)
 
 add_executable(game_test_eraze game_test_eraze.c)
