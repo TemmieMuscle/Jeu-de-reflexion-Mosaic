@@ -17,7 +17,9 @@ file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/test_save_7.txt DESTINATION ${CMAKE_CURREN
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/test_save_8.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 
 
-set(CMAKE_C_FLAGS "-std=c99 -g -Wall -DNDEBUG --coverage")
+set(CMAKE_C_FLAGS "-Wall -std=c99")            # options de compilation génériques
+set(CMAKE_C_FLAGS_DEBUG "-g -O0 --coverage")   # options de compilation en mode Debug
+set(CMAKE_C_FLAGS_RELEASE "-O3")               # options de compilation en mode Release
 
 add_library(game game.c game_aux.c game_ext.c queue.c game_tools.c)
 add_library(game2 game.c game_aux.c game_ext.c queue.c game_tools.c)  

@@ -33,7 +33,7 @@ int main(int argc, char* argv[]) {
     } else {
       printf("%d", game_nb_solutions(g));
       printf("\n");
-    }
+    } 
     return EXIT_FAILURE;
   }
 }
