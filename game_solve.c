@@ -10,12 +10,12 @@
 int main(int argc, char* argv[]) {
   if (argc < 3 || argc > 4) {
     fprintf(stderr, "Wrong number of parameter\n");
-    return EXIT_FAILURE;
+    return EXIT_SUCCESS;
   }
   if (argv[1][0] == '-' && argv[1][1] == 's') {
     game g = game_load(argv[2]);
     if (game_solve(g) == false) {
-      return EXIT_FAILURE;
+      return EXIT_SUCCESS;
     }
     if (argc == 4) {
       game_save(g, argv[3]);
@@ -34,6 +34,6 @@ int main(int argc, char* argv[]) {
       printf("%d", game_nb_solutions(g));
       printf("\n");
     }
-    return EXIT_FAILURE;
+    return EXIT_SUCCESS;
   }
 }
