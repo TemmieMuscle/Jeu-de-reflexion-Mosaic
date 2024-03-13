@@ -63,7 +63,7 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HER
   
   //Calcul paddings
   int hPadding=h*0.3;
-  int wPadding=hPadding/4;
+  int wPadding=hPadding/2;
 
   //Render the Background
   SDL_RenderCopy(ren, env->background, NULL, NULL);
@@ -74,13 +74,15 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HER
   rect.x=wPadding;
   rect.y=hPadding;
   rect.w=(w-2*wPadding)/wGame;
-  rect.h=(w-2*wPadding)/hGame;
+  rect.h=(h-hPadding)/hGame;
   if(rect.w<rect.h){
     rect.h=rect.w;
     wPadding=(w-(hGame*rect.w))/2;
     rect.x=wPadding;
   }
-  else{rect.w=rect.h;};
+  else{
+    rect.w=rect.h;
+  }
 
   //Browse the game and render each of his case depending of his color
   for(int x=0;x<wGame;x++){
