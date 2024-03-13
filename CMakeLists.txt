@@ -1,10 +1,15 @@
-cmake_minimum_required(VERSION 2.6)
+cmake_minimum_required(VERSION 3.0)
 project(game_text C)
 set(CMAKE_BUILD_TYPE=Debug)
 include(CTest)
 enable_testing()
 
 link_directories(${CMAKE_SOURCE_DIR})
+
+## find SDL2
+find_package(SDL2 REQUIRED)
+find_package(SDL2_image REQUIRED)
+find_package(SDL2_ttf REQUIRED)
 
 # file copy for game_load test
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/test_save_1.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
@@ -47,6 +52,13 @@ target_compile_definitions(game_test_ext PRIVATE -DNDEBUG)
 
 add_executable(game_test_tools game_test_tools.c)
 target_compile_definitions(game_test_tools PRIVATE -DNDEBUG)
+
+
+#SDL2 exe
+include_directories(${SDL2_LIBRARIES})
+add_executable(model main.c model.c)
+target_link_libraries(model ${SDL2_LIBRARIES} SDL2_image SDL2_ttf m)
+
 
 ######## TEST ############ 
 

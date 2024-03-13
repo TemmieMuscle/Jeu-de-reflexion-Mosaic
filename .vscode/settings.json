@@ -5,7 +5,8 @@
         "game_ext.h": "c",
         "game.h": "c",
         "game_tools.h": "c",
-        "game_aux.h": "c"
+        "game_aux.h": "c",
+        "stdlib.h": "c"
     },
     "C_Cpp.errorSquiggles": "disabled"
 }

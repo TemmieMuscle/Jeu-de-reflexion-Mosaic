@@ -1,17 +1,22 @@
 // SDL2 Demo by aurelien.esnard@u-bordeaux.fr
 
 #include "model.h"
-#include <SDL.h>
-#include <SDL_image.h>  // required to load transparent texture from PNG
-#include <SDL_ttf.h>    // required to use TTF fonts
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>  // required to load transparent texture from PNG
+#include <SDL2/SDL_ttf.h>  // required to use TTF fonts
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+
+
+#define BACKGROUND "res/background.png"
+
 
 /* **************************************************************** */
 
 struct Env_t {
   /* PUT YOUR VARIABLES HERE */
+  SDL_Texture* background;
 };
 
 /* **************************************************************** */
@@ -21,12 +26,16 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
 
   /* PUT YOUR CODE HERE TO INIT TEXTURES, ... */
 
+  env->background = IMG_LoadTexture(ren, BACKGROUND);
+  if (!env->background) ERROR("IMG_LoadTexture: %s\n", BACKGROUND);
+
   return env;
 }
 
 /* **************************************************************** */
 
 void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HERE TO RENDER TEXTURES, ... */
+  SDL_RenderCopy(ren, env->background, NULL, NULL);
 }
 
 /* **************************************************************** */
@@ -45,7 +54,7 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
 
 void clean(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   /* PUT YOUR CODE HERE TO CLEAN MEMORY */
-
+  SDL_DestroyTexture(env->background);
   free(env);
 }
 
