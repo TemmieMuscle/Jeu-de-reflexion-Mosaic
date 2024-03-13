@@ -56,8 +56,8 @@ target_compile_definitions(game_test_tools PRIVATE -DNDEBUG)
 
 #SDL2 exe
 include_directories(${SDL2_LIBRARIES})
-add_executable(model main.c model.c)
-target_link_libraries(model ${SDL2_LIBRARIES} SDL2_image SDL2_ttf m)
+add_executable(game_sdl main.c model.c)
+target_link_libraries(game_sdl game ${SDL2_LIBRARIES} SDL2_image SDL2_ttf m)
 
 
 ######## TEST ############ 
