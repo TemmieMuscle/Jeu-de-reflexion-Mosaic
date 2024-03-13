@@ -17,7 +17,6 @@
 #define CASEWHITE "../res/white.png"
 #define CASEBLACK "../res/black.png"
 
-
 /* **************************************************************** */
 
 struct Env_t {
@@ -45,7 +44,7 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   env->black = IMG_LoadTexture(ren, CASEBLACK);
   if (!env->black) ERROR("IMG_LoadTexture: %s\n", CASEBLACK);
 
-  env->gameInstance=game_default();
+  env->gameInstance=game_new_empty_ext(10,5,false,FULL);
 
   return env;
 }
@@ -53,23 +52,39 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
 /* **************************************************************** */
 
 void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HERE TO RENDER TEXTURES, ... */
-  SDL_Rect rect;
-  rect.x=0;
-  rect.y=0;
-  rect.h=30;
-  rect.w=30;
-  
+  //Get windows size
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
-  SDL_RenderCopy(ren, env->background, NULL, NULL);
-
+  //Get the game size
   int wGame=game_nb_cols(env->gameInstance);
-  int hGame=game_nb_rows(env->gameInstance);
+  int hGame=game_nb_rows(env->gameInstance);  
+  
+  //Calcul paddings
+  int hPadding=h*0.3;
+  int wPadding=hPadding/4;
 
+  //Render the Background
+  SDL_RenderCopy(ren, env->background, NULL, NULL);
+  
+  //Create a rectangle that will contains each case of the game
+  //Initial width/height and initial position will depend of the game and windows size
+  SDL_Rect rect;
+  rect.x=wPadding;
+  rect.y=hPadding;
+  rect.w=(w-2*wPadding)/wGame;
+  rect.h=(w-2*wPadding)/hGame;
+  if(rect.w<rect.h){
+    rect.h=rect.w;
+    wPadding=(w-(hGame*rect.w))/2;
+    rect.x=wPadding;
+  }
+  else{rect.w=rect.h;};
+
+  //Browse the game and render each of his case depending of his color
   for(int x=0;x<wGame;x++){
     for(int y=0;y<hGame;y++){
-      switch (game_get_color(env->gameInstance,x,y)){
+      switch (game_get_color(env->gameInstance,y,x)){
         case WHITE:
           SDL_RenderCopy(ren, env->white, NULL, &rect);
         case BLACK:
@@ -77,12 +92,11 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HER
         case EMPTY:
           SDL_RenderCopy(ren, env->white, NULL, &rect);
       }
-      rect.x+=30;
+      rect.x+=rect.h;
     }
-    rect.x=0;
-    rect.y+=30;
+    rect.x=wPadding;
+    rect.y+=rect.w;
   }
-
 }
 
 /* **************************************************************** */
@@ -102,6 +116,8 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
 void clean(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   /* PUT YOUR CODE HERE TO CLEAN MEMORY */
   SDL_DestroyTexture(env->background);
+  SDL_DestroyTexture(env->white);
+  SDL_DestroyTexture(env->black);
   game_delete(env->gameInstance);
   free(env);
 }
