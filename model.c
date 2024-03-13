@@ -44,7 +44,8 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   env->black = IMG_LoadTexture(ren, CASEBLACK);
   if (!env->black) ERROR("IMG_LoadTexture: %s\n", CASEBLACK);
 
-  env->gameInstance=game_new_empty_ext(10,5,false,FULL);
+  env->gameInstance=game_new_empty_ext(7,4,false,FULL);
+  game_play_move(env->gameInstance,0,0,BLACK);
 
   return env;
 }
@@ -87,10 +88,13 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HER
       switch (game_get_color(env->gameInstance,y,x)){
         case WHITE:
           SDL_RenderCopy(ren, env->white, NULL, &rect);
+          break;
         case BLACK:
           SDL_RenderCopy(ren, env->black, NULL, &rect);
+          break;
         case EMPTY:
           SDL_RenderCopy(ren, env->white, NULL, &rect);
+          break;
       }
       rect.x+=rect.h;
     }
