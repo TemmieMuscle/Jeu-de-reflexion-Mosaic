@@ -13,6 +13,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define FONT "../res/arial.ttf"
+#define FONTSIZE 36
 #define BACKGROUND "../res/background.png"
 #define CASEWHITE "../res/white.png"
 #define CASEBLACK "../res/black.png"
@@ -46,7 +48,7 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   if (!env->black) ERROR("IMG_LoadTexture: %s\n", CASEBLACK);
 
   //Link manually created the env (temp)
-  env->gameInstance=game_new_empty_ext(3,3,false,FULL);
+  env->gameInstance=game_default();
   game_play_move(env->gameInstance,2,2,BLACK);
 
   //Get the game size
@@ -111,6 +113,12 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HER
   //Render the Background
   SDL_RenderCopy(ren, env->background, NULL, NULL);
   
+  /* init text texture using Arial font */
+  SDL_Color color = {0, 0, 255, 255}; /* blue color in RGBA */
+  TTF_Font* font = TTF_OpenFont(FONT, FONTSIZE);
+  if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
+  TTF_SetFontStyle(font, TTF_STYLE_BOLD);  
+
   //Browse the game and render each of his square in his Rect, depending of his color/number
   for(int x=0;x<wGame;x++){
     for(int y=0;y<hGame;y++){
@@ -126,8 +134,17 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HER
           SDL_RenderCopy(ren, env->white, NULL, &(env->rectArray[i]));
           break;
       }
+      int constraint=game_get_constraint(env->gameInstance,x,y);
+      if(constraint>0){
+        char str[3];
+        sprintf(str, "%d", constraint);
+        SDL_Surface* surf = TTF_RenderText_Blended(font, str, color);  // blended rendering for ultra nice text
+        SDL_RenderCopy(ren, SDL_CreateTextureFromSurface(ren, surf), NULL, &(env->rectArray[i]));
+        SDL_FreeSurface(surf);
+      }
     }
   }
+  TTF_CloseFont(font);
 }
 
 /* **************************************************************** */
