@@ -153,8 +153,11 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
   if (e->type == SDL_QUIT) {
     return true;
   }
-
-  /* PUT YOUR CODE HERE TO PROCESS EVENTS */
+  else if (e->type == SDL_MOUSEBUTTONDOWN) {
+    SDL_Point mouse;
+    SDL_GetMouseState(&mouse.x, &mouse.y);
+    printf("test click %d\n", SDL_PointInRect(&mouse, &(env->rectArray[0])));
+  }
 
   return false;
 }
