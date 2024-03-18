@@ -21,10 +21,11 @@
 
 struct Env_t {
   /* PUT YOUR VARIABLES HERE */
-  SDL_Texture* background;
-  SDL_Texture* white;
-  SDL_Texture* black;
-  game gameInstance;
+  SDL_Texture* background;  //Texture of the background
+  SDL_Texture* white;   //Texture of whitesquareof the game
+  SDL_Texture* black;   //Texture of black square of the game
+  game gameInstance;    //Game use in the app
+  SDL_Rect* rectArray;    //Array of Rect, where each rect represent onesquareof the game
 
 };
 
@@ -44,8 +45,58 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   env->black = IMG_LoadTexture(ren, CASEBLACK);
   if (!env->black) ERROR("IMG_LoadTexture: %s\n", CASEBLACK);
 
-  env->gameInstance=game_new_empty_ext(7,4,false,FULL);
-  game_play_move(env->gameInstance,0,0,BLACK);
+  //Link manually created the env (temp)
+  env->gameInstance=game_new_empty_ext(3,3,false,FULL);
+  game_play_move(env->gameInstance,2,2,BLACK);
+
+  //Get the game size
+  int wGame=game_nb_cols(env->gameInstance);
+  int hGame=game_nb_rows(env->gameInstance);
+
+  //Allocate Rect array
+  env->rectArray=malloc(wGame*hGame*sizeof(SDL_Rect));
+  if(env->rectArray==NULL){
+    free(env);
+    fprintf(stderr,"SDL_Rect array malloc error\n");
+    exit(EXIT_FAILURE);
+  }
+
+  //Get the windows siez
+  int w, h;
+  SDL_GetWindowSize(win, &w, &h);
+  
+  //Calcul paddings
+  int hPadding=h*0.3;
+  int wPadding=hPadding/2;
+  
+  //Calcul Rect size and initial position depending of the game/windows size
+  int x=wPadding;
+  int y=hPadding;
+  int wRect=(w-2*wPadding)/wGame;
+  int hRect=(h-hPadding)/hGame;
+  if(wRect<hRect){
+    hRect=wRect;
+    wPadding=(w-(hGame*wRect))/2;
+    x=wPadding;
+  }
+  else{
+    wRect=hRect;
+  }
+
+  //Initialze each Rect, giving him his position and size
+  for(int i=0;i<wGame*hGame;i++){
+    env->rectArray[i].h=hRect;
+    env->rectArray[i].w=wRect;
+    env->rectArray[i].x=x;
+    env->rectArray[i].y=y;
+    if((i+1)%wGame==0){
+      x=wPadding;
+      y+=wRect;
+    }
+    else{
+      x+=hRect;
+    }
+  }
 
   return env;
 }
@@ -53,55 +104,29 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
 /* **************************************************************** */
 
 void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HERE TO RENDER TEXTURES, ... */
-  //Get windows size
-  int w, h;
-  SDL_GetWindowSize(win, &w, &h);
-
   //Get the game size
   int wGame=game_nb_cols(env->gameInstance);
-  int hGame=game_nb_rows(env->gameInstance);  
-  
-  //Calcul paddings
-  int hPadding=h*0.3;
-  int wPadding=hPadding/2;
+  int hGame=game_nb_rows(env->gameInstance);
 
   //Render the Background
   SDL_RenderCopy(ren, env->background, NULL, NULL);
   
-  //Create a rectangle that will contains each case of the game
-  //Initial width/height and initial position will depend of the game and windows size
-  SDL_Rect rect;
-  rect.x=wPadding;
-  rect.y=hPadding;
-  rect.w=(w-2*wPadding)/wGame;
-  rect.h=(h-hPadding)/hGame;
-  if(rect.w<rect.h){
-    rect.h=rect.w;
-    wPadding=(w-(hGame*rect.w))/2;
-    rect.x=wPadding;
-  }
-  else{
-    rect.w=rect.h;
-  }
-
-  //Browse the game and render each of his case depending of his color
+  //Browse the game and render each of his square in his Rect, depending of his color/number
   for(int x=0;x<wGame;x++){
     for(int y=0;y<hGame;y++){
+      int i=x*wGame+y;
       switch (game_get_color(env->gameInstance,y,x)){
         case WHITE:
-          SDL_RenderCopy(ren, env->white, NULL, &rect);
+          SDL_RenderCopy(ren, env->white, NULL, &(env->rectArray[i]));
           break;
         case BLACK:
-          SDL_RenderCopy(ren, env->black, NULL, &rect);
+          SDL_RenderCopy(ren, env->black, NULL, &(env->rectArray[i]));
           break;
         case EMPTY:
-          SDL_RenderCopy(ren, env->white, NULL, &rect);
+          SDL_RenderCopy(ren, env->white, NULL, &(env->rectArray[i]));
           break;
       }
-      rect.x+=rect.h;
     }
-    rect.x=wPadding;
-    rect.y+=rect.w;
   }
 }
 
@@ -125,6 +150,7 @@ void clean(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   SDL_DestroyTexture(env->white);
   SDL_DestroyTexture(env->black);
   game_delete(env->gameInstance);
+  free(env->rectArray);
   free(env);
 }
 
