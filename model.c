@@ -5,6 +5,7 @@
 #include "game_struct.h"
 #include "game_ext.h"
 #include "game_aux.h"
+#include "game_tools.h"
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>  // required to load transparent texture from PNG
@@ -53,7 +54,19 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   if (!env->white) ERROR("IMG_LoadTexture: %s\n", CASEEMPTY);
 
   //Link manually created the env (temp)
-  env->gameInstance=game_default();
+  game g;
+  if (argc == 2) {
+    g = game_load(argv[1]);
+    if (g == NULL) {
+      fprintf(stderr, "Erreur en chargeant %s\n", argv[1]);
+      exit(EXIT_FAILURE);
+    }
+  } 
+  else {
+    g = game_default();
+  }
+
+  env->gameInstance=g;
   game_play_move(env->gameInstance,2,2,BLACK);
 
   //Get the game size
@@ -172,30 +185,37 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HER
 
 /* **************************************************************** */
 
-
 bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
   
   //Get the game size
   int wGame=game_nb_cols(env->gameInstance);
   int hGame=game_nb_rows(env->gameInstance);
 
-  if (e->type == SDL_QUIT) {
-    return true;
-  }
-  else if (e->type == SDL_MOUSEBUTTONDOWN) {
-    SDL_Point mouse;
-    SDL_GetMouseState(&mouse.x, &mouse.y);
+  switch(e->type){
+    case(SDL_QUIT):
+      return true;
+      break;
 
-    for(int x=0;x<wGame;x++){
-      for(int y=0;y<hGame;y++){
-        int i=x*wGame+y;
-        if(SDL_PointInRect(&mouse, &(env->rectArray[i]))==true){
-          game_play_move(env->gameInstance,y,x,BLACK);
+    case(SDL_MOUSEBUTTONDOWN):
+      SDL_Point mouse;
+      SDL_GetMouseState(&mouse.x, &mouse.y);
+      for(int x=0;x<wGame;x++){
+        for(int y=0;y<hGame;y++){
+          int i=x*wGame+y;
+          if(SDL_PointInRect(&mouse, &(env->rectArray[i]))==true){
+            switch (e->button.button) {
+            case SDL_BUTTON_LEFT:
+              game_play_move(env->gameInstance,y,x,BLACK);
+              break;
+            
+            case SDL_BUTTON_RIGHT:
+              game_play_move(env->gameInstance,y,x,WHITE);
+              break;
+            }
+          }
         }
-      }
+      }  
     }
-  }
-
   return false;
 }
 
