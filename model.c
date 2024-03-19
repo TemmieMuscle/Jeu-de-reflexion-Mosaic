@@ -54,7 +54,7 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
     g = game_load(argv[1]);
     if (g == NULL) {
       fprintf(stderr, "Erreur en chargeant %s\n", argv[1]);
-      return EXIT_FAILURE;
+      exit(EXIT_FAILURE);
     }
   } 
   else {
