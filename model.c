@@ -5,6 +5,7 @@
 #include "game_struct.h"
 #include "game_ext.h"
 #include "game_aux.h"
+#include "game_tools.h"
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>  // required to load transparent texture from PNG
@@ -48,7 +49,19 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   if (!env->black) ERROR("IMG_LoadTexture: %s\n", CASEBLACK);
 
   //Link manually created the env (temp)
-  env->gameInstance=game_default();
+  game g;
+  if (argc == 2) {
+    g = game_load(argv[1]);
+    if (g == NULL) {
+      fprintf(stderr, "Erreur en chargeant %s\n", argv[1]);
+      return EXIT_FAILURE;
+    }
+  } 
+  else {
+    g = game_default();
+  }
+
+  env->gameInstance=g;
   game_play_move(env->gameInstance,2,2,BLACK);
 
   //Get the game size
