@@ -162,14 +162,14 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
     SDL_Point mouse;
     SDL_GetMouseState(&mouse.x, &mouse.y);
 
-    for(int i=0;i<hGame;i++){
-      for(int j=0;j<hGame;j++){
+    for(int x=0;x<wGame;x++){
+      for(int y=0;y<hGame;y++){
+        int i=x*wGame+y;
         if(SDL_PointInRect(&mouse, &(env->rectArray[i]))==true){
-          game_play_move(env->gameInstance,i,j,BLACK);
+          game_play_move(env->gameInstance,y,x,BLACK);
         }
       }
     }
-    printf("test click %d\n", SDL_PointInRect(&mouse, &(env->rectArray[0])));
   }
 
   return false;
