@@ -156,27 +156,19 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HER
       }
       int constraint=game_get_constraint(env->gameInstance,x,y);
       if(constraint>=0){
-        if(game_get_status(env->gameInstance, x, y)==SATISFIED){
-          char str[3];
+          char str[20];
           sprintf(str, "%d", constraint);
-          SDL_Surface* surf = TTF_RenderText_Blended(font, str, g_color);  // blended rendering for ultra nice text
-          SDL_RenderCopy(ren, SDL_CreateTextureFromSurface(ren, surf), NULL, &(env->rectArray[i]));
-          SDL_FreeSurface(surf);
+          SDL_Surface* surf;
+        if(game_get_status(env->gameInstance, y, x)==SATISFIED){
+          surf = TTF_RenderText_Blended(font, str, g_color);  // blended rendering for ultra nice text
         }
-        else if(game_get_status(env->gameInstance, x, y)==UNSATISFIED){
-          char str[3];
-          sprintf(str, "%d", constraint);
-          SDL_Surface* surf = TTF_RenderText_Blended(font, str, w_color);  // blended rendering for ultra nice text
-          SDL_RenderCopy(ren, SDL_CreateTextureFromSurface(ren, surf), NULL, &(env->rectArray[i]));
-          SDL_FreeSurface(surf);
+        else if(game_get_status(env->gameInstance, y, x)==UNSATISFIED){
+          surf = TTF_RenderText_Blended(font, str, w_color);  // blended rendering for ultra nice text
         }else{
-          char str[3];
-          sprintf(str, "%d", constraint);
-          SDL_Surface* surf = TTF_RenderText_Blended(font, str, r_color);  // blended rendering for ultra nice text
+          surf = TTF_RenderText_Blended(font, str, r_color);  // blended rendering for ultra nice text
+        }
           SDL_RenderCopy(ren, SDL_CreateTextureFromSurface(ren, surf), NULL, &(env->rectArray[i]));
           SDL_FreeSurface(surf);
-        }
-
       }
     }
   }
