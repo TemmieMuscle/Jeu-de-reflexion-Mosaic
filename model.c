@@ -150,12 +150,25 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HER
 /* **************************************************************** */
 
 bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
+  
+  //Get the game size
+  int wGame=game_nb_cols(env->gameInstance);
+  int hGame=game_nb_rows(env->gameInstance);
+
   if (e->type == SDL_QUIT) {
     return true;
   }
   else if (e->type == SDL_MOUSEBUTTONDOWN) {
     SDL_Point mouse;
     SDL_GetMouseState(&mouse.x, &mouse.y);
+
+    for(int i=0;i<hGame;i++){
+      for(int j=0;j<hGame;j++){
+        if(SDL_PointInRect(&mouse, &(env->rectArray[i]))==true){
+          game_play_move(env->gameInstance,i,j,BLACK);
+        }
+      }
+    }
     printf("test click %d\n", SDL_PointInRect(&mouse, &(env->rectArray[0])));
   }
 
