@@ -155,23 +155,31 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
   int wGame=game_nb_cols(env->gameInstance);
   int hGame=game_nb_rows(env->gameInstance);
 
-  if (e->type == SDL_QUIT) {
-    return true;
-  }
-  else if (e->type == SDL_MOUSEBUTTONDOWN) {
-    SDL_Point mouse;
-    SDL_GetMouseState(&mouse.x, &mouse.y);
+  switch(e->type){
+    case(SDL_QUIT):
+      return true;
+      break;
 
-    for(int x=0;x<wGame;x++){
-      for(int y=0;y<hGame;y++){
-        int i=x*wGame+y;
-        if(SDL_PointInRect(&mouse, &(env->rectArray[i]))==true){
-          game_play_move(env->gameInstance,y,x,BLACK);
+    case(SDL_MOUSEBUTTONDOWN):
+      SDL_Point mouse;
+      SDL_GetMouseState(&mouse.x, &mouse.y);
+      for(int x=0;x<wGame;x++){
+        for(int y=0;y<hGame;y++){
+          int i=x*wGame+y;
+          if(SDL_PointInRect(&mouse, &(env->rectArray[i]))==true){
+            switch (e->button.button) {
+            case SDL_BUTTON_LEFT:
+              game_play_move(env->gameInstance,y,x,BLACK);
+              break;
+            
+            case SDL_BUTTON_RIGHT:
+              game_play_move(env->gameInstance,y,x,WHITE);
+              break;
+            }
+          }
         }
-      }
+      }  
     }
-  }
-
   return false;
 }
 
