@@ -21,7 +21,7 @@
 #define CASEBLACK "../res/black.png"
 #define CASEEMPTY "../res/empty.jpeg"
 
-#define nbButton 5
+#define NB_BUTTON 5
 
 /* **************************************************************** */
 
@@ -132,12 +132,22 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   }
 
   //Allocate Button array
-  env->buttonArray=malloc(nbButton*sizeof(SDL_Rect));
+  env->buttonArray=malloc(NB_BUTTON*sizeof(SDL_Rect));
   if(env->buttonArray==NULL){
     freeEnv(env,"SDL_Rect button array malloc error\n");
   }
   
   //Initialze each button Rect, giving him his position and size
+  wPadding=w/(1+(NB_BUTTON*2));
+  x=wPadding;
+  y=h*0.1;
+  for(int i=0;i<NB_BUTTON;i++){
+    env->buttonArray[i].h=wPadding;
+    env->buttonArray[i].w=wPadding;
+    env->buttonArray[i].x=x;
+    env->buttonArray[i].y=y;
+    x+=wPadding*2;
+  }
 
   return env;
 }
@@ -194,6 +204,11 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) { /* PUT YOUR CODE HER
     }
   }
   TTF_CloseFont(font);
+
+  //Render button rect array
+  for(int i=0;i<NB_BUTTON;i++){
+      SDL_RenderCopy(ren, env->white, NULL, &(env->buttonArray[i]));
+  }
 }
 
 /* **************************************************************** */
