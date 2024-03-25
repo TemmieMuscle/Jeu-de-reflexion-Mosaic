@@ -21,6 +21,8 @@
 #define CASEBLACK "../res/black.png"
 #define CASEEMPTY "../res/empty.jpeg"
 
+#define nbButton 5
+
 /* **************************************************************** */
 
 struct Env_t {
@@ -31,8 +33,19 @@ struct Env_t {
   SDL_Texture* empty;   //Texture of black square of the game
   game gameInstance;    //Game use in the app
   SDL_Rect* rectArray;    //Array of Rect, where each rect represent onesquareof the game
-
+  SDL_Rect* buttonArray; // Undo/Redo/Restart/Save/Solve
+  char* filePath; //Path to the file of loaded game or NULL if default
 };
+
+void freeEnv(Env *env, char* message){
+  fprintf(stderr,"%s",message);
+  game_delete(env->gameInstance);
+  free(env->rectArray);
+  free(env->filePath);
+  free(env->buttonArray);
+  free(env);
+  exit(EXIT_FAILURE);
+}
 
 /* **************************************************************** */
 
@@ -53,17 +66,19 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   env->empty = IMG_LoadTexture(ren, CASEEMPTY);
   if (!env->white) ERROR("IMG_LoadTexture: %s\n", CASEEMPTY);
 
-  //Link manually created the env (temp)
+  //Link loaded or default game to env, with game file path or NULL if default game used
   game g;
   if (argc == 2) {
     g = game_load(argv[1]);
     if (g == NULL) {
-      fprintf(stderr, "Erreur en chargeant %s\n", argv[1]);
-      exit(EXIT_FAILURE);
+      freeEnv(env,"Erreur en chargeant le fichier game");
     }
+    env->filePath=malloc(strlen(argv[1])*sizeof(char));
+    strcpy(env->filePath,argv[1]);
   } 
   else {
     g = game_default();
+    env->filePath=NULL;
   }
 
   env->gameInstance=g;
@@ -76,9 +91,7 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   //Allocate Rect array
   env->rectArray=malloc(wGame*hGame*sizeof(SDL_Rect));
   if(env->rectArray==NULL){
-    free(env);
-    fprintf(stderr,"SDL_Rect array malloc error\n");
-    exit(EXIT_FAILURE);
+    freeEnv(env,"SDL_Rect game array array malloc error\n");
   }
 
   //Get the windows siez
@@ -103,7 +116,7 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
     wRect=hRect;
   }
 
-  //Initialze each Rect, giving him his position and size
+  //Initialze each game Rect, giving him his position and size
   for(int i=0;i<wGame*hGame;i++){
     env->rectArray[i].h=hRect;
     env->rectArray[i].w=wRect;
@@ -117,6 +130,14 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
       x+=hRect;
     }
   }
+
+  //Allocate Button array
+  env->buttonArray=malloc(nbButton*sizeof(SDL_Rect));
+  if(env->buttonArray==NULL){
+    freeEnv(env,"SDL_Rect button array malloc error\n");
+  }
+  
+  //Initialze each button Rect, giving him his position and size
 
   return env;
 }
@@ -220,6 +241,7 @@ void clean(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   SDL_DestroyTexture(env->black);
   game_delete(env->gameInstance);
   free(env->rectArray);
+  free(env->buttonArray);
   free(env);
 }
 
