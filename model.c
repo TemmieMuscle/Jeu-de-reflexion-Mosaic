@@ -172,7 +172,7 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   for (int x = 0; x < wGame; x++) {
     for (int y = 0; y < hGame; y++) {
       int i = x * wGame + y;
-      switch (game_get_color(env->gameInstance, y, x)) {
+      switch (game_get_color(env->gameInstance, x, y)) {
         case WHITE:
           SDL_RenderCopy(ren, env->white, NULL, &(env->rectArray[i]));
           break;
@@ -189,10 +189,10 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
         char str[20];
         sprintf(str, "%d", constraint);
         SDL_Surface *surf;
-        if (game_get_status(env->gameInstance, y, x) == SATISFIED) {
+        if (game_get_status(env->gameInstance, x, y) == SATISFIED) {
           surf = TTF_RenderText_Blended(
               font, str, g_color);  // blended rendering for ultra nice text
-        } else if (game_get_status(env->gameInstance, y, x) == UNSATISFIED) {
+        } else if (game_get_status(env->gameInstance, x, y) == UNSATISFIED) {
           surf = TTF_RenderText_Blended(
               font, str, w_color);  // blended rendering for ultra nice text
         } else {
