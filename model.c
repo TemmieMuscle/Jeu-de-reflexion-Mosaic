@@ -17,7 +17,7 @@
 
 #define FONT "../res/arial.ttf"
 #define FONTSIZE 196
-#define BACKGROUND "../res/background.png"
+#define BACKGROUND "../res/fond.png"
 #define CASEWHITE "../res/white.png"
 #define CASEBLACK "../res/black.png"
 #define CASEEMPTY "../res/empty.jpeg"
@@ -239,11 +239,11 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
           if (SDL_PointInRect(&mouse, &(env->rectArray[i])) == true) {
             switch (e->button.button) {
               case SDL_BUTTON_LEFT:
-                game_play_move(env->gameInstance, y, x, BLACK);
+                game_play_move(env->gameInstance, x, y, BLACK);
                 break;
 
               case SDL_BUTTON_RIGHT:
-                game_play_move(env->gameInstance, y, x, WHITE);
+                game_play_move(env->gameInstance, x, y, WHITE);
                 break;
             }
           }
