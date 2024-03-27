@@ -7,6 +7,8 @@ enable_testing()
 link_directories(${CMAKE_SOURCE_DIR})
 
 ## find SDL2
+set(SDL2_IMAGE_LIBRARY "${PROJECT_SOURCE_DIR}/SDL2/lib/SDL2_image.lib") #chemin spécifiant l'endroit où se situe vos
+
 include_directories(${SDL2_INCLUDE_DIRS})
 find_package(SDL2 REQUIRED)
 find_package(SDL2_image REQUIRED)
