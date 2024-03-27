@@ -15,12 +15,12 @@
 #include "game_struct.h"
 #include "game_tools.h"
 
-#define FONT "../res/arial.ttf"
+#define FONT "../res/minecraft_font.ttf"
 #define FONTSIZE 196
 #define BACKGROUND "../res/fond.png"
-#define CASEWHITE "../res/white.png"
-#define CASEBLACK "../res/black.png"
-#define CASEEMPTY "../res/empty.jpeg"
+#define CASEWHITE "../res/white_block.png"
+#define CASEBLACK "../res/case_noire.png"
+#define CASEEMPTY "../res/case_vide.png"
 
 // Number of action buttons use in the program
 #define NB_BUTTON 5
