@@ -241,7 +241,7 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
 
     // Click on the program event
     case (SDL_MOUSEBUTTONDOWN):
-      SDL_Point mouse;
+      SDL_Point mouse = {0,0};
       SDL_GetMouseState(&mouse.x, &mouse.y);
 
       // Check if there is click on each square of rendered game rect, and play
