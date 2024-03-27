@@ -8,6 +8,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 #include "game.h"
 #include "game_aux.h"
@@ -24,6 +25,10 @@
 
 // Number of action buttons use in the program
 #define NB_BUTTON 5
+
+// Set size of random generate game (if save not used)
+#define MIN_SIZE_RANDOM 2
+#define MAX_SIZE_RANDOM 5
 
 /* **************************************************************** */
 
@@ -77,7 +82,9 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
     env->filePath = malloc(strlen(argv[1]) * sizeof(char));
     strcpy(env->filePath, argv[1]);
   } else {
-    g = game_default();
+    srand(time(NULL));
+    // Generate a random size with size between MIN_SIZE_RANDOM and MAX_SIZE_RANDOM
+    g = game_random(rand()%((MAX_SIZE_RANDOM+1)-MIN_SIZE_RANDOM)+MIN_SIZE_RANDOM,rand()%((MAX_SIZE_RANDOM+1)-MIN_SIZE_RANDOM)+MIN_SIZE_RANDOM,false,0,false,0.5,0.5);
     env->filePath = NULL;
   }
   env->gameInstance = g;
@@ -108,10 +115,16 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   int hRect = (h - hPadding) / hGame;
   if (wRect < hRect) {
     hRect = wRect;
-    wPadding = (w - (hGame * wRect)) / 2;
+    wPadding = (w - (hGame * wRect)) / 4;
     x = wPadding;
-  } else {
+  } else if(wGame!=hGame) {
+    wPadding=wPadding*2;
+    x=wPadding;
     wRect = hRect;
+  } else{
+    wPadding=wPadding;
+    x=wPadding;
+    wRect = hRect;  
   }
 
   // Initialze each game Rect, giving him his position and size
@@ -169,8 +182,8 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   TTF_SetFontStyle(font, TTF_STYLE_BOLD);
 
   // Browse the game and render each square, depending of his color/number
-  for (int x = 0; x < wGame; x++) {
-    for (int y = 0; y < hGame; y++) {
+  for (int x = 0; x < hGame; x++) {
+    for (int y = 0; y < wGame; y++) {
       int i = x * wGame + y;
       switch (game_get_color(env->gameInstance, x, y)) {
         case WHITE:
@@ -233,8 +246,8 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
 
       // Check if there is click on each square of rendered game rect, and play
       // a move
-      for (int x = 0; x < wGame; x++) {
-        for (int y = 0; y < hGame; y++) {
+      for (int x = 0; x < hGame; x++) {
+        for (int y = 0; y < wGame; y++) {
           int i = x * wGame + y;
           if (SDL_PointInRect(&mouse, &(env->rectArray[i])) == true) {
             switch (e->button.button) {
