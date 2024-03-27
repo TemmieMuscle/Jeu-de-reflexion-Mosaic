@@ -7,9 +7,10 @@ enable_testing()
 link_directories(${CMAKE_SOURCE_DIR})
 
 ## find SDL2
-include(sdl2.cmake)
-message(STATUS "SDL2 include dir: ${SDL2_ALL_INC}")
-message(STATUS "SDL2 all libraries: ${SDL2_ALL_LIBS}")
+include_directories(${SDL2_INCLUDE_DIRS})
+find_package(SDL2 REQUIRED)
+find_package(SDL2_image REQUIRED)
+find_package(SDL2_ttf REQUIRED)
 
 # file copy for game_load test
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/test_save_1.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
@@ -55,9 +56,9 @@ target_compile_definitions(game_test_tools PRIVATE -DNDEBUG)
 
 
 #SDL2 exe
-include_directories(${SDL2_ALL_INC})
+include_directories(${SDL2_LIBRARIES})
 add_executable(game_sdl main.c model.c)
-target_link_libraries(game_sdl game ${SDL2_ALL_LIBS} m)
+target_link_libraries(game_sdl game ${SDL2_LIBRARIES} SDL2_image SDL2_ttf m)
 
 
 ######## TEST ############ 
