@@ -21,11 +21,11 @@
 #define BACKGROUND "../res/fond2.png"
 #define CASEWHITE "../res/white_block.png"
 #define CASEBLACK "../res/case_noire.png"
-#define CASEEMPTY "../res/undo.png"
-#define BUTTON_SAVE "../res/save.png"
+#define CASEEMPTY "../res/rien.png"
+#define BUTTON_SAVE "../res/save3.png"
 #define BUTTON_REDO "../res/redo.png"
 #define BUTTON_UNDO "../res/undo.png"
-#define BUTTON_RESTART "../res/restart.png"
+#define BUTTON_RESTART "../res/restart2.png"
 #define BUTTON_SOLVE "../res/solve.png"
 
 // Number of action buttons use in the program
@@ -209,7 +209,7 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
 
   /* init text texture using Arial font */
   SDL_Color w_color = {255,255,255,255}; /* white color in RGBA */
-  SDL_Color g_color = {0, 255, 0, 255};     /* green color in RGBA */
+  SDL_Color g_color = {62, 244, 214, 255};     /* green color in RGBA */
   SDL_Color r_color = {255, 0, 0, 255};     /* red color in RGBA */
   TTF_Font *font = TTF_OpenFont(FONT, FONTSIZE);
   if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
