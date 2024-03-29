@@ -16,7 +16,7 @@
 #include "game_struct.h"
 #include "game_tools.h"
 
-#define FONT "../res/Minecraft_bas_gauche.ttf"
+#define FONT "../res/minecraft_final.ttf"
 #define FONTSIZE 196
 #define BACKGROUND "../res/fond2.png"
 #define CASEWHITE "../res/white_block.png"
