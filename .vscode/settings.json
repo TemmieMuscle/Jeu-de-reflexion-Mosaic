@@ -8,7 +8,8 @@
         "game_aux.h": "c",
         "stdlib.h": "c",
         "sdl_image.h": "c",
-        "assert.h": "c"
+        "assert.h": "c",
+        "string.h": "c"
     },
     "C_Cpp.errorSquiggles": "disabled"
 }

@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <string.h>
 
 #include "game.h"
 #include "game_aux.h"
@@ -35,6 +36,9 @@
 #define MIN_SIZE_RANDOM 2
 #define MAX_SIZE_RANDOM 5
 
+// Name of the save file name used if no save file given
+#define SAVE_FILE_DEFAULT "temp"
+
 /* **************************************************************** */
 
 struct Env_t {
@@ -54,7 +58,7 @@ struct Env_t {
   char *filePath;  // Path to the file of loaded game or NULL if default
 };
 
-// Free env parameter and print message
+// Free env parameter and print message (mainly use for allocation error)
 void freeEnv(Env *env, char *message) {
   if (message != NULL) {
     fprintf(stderr, "%s", message);
@@ -151,8 +155,8 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   env->button_solve = IMG_LoadTexture(ren, BUTTON_SOLVE);
   if (!env->button_solve) ERROR("IMG_LoadTexture: %s\n", BUTTON_SOLVE);
 
-  // Load given game save file (or default if none), and save the file path (or
-  // NULL if none)
+  // Load given game save file (or random if none), and save the file path (or
+  //  if none)
   game g;
   if (argc == 2) {
     g = game_load(argv[1]);
@@ -162,12 +166,17 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
     }
     env->filePath = malloc(strlen(argv[1]) * sizeof(char));
     strcpy(env->filePath, argv[1]);
-  } else {
+  } 
+  else {
     srand(time(NULL));
     // Generate a random size with size between MIN_SIZE_RANDOM and MAX_SIZE_RANDOM
+    // and save it on the nale SAVE_FILE_DEFAULT for restart usage
     g = game_random(rand()%((MAX_SIZE_RANDOM+1)-MIN_SIZE_RANDOM)+MIN_SIZE_RANDOM,rand()%((MAX_SIZE_RANDOM+1)-MIN_SIZE_RANDOM)+MIN_SIZE_RANDOM,false,0,false,0.5,0.5);
-    env->filePath = NULL;
+    game_save(g, SAVE_FILE_DEFAULT);
+    env->filePath = malloc(strlen(SAVE_FILE_DEFAULT) * sizeof(char));
+    strcpy(env->filePath, SAVE_FILE_DEFAULT);  
   }
+
   env->gameInstance = g;
 
   // Get the game size
@@ -180,8 +189,6 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
     freeEnv(env, "SDL_Rect game array array malloc error\n");
     exit(EXIT_FAILURE);
   }
-
-
 
   // Allocate Button array
   env->buttonArray = malloc(NB_BUTTON * sizeof(SDL_Rect));
@@ -291,6 +298,12 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
       return true;
       break;
 
+    // Bind escape key to quit the program
+    case (SDL_KEYDOWN):
+      case SDLK_ESCAPE:
+        return true;
+        break;
+
     // Click on the program event
     case (SDL_MOUSEBUTTONDOWN):
     {
@@ -329,19 +342,11 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
               break;
             case 2:
               // restart
-              if (env->filePath == NULL) {
-                env->gameInstance = game_default();
-              } else {
-                env->gameInstance = game_load(env->filePath);
-              }
+              env->gameInstance = game_load(env->filePath);
               break;
             case 3:
               // save
-              if (env->filePath == NULL) {
-                game_save(env->gameInstance, "temp");
-              } else {
-                game_save(env->gameInstance, env->filePath);
-              }
+              game_save(env->gameInstance, env->filePath);
               break;
             case 4:
               // solve
@@ -362,7 +367,13 @@ void clean(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   SDL_DestroyTexture(env->background);
   SDL_DestroyTexture(env->white);
   SDL_DestroyTexture(env->black);
-  freeEnv(env, NULL);
+  SDL_DestroyTexture(env->empty);
+  SDL_DestroyTexture(env->button_redo);
+  SDL_DestroyTexture(env->button_undo);
+  SDL_DestroyTexture(env->button_restart);
+  SDL_DestroyTexture(env->button_save);
+  SDL_DestroyTexture(env->button_solve);
+  freeEnv(env, "Fin du programme\n");
 }
 
 /* **************************************************************** */
