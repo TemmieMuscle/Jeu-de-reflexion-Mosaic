@@ -21,8 +21,12 @@
 #define BACKGROUND "../res/fond2.png"
 #define CASEWHITE "../res/white_block.png"
 #define CASEBLACK "../res/case_noire.png"
-#define CASEEMPTY "../res/case_vide2.png"
-#define BUTTON_SAVE "../res/bouton_save2.png"
+#define CASEEMPTY "../res/undo.png"
+#define BUTTON_SAVE "../res/save.png"
+#define BUTTON_REDO "../res/redo.png"
+#define BUTTON_UNDO "../res/undo.png"
+#define BUTTON_RESTART "../res/restart.png"
+#define BUTTON_SOLVE "../res/solve.png"
 
 // Number of action buttons use in the program
 #define NB_BUTTON 5
@@ -34,11 +38,16 @@
 /* **************************************************************** */
 
 struct Env_t {
-  SDL_Texture *background;  // Texture of the background
-  SDL_Texture *white;       // Texture of whitesquareof the game
-  SDL_Texture *black;       // Texture of black square of the game
-  SDL_Texture *empty;       // Texture of empty square of the game
-  SDL_Texture *button_save; // Texture of button save square of the game
+  SDL_Texture *background;      // Texture of the background
+  SDL_Texture *white;           // Texture of whitesquareof the game
+  SDL_Texture *black;           // Texture of black square of the game
+  SDL_Texture *empty;           // Texture of empty square of the game
+  SDL_Texture *button_save;     // Texture of button save square of the game
+  SDL_Texture *button_redo;     // Texture of button redo square of the game
+  SDL_Texture *button_undo;     // Texture of button undo square of the game
+  SDL_Texture *button_restart;  // Texture of button restart square of the game
+  SDL_Texture *button_solve;    // Texture of button solve square of the game
+
   game gameInstance;        // Game use in the app
   SDL_Rect *rectArray;      // Array of Rect, one Rect is one square of the game
   SDL_Rect *buttonArray;    // Undo/Redo/Restart/Save/Solve
@@ -59,114 +68,6 @@ void freeEnv(Env *env, char *message) {
 
 /* **************************************************************** */
 
-Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
-  Env *env = malloc(sizeof(struct Env_t));
-
-  // Init each textures
-  env->background = IMG_LoadTexture(ren, BACKGROUND);
-  if (!env->background) ERROR("IMG_LoadTexture: %s\n", BACKGROUND);
-  env->white = IMG_LoadTexture(ren, CASEWHITE);
-  if (!env->white) ERROR("IMG_LoadTexture: %s\n", CASEWHITE);
-  env->black = IMG_LoadTexture(ren, CASEBLACK);
-  if (!env->black) ERROR("IMG_LoadTexture: %s\n", CASEBLACK);
-  env->empty = IMG_LoadTexture(ren, CASEEMPTY);
-  if (!env->empty) ERROR("IMG_LoadTexture: %s\n", CASEEMPTY);
-  env->button_save = IMG_LoadTexture(ren, BUTTON_SAVE);
-  if (!env->button_save) ERROR("IMG_LoadTexture: %s\n", BUTTON_SAVE);
-
-  // Load given game save file (or default if none), and save the file path (or
-  // NULL if none)
-  game g;
-  if (argc == 2) {
-    g = game_load(argv[1]);
-    if (g == NULL) {
-      freeEnv(env, "Erreur en chargeant le fichier game");
-      exit(EXIT_FAILURE);
-    }
-    env->filePath = malloc(strlen(argv[1]) * sizeof(char));
-    strcpy(env->filePath, argv[1]);
-  } else {
-    srand(time(NULL));
-    // Generate a random size with size between MIN_SIZE_RANDOM and MAX_SIZE_RANDOM
-    g = game_random(rand()%((MAX_SIZE_RANDOM+1)-MIN_SIZE_RANDOM)+MIN_SIZE_RANDOM,rand()%((MAX_SIZE_RANDOM+1)-MIN_SIZE_RANDOM)+MIN_SIZE_RANDOM,false,0,false,0.5,0.5);
-    env->filePath = NULL;
-  }
-  env->gameInstance = g;
-
-  // Get the game size
-  int wGame = game_nb_cols(env->gameInstance);
-  int hGame = game_nb_rows(env->gameInstance);
-
-  // Allocate Rect array
-  env->rectArray = malloc(wGame * hGame * sizeof(SDL_Rect));
-  if (env->rectArray == NULL) {
-    freeEnv(env, "SDL_Rect game array array malloc error\n");
-    exit(EXIT_FAILURE);
-  }
-
-  // Get the windows siez
-  int w, h;
-  SDL_GetWindowSize(win, &w, &h);
-
-  // Calcul paddings
-  int hPadding = h * 0.3;
-  int wPadding = w / 2;
-
-  // Calcul Rect size and initial position depending of the game/windows size
-  int x = wPadding;
-  int y = hPadding;
-  int wRect = (w - 2 * wPadding) / wGame;
-  int hRect = (h - hPadding) / hGame;
-  if (wRect < hRect) {
-    hRect = wRect;
-    wPadding = (w - (hGame * wRect)) / 4;
-    x = wPadding;
-  } else if(wGame!=hGame) {
-    wPadding=wPadding*2;
-    x=wPadding;
-    wRect = hRect;
-  } else{
-    wPadding=wPadding;
-    x=wPadding;
-    wRect = hRect;  
-  }
-
-  // Initialze each game Rect, giving him his position and size
-  for (int i = 0; i < wGame * hGame; i++) {
-    env->rectArray[i].h = hRect;
-    env->rectArray[i].w = wRect;
-    env->rectArray[i].x = x;
-    env->rectArray[i].y = y;
-    if ((i + 1) % wGame == 0) {
-      x = wPadding;
-      y += wRect;
-    } else {
-      x += hRect;
-    }
-  }
-
-  // Allocate Button array
-  env->buttonArray = malloc(NB_BUTTON * sizeof(SDL_Rect));
-  if (env->buttonArray == NULL) {
-    freeEnv(env, "SDL_Rect button array malloc error\n");
-    exit(EXIT_FAILURE);
-  }
-
-  // Initialze each button Rect, giving him his position and size
-  wPadding = w / ((NB_BUTTON * 2));
-  x = wPadding;
-  y = h * 0.1;
-  for (int i = 0; i < NB_BUTTON; i++) {
-    env->buttonArray[i].h = wPadding * 2;
-    env->buttonArray[i].w = wPadding * 2;
-    env->buttonArray[i].x = x;
-    env->buttonArray[i].y = y;
-    x += wPadding * 2;
-  }
-
-  return env;
-}
-
 void resize(SDL_Window *win, SDL_Renderer *ren, Env *env){
   // Get the windows siez
   int w, h;
@@ -178,7 +79,7 @@ void resize(SDL_Window *win, SDL_Renderer *ren, Env *env){
 
   // Calcul paddings
   int hPadding = h * 0.3;
-  int wPadding = w / 4;
+  int wPadding = hPadding / 2;
 
   // Calcul Rect size and initial position depending of the game/windows size
   int x = wPadding;
@@ -226,6 +127,76 @@ void resize(SDL_Window *win, SDL_Renderer *ren, Env *env){
   }
 }
 
+Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
+  Env *env = malloc(sizeof(struct Env_t));
+
+  // Init each textures
+  env->background = IMG_LoadTexture(ren, BACKGROUND);
+  if (!env->background) ERROR("IMG_LoadTexture: %s\n", BACKGROUND);
+  env->white = IMG_LoadTexture(ren, CASEWHITE);
+  if (!env->white) ERROR("IMG_LoadTexture: %s\n", CASEWHITE);
+  env->black = IMG_LoadTexture(ren, CASEBLACK);
+  if (!env->black) ERROR("IMG_LoadTexture: %s\n", CASEBLACK);
+  env->empty = IMG_LoadTexture(ren, CASEEMPTY);
+  if (!env->empty) ERROR("IMG_LoadTexture: %s\n", CASEEMPTY);
+
+  env->button_save = IMG_LoadTexture(ren, BUTTON_SAVE);
+  if (!env->button_save) ERROR("IMG_LoadTexture: %s\n", BUTTON_SAVE);
+  env->button_redo = IMG_LoadTexture(ren, BUTTON_REDO);
+  if (!env->button_redo) ERROR("IMG_LoadTexture: %s\n", BUTTON_REDO);
+  env->button_undo = IMG_LoadTexture(ren, BUTTON_UNDO);
+  if (!env->button_undo) ERROR("IMG_LoadTexture: %s\n", BUTTON_UNDO);
+  env->button_restart = IMG_LoadTexture(ren, BUTTON_RESTART);
+  if (!env->button_restart) ERROR("IMG_LoadTexture: %s\n", BUTTON_RESTART);
+  env->button_solve = IMG_LoadTexture(ren, BUTTON_SOLVE);
+  if (!env->button_solve) ERROR("IMG_LoadTexture: %s\n", BUTTON_SOLVE);
+
+  // Load given game save file (or default if none), and save the file path (or
+  // NULL if none)
+  game g;
+  if (argc == 2) {
+    g = game_load(argv[1]);
+    if (g == NULL) {
+      freeEnv(env, "Erreur en chargeant le fichier game");
+      exit(EXIT_FAILURE);
+    }
+    env->filePath = malloc(strlen(argv[1]) * sizeof(char));
+    strcpy(env->filePath, argv[1]);
+  } else {
+    srand(time(NULL));
+    // Generate a random size with size between MIN_SIZE_RANDOM and MAX_SIZE_RANDOM
+    g = game_random(rand()%((MAX_SIZE_RANDOM+1)-MIN_SIZE_RANDOM)+MIN_SIZE_RANDOM,rand()%((MAX_SIZE_RANDOM+1)-MIN_SIZE_RANDOM)+MIN_SIZE_RANDOM,false,0,false,0.5,0.5);
+    env->filePath = NULL;
+  }
+  env->gameInstance = g;
+
+  // Get the game size
+  int wGame = game_nb_cols(env->gameInstance);
+  int hGame = game_nb_rows(env->gameInstance);
+
+  // Allocate Rect array
+  env->rectArray = malloc(wGame * hGame * sizeof(SDL_Rect));
+  if (env->rectArray == NULL) {
+    freeEnv(env, "SDL_Rect game array array malloc error\n");
+    exit(EXIT_FAILURE);
+  }
+
+
+
+  // Allocate Button array
+  env->buttonArray = malloc(NB_BUTTON * sizeof(SDL_Rect));
+  if (env->buttonArray == NULL) {
+    freeEnv(env, "SDL_Rect button array malloc error\n");
+    exit(EXIT_FAILURE);
+  }
+
+  resize(win, ren, env);
+
+  return env;
+}
+
+
+
 /* **************************************************************** */
 
 void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
@@ -237,7 +208,7 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   SDL_RenderCopy(ren, env->background, NULL, NULL);
 
   /* init text texture using Arial font */
-  SDL_Color w_color = {66,66,66,255}; /* white color in RGBA */
+  SDL_Color w_color = {255,255,255,255}; /* white color in RGBA */
   SDL_Color g_color = {0, 255, 0, 255};     /* green color in RGBA */
   SDL_Color r_color = {255, 0, 0, 255};     /* red color in RGBA */
   TTF_Font *font = TTF_OpenFont(FONT, FONTSIZE);
@@ -289,19 +260,19 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
     switch (i)
     {
     case 0:
-      SDL_RenderCopy(ren, env->white, NULL, &(env->buttonArray[i]));
+      SDL_RenderCopy(ren, env->button_undo, NULL, &(env->buttonArray[i]));
       break;
     case 1:
-      SDL_RenderCopy(ren, env->white, NULL, &(env->buttonArray[i]));
+      SDL_RenderCopy(ren, env->button_redo, NULL, &(env->buttonArray[i]));
       break;
     case 2:
-      SDL_RenderCopy(ren, env->white, NULL, &(env->buttonArray[i]));
+      SDL_RenderCopy(ren, env->button_restart, NULL, &(env->buttonArray[i]));
       break;
     case 3:
       SDL_RenderCopy(ren, env->button_save, NULL, &(env->buttonArray[i]));
       break;
     case 4:
-      SDL_RenderCopy(ren, env->white, NULL, &(env->buttonArray[i]));
+      SDL_RenderCopy(ren, env->button_solve, NULL, &(env->buttonArray[i]));
       break;
     }
   }
