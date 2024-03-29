@@ -110,7 +110,7 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
 
   // Calcul paddings
   int hPadding = h * 0.3;
-  int wPadding = hPadding / 2;
+  int wPadding = w / 2;
 
   // Calcul Rect size and initial position depending of the game/windows size
   int x = wPadding;
@@ -153,7 +153,7 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   }
 
   // Initialze each button Rect, giving him his position and size
-  wPadding = w / (1 + (NB_BUTTON * 2));
+  wPadding = w / ((NB_BUTTON * 2));
   x = wPadding;
   y = h * 0.1;
   for (int i = 0; i < NB_BUTTON; i++) {
@@ -183,6 +183,59 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   SDL_Color r_color = {255, 0, 0, 255};     /* red color in RGBA */
   TTF_Font *font = TTF_OpenFont(FONT, FONTSIZE);
   if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
+
+  // Get the windows siez
+  int w, h;
+  SDL_GetWindowSize(win, &w, &h);
+
+  // Calcul paddings
+  int hPadding = h * 0.3;
+  int wPadding = w / 4;
+
+  // Calcul Rect size and initial position depending of the game/windows size
+  int x = wPadding;
+  int y = hPadding;
+  int wRect = (w - 2 * wPadding) / wGame;
+  int hRect = (h - hPadding) / hGame;
+  if (wRect < hRect) {
+    hRect = wRect;
+    wPadding = (w - (hGame * wRect)) / 4;
+    x = wPadding;
+  } else if(wGame!=hGame) {
+    wPadding=wPadding*2;
+    x=wPadding;
+    wRect = hRect;
+  } else{
+    wPadding=wPadding;
+    x=wPadding;
+    wRect = hRect;  
+  }
+
+  // renew each game Rect, giving him his position and size
+  for (int i = 0; i < wGame * hGame; i++) {
+    env->rectArray[i].h = hRect;
+    env->rectArray[i].w = wRect;
+    env->rectArray[i].x = x;
+    env->rectArray[i].y = y;
+    if ((i + 1) % wGame == 0) {
+      x = wPadding;
+      y += wRect;
+    } else {
+      x += hRect;
+    }
+  }
+
+  // renew each button Rect, giving him his position and size
+  wPadding = w / (1 + (NB_BUTTON * 2));
+  x = wPadding;
+  y = h * 0.1;
+  for (int i = 0; i < NB_BUTTON; i++) {
+    env->buttonArray[i].h = wPadding ;
+    env->buttonArray[i].w = wPadding ;
+    env->buttonArray[i].x = x;
+    env->buttonArray[i].y = y;
+    x += wPadding * 2;
+  }
 
   // Browse the game and render each square, depending of his color/number
   for (int x = 0; x < hGame; x++) {
