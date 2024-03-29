@@ -16,12 +16,13 @@
 #include "game_struct.h"
 #include "game_tools.h"
 
-#define FONT "../res/minecraft_font.ttf"
+#define FONT "../res/Minecraft_bas_gauche.ttf"
 #define FONTSIZE 196
-#define BACKGROUND "../res/fond.png"
+#define BACKGROUND "../res/fond2.png"
 #define CASEWHITE "../res/white_block.png"
 #define CASEBLACK "../res/case_noire.png"
-#define CASEEMPTY "../res/case_vide.png"
+#define CASEEMPTY "../res/case_vide2.png"
+#define BUTTON_SAVE "../res/bouton_save2.png"
 
 // Number of action buttons use in the program
 #define NB_BUTTON 5
@@ -36,7 +37,8 @@ struct Env_t {
   SDL_Texture *background;  // Texture of the background
   SDL_Texture *white;       // Texture of whitesquareof the game
   SDL_Texture *black;       // Texture of black square of the game
-  SDL_Texture *empty;       // Texture of black square of the game
+  SDL_Texture *empty;       // Texture of empty square of the game
+  SDL_Texture *button_save; // Texture of button save square of the game
   game gameInstance;        // Game use in the app
   SDL_Rect *rectArray;      // Array of Rect, one Rect is one square of the game
   SDL_Rect *buttonArray;    // Undo/Redo/Restart/Save/Solve
@@ -68,7 +70,9 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   env->black = IMG_LoadTexture(ren, CASEBLACK);
   if (!env->black) ERROR("IMG_LoadTexture: %s\n", CASEBLACK);
   env->empty = IMG_LoadTexture(ren, CASEEMPTY);
-  if (!env->white) ERROR("IMG_LoadTexture: %s\n", CASEEMPTY);
+  if (!env->empty) ERROR("IMG_LoadTexture: %s\n", CASEEMPTY);
+  env->button_save = IMG_LoadTexture(ren, BUTTON_SAVE);
+  if (!env->button_save) ERROR("IMG_LoadTexture: %s\n", BUTTON_SAVE);
 
   // Load given game save file (or default if none), and save the file path (or
   // NULL if none)
@@ -153,8 +157,8 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   x = wPadding;
   y = h * 0.1;
   for (int i = 0; i < NB_BUTTON; i++) {
-    env->buttonArray[i].h = wPadding;
-    env->buttonArray[i].w = wPadding;
+    env->buttonArray[i].h = wPadding * 2;
+    env->buttonArray[i].w = wPadding * 2;
     env->buttonArray[i].x = x;
     env->buttonArray[i].y = y;
     x += wPadding * 2;
@@ -174,12 +178,11 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   SDL_RenderCopy(ren, env->background, NULL, NULL);
 
   /* init text texture using Arial font */
-  SDL_Color w_color = {255, 255, 255, 255}; /* white color in RGBA */
+  SDL_Color w_color = {66,66,66,255}; /* white color in RGBA */
   SDL_Color g_color = {0, 255, 0, 255};     /* green color in RGBA */
   SDL_Color r_color = {255, 0, 0, 255};     /* red color in RGBA */
   TTF_Font *font = TTF_OpenFont(FONT, FONTSIZE);
   if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
-  TTF_SetFontStyle(font, TTF_STYLE_BOLD);
 
   // Browse the game and render each square, depending of his color/number
   for (int x = 0; x < hGame; x++) {
@@ -222,7 +225,24 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
 
   // Render button rect array (TODO)
   for (int i = 0; i < NB_BUTTON; i++) {
-    SDL_RenderCopy(ren, env->white, NULL, &(env->buttonArray[i]));
+    switch (i)
+    {
+    case 0:
+      SDL_RenderCopy(ren, env->white, NULL, &(env->buttonArray[i]));
+      break;
+    case 1:
+      SDL_RenderCopy(ren, env->white, NULL, &(env->buttonArray[i]));
+      break;
+    case 2:
+      SDL_RenderCopy(ren, env->white, NULL, &(env->buttonArray[i]));
+      break;
+    case 3:
+      SDL_RenderCopy(ren, env->button_save, NULL, &(env->buttonArray[i]));
+      break;
+    case 4:
+      SDL_RenderCopy(ren, env->white, NULL, &(env->buttonArray[i]));
+      break;
+    }
   }
 }
 
