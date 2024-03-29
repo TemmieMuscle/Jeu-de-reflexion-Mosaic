@@ -167,26 +167,14 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   return env;
 }
 
-/* **************************************************************** */
-
-void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
-  // Get the game size
-  int wGame = game_nb_cols(env->gameInstance);
-  int hGame = game_nb_rows(env->gameInstance);
-
-  // Render the Background
-  SDL_RenderCopy(ren, env->background, NULL, NULL);
-
-  /* init text texture using Arial font */
-  SDL_Color w_color = {66,66,66,255}; /* white color in RGBA */
-  SDL_Color g_color = {0, 255, 0, 255};     /* green color in RGBA */
-  SDL_Color r_color = {255, 0, 0, 255};     /* red color in RGBA */
-  TTF_Font *font = TTF_OpenFont(FONT, FONTSIZE);
-  if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
-
+void resize(SDL_Window *win, SDL_Renderer *ren, Env *env){
   // Get the windows siez
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
+
+  // Get the game size
+  int wGame = game_nb_cols(env->gameInstance);
+  int hGame = game_nb_rows(env->gameInstance);
 
   // Calcul paddings
   int hPadding = h * 0.3;
@@ -236,6 +224,26 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
     env->buttonArray[i].y = y;
     x += wPadding * 2;
   }
+}
+
+/* **************************************************************** */
+
+void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
+  // Get the game size
+  int wGame = game_nb_cols(env->gameInstance);
+  int hGame = game_nb_rows(env->gameInstance);
+
+  // Render the Background
+  SDL_RenderCopy(ren, env->background, NULL, NULL);
+
+  /* init text texture using Arial font */
+  SDL_Color w_color = {66,66,66,255}; /* white color in RGBA */
+  SDL_Color g_color = {0, 255, 0, 255};     /* green color in RGBA */
+  SDL_Color r_color = {255, 0, 0, 255};     /* red color in RGBA */
+  TTF_Font *font = TTF_OpenFont(FONT, FONTSIZE);
+  if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
+
+  resize(win,ren,env);
 
   // Browse the game and render each square, depending of his color/number
   for (int x = 0; x < hGame; x++) {
