@@ -28,7 +28,7 @@ How to play
 You can play BLACK or WHITE by using the right of left click of your mouse,
 When the constraint is fulfilled it will turn to green, if it's wrong it'll be red, meaning you have too many BLACK around it.
 
-The 5 buttons on top allows you to respectively, undo a play, redo it, restart the game, save it or load one.
+The 5 buttons on top allows you to respectively, undo a play, redo it, restart the game, save it and finally solve the game your playing.
 
 
 
