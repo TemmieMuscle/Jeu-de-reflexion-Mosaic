@@ -73,7 +73,7 @@ void freeEnv(Env *env, char *message) {
 /* **************************************************************** */
 
 void resize(SDL_Window *win, SDL_Renderer *ren, Env *env) {
-  // Get the windows size
+  // Get the window size
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
@@ -84,8 +84,12 @@ void resize(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   // Calculate padding
   int padding = fmin(w, h) * 0.15;
 
-  // Calculate block size based on available space
+  // Calculate block size based on available space and number of cells
   int blockSize = fmin((w - 2 * padding) / wGame, (h - 2 * padding) / hGame);
+
+  // Limit block size to prevent overflow
+  int maxBlockSize = fmin(w / wGame, h / hGame * 0.6);
+  blockSize = fmin(blockSize, maxBlockSize);
 
   // Calculate actual total size of the game grid
   int totalWidth = wGame * blockSize;
@@ -93,7 +97,8 @@ void resize(SDL_Window *win, SDL_Renderer *ren, Env *env) {
 
   // Calculate starting position to center the grid
   int startX = (w - totalWidth) / 2;
-  int startY = (h - totalHeight) / 2 + blockSize;  // Décalage vers le bas
+  int startY =
+      (h - totalHeight) / 2 + padding / 2;  // Add padding at the bottom
 
   // Renew each game Rect, giving it its position and size
   int x = startX;
