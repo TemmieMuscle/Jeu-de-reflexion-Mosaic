@@ -1,9 +1,9 @@
 #include "game_tools.h"
 
+#include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <assert.h>
 
 #include "game.h"
 #include "game_aux.h"
@@ -23,9 +23,9 @@ game game_load(char *filename) {
   int pos = 0;
   int count = 0;
   int count2 = 0;
-  int rows;
-  int col;
-  bool wrap;
+  int rows = 0;
+  int col = 0;
+  bool wrap = false;
   int neigh_type;
   int i = 0, j = -1;
   // bool isColor;
@@ -85,6 +85,14 @@ game game_load(char *filename) {
   }
 
   fclose(file);
+
+  if (g == NULL) {
+    fprintf(
+        stderr,
+        "Erreur lors de la lecture du fichier : fichier vide ou incorrect\n");
+    exit(EXIT_FAILURE);
+  }
+
   return g;
 }
 
@@ -174,8 +182,7 @@ uint game_nb_solutions(cgame g) {
 }
 
 game game_random(uint nb_rows, uint nb_cols, bool wrapping, neighbourhood neigh,
-                 bool with_solution, float black_rate, float constraint_rate)
-{
+                 bool with_solution, float black_rate, float constraint_rate) {
   assert(black_rate >= 0.0f && black_rate <= 1.0f);
   assert(constraint_rate >= 0.0f && constraint_rate <= 1.0f);
   game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, neigh);

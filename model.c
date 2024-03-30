@@ -8,8 +8,8 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 #include <string.h>
+#include <time.h>
 
 #include "game.h"
 #include "game_aux.h"
@@ -52,10 +52,10 @@ struct Env_t {
   SDL_Texture *button_restart;  // Texture of button restart square of the game
   SDL_Texture *button_solve;    // Texture of button solve square of the game
 
-  game gameInstance;        // Game use in the app
-  SDL_Rect *rectArray;      // Array of Rect, one Rect is one square of the game
-  SDL_Rect *buttonArray;    // Undo/Redo/Restart/Save/Solve
-  char *filePath;  // Path to the file of loaded game or NULL if default
+  game gameInstance;      // Game use in the app
+  SDL_Rect *rectArray;    // Array of Rect, one Rect is one square of the game
+  SDL_Rect *buttonArray;  // Undo/Redo/Restart/Save/Solve
+  char *filePath;         // Path to the file of loaded game or NULL if default
 };
 
 // Free env parameter and print message (mainly use for allocation error)
@@ -72,7 +72,7 @@ void freeEnv(Env *env, char *message) {
 
 /* **************************************************************** */
 
-void resize(SDL_Window *win, SDL_Renderer *ren, Env *env){
+void resize(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   // Get the windows size
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
@@ -93,7 +93,7 @@ void resize(SDL_Window *win, SDL_Renderer *ren, Env *env){
 
   // Calculate starting position to center the grid
   int startX = (w - totalWidth) / 2;
-  int startY = (h - totalHeight) / 2 + blockSize; // Décalage vers le bas
+  int startY = (h - totalHeight) / 2 + blockSize;  // Décalage vers le bas
 
   // Renew each game Rect, giving it its position and size
   int x = startX;
@@ -115,14 +115,13 @@ void resize(SDL_Window *win, SDL_Renderer *ren, Env *env){
   x = buttonWidth;
   y = h * 0.1;
   for (int i = 0; i < NB_BUTTON; i++) {
-    env->buttonArray[i].h = buttonWidth ;
-    env->buttonArray[i].w = buttonWidth ;
+    env->buttonArray[i].h = buttonWidth;
+    env->buttonArray[i].w = buttonWidth;
     env->buttonArray[i].x = x - buttonWidth / 2;
     env->buttonArray[i].y = y;
     x += 2 * buttonWidth;
   }
 }
-
 
 Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   Env *env = malloc(sizeof(struct Env_t));
@@ -159,15 +158,18 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
     }
     env->filePath = malloc(strlen(argv[1]) * sizeof(char));
     strcpy(env->filePath, argv[1]);
-  } 
-  else {
+  } else {
     srand(time(NULL));
-    // Generate a random size with size between MIN_SIZE_RANDOM and MAX_SIZE_RANDOM
-    // and save it on the nale SAVE_FILE_DEFAULT for restart usage
-    g = game_random(rand()%((MAX_SIZE_RANDOM+1)-MIN_SIZE_RANDOM)+MIN_SIZE_RANDOM,rand()%((MAX_SIZE_RANDOM+1)-MIN_SIZE_RANDOM)+MIN_SIZE_RANDOM,false,0,false,0.5,0.5);
+    // Generate a random size with size between MIN_SIZE_RANDOM and
+    // MAX_SIZE_RANDOM and save it on the nale SAVE_FILE_DEFAULT for restart
+    // usage
+    g = game_random(
+        rand() % ((MAX_SIZE_RANDOM + 1) - MIN_SIZE_RANDOM) + MIN_SIZE_RANDOM,
+        rand() % ((MAX_SIZE_RANDOM + 1) - MIN_SIZE_RANDOM) + MIN_SIZE_RANDOM,
+        false, 0, false, 0.5, 0.5);
     game_save(g, SAVE_FILE_DEFAULT);
     env->filePath = malloc(strlen(SAVE_FILE_DEFAULT) * sizeof(char));
-    strcpy(env->filePath, SAVE_FILE_DEFAULT);  
+    strcpy(env->filePath, SAVE_FILE_DEFAULT);
   }
 
   env->gameInstance = g;
@@ -195,8 +197,6 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   return env;
 }
 
-
-
 /* **************************************************************** */
 
 void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
@@ -208,13 +208,13 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
   SDL_RenderCopy(ren, env->background, NULL, NULL);
 
   /* init text texture using Arial font */
-  SDL_Color w_color = {255,255,255,255}; /* white color in RGBA */
-  SDL_Color g_color = {62, 244, 214, 255};     /* green color in RGBA */
+  SDL_Color w_color = {255, 255, 255, 255}; /* white color in RGBA */
+  SDL_Color g_color = {62, 244, 214, 255};  /* green color in RGBA */
   SDL_Color r_color = {255, 0, 0, 255};     /* red color in RGBA */
   TTF_Font *font = TTF_OpenFont(FONT, FONTSIZE);
   if (!font) ERROR("TTF_OpenFont: %s\n", FONT);
 
-  resize(win,ren,env);
+  resize(win, ren, env);
 
   // Browse the game and render each square, depending of his color/number
   for (int x = 0; x < hGame; x++) {
@@ -257,23 +257,22 @@ void render(SDL_Window *win, SDL_Renderer *ren, Env *env) {
 
   // Render button rect array (TODO)
   for (int i = 0; i < NB_BUTTON; i++) {
-    switch (i)
-    {
-    case 0:
-      SDL_RenderCopy(ren, env->button_undo, NULL, &(env->buttonArray[i]));
-      break;
-    case 1:
-      SDL_RenderCopy(ren, env->button_redo, NULL, &(env->buttonArray[i]));
-      break;
-    case 2:
-      SDL_RenderCopy(ren, env->button_restart, NULL, &(env->buttonArray[i]));
-      break;
-    case 3:
-      SDL_RenderCopy(ren, env->button_save, NULL, &(env->buttonArray[i]));
-      break;
-    case 4:
-      SDL_RenderCopy(ren, env->button_solve, NULL, &(env->buttonArray[i]));
-      break;
+    switch (i) {
+      case 0:
+        SDL_RenderCopy(ren, env->button_undo, NULL, &(env->buttonArray[i]));
+        break;
+      case 1:
+        SDL_RenderCopy(ren, env->button_redo, NULL, &(env->buttonArray[i]));
+        break;
+      case 2:
+        SDL_RenderCopy(ren, env->button_restart, NULL, &(env->buttonArray[i]));
+        break;
+      case 3:
+        SDL_RenderCopy(ren, env->button_save, NULL, &(env->buttonArray[i]));
+        break;
+      case 4:
+        SDL_RenderCopy(ren, env->button_solve, NULL, &(env->buttonArray[i]));
+        break;
     }
   }
 }
@@ -293,14 +292,13 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
 
     // Bind escape key to quit the program
     case (SDL_KEYDOWN):
-      case SDLK_ESCAPE:
-        return true;
-        break;
+    case SDLK_ESCAPE:
+      return true;
+      break;
 
     // Click on the program event
-    case (SDL_MOUSEBUTTONDOWN):
-    {
-      SDL_Point mouse = {0,0};
+    case (SDL_MOUSEBUTTONDOWN): {
+      SDL_Point mouse = {0, 0};
       SDL_GetMouseState(&mouse.x, &mouse.y);
 
       // Check if there is click on each square of rendered game rect, and play

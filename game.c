@@ -340,7 +340,7 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
     for (int i = 1, y = 0; i < 9; i++, y++) {
       directions[y] = (direction)i;
     }
-  } else if (neight_type == ORTHO_EXCLUDE) {
+  } else /*if (neight_type == ORTHO_EXCLUDE) */ {
     dir_size = 4;
     directions = malloc(dir_size * sizeof(direction));
     for (int i = 1, y = 0; i < 5; i++, y++) {
