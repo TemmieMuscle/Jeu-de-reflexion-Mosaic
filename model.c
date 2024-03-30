@@ -73,7 +73,7 @@ void freeEnv(Env *env, char *message) {
 /* **************************************************************** */
 
 void resize(SDL_Window *win, SDL_Renderer *ren, Env *env){
-  // Get the windows siez
+  // Get the windows size
   int w, h;
   SDL_GetWindowSize(win, &w, &h);
 
@@ -81,55 +81,48 @@ void resize(SDL_Window *win, SDL_Renderer *ren, Env *env){
   int wGame = game_nb_cols(env->gameInstance);
   int hGame = game_nb_rows(env->gameInstance);
 
-  // Calcul paddings
-  int hPadding = h * 0.3;
-  int wPadding = hPadding / 2;
+  // Calculate padding
+  int padding = fmin(w, h) * 0.15;
 
-  // Calcul Rect size and initial position depending of the game/windows size
-  int x = wPadding;
-  int y = hPadding;
-  int wRect = (w - 2 * wPadding) / wGame;
-  int hRect = (h - hPadding) / hGame;
-  if (wRect < hRect) {
-    hRect = wRect;
-    wPadding = (w - (hGame * wRect)) / 4;
-    x = wPadding;
-  } else if(wGame!=hGame) {
-    wPadding=wPadding*2;
-    x=wPadding;
-    wRect = hRect;
-  } else{
-    wPadding=wPadding;
-    x=wPadding;
-    wRect = hRect;  
-  }
+  // Calculate block size based on available space
+  int blockSize = fmin((w - 2 * padding) / wGame, (h - 2 * padding) / hGame);
 
-  // renew each game Rect, giving him his position and size
+  // Calculate actual total size of the game grid
+  int totalWidth = wGame * blockSize;
+  int totalHeight = hGame * blockSize;
+
+  // Calculate starting position to center the grid
+  int startX = (w - totalWidth) / 2;
+  int startY = (h - totalHeight) / 2 + blockSize; // Décalage vers le bas
+
+  // Renew each game Rect, giving it its position and size
+  int x = startX;
+  int y = startY;
   for (int i = 0; i < wGame * hGame; i++) {
-    env->rectArray[i].h = hRect;
-    env->rectArray[i].w = wRect;
+    env->rectArray[i].h = blockSize;
+    env->rectArray[i].w = blockSize;
     env->rectArray[i].x = x;
     env->rectArray[i].y = y;
-    if ((i + 1) % wGame == 0) {
-      x = wPadding;
-      y += wRect;
-    } else {
-      x += hRect;
+    x += blockSize;
+    if (x >= startX + totalWidth) {
+      x = startX;
+      y += blockSize;
     }
   }
 
-  // renew each button Rect, giving him his position and size
-  wPadding = w / (1 + (NB_BUTTON * 2));
-  x = wPadding;
+  // Renew each button Rect, giving it its position and size
+  int buttonWidth = w / (NB_BUTTON * 2 + 1);
+  x = buttonWidth;
   y = h * 0.1;
   for (int i = 0; i < NB_BUTTON; i++) {
-    env->buttonArray[i].h = wPadding ;
-    env->buttonArray[i].w = wPadding ;
-    env->buttonArray[i].x = x;
+    env->buttonArray[i].h = buttonWidth ;
+    env->buttonArray[i].w = buttonWidth ;
+    env->buttonArray[i].x = x - buttonWidth / 2;
     env->buttonArray[i].y = y;
-    x += wPadding * 2;
+    x += 2 * buttonWidth;
   }
 }
+
 
 Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
   Env *env = malloc(sizeof(struct Env_t));
