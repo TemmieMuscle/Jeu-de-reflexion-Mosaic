@@ -161,7 +161,7 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
       freeEnv(env, "Erreur en chargeant le fichier game");
       exit(EXIT_FAILURE);
     }
-    env->filePath = malloc(strlen(argv[1]) * sizeof(char));
+    env->filePath = malloc((strlen(argv[1]) + 1) * sizeof(char));
     strcpy(env->filePath, argv[1]);
   } else {
     srand(time(NULL));
@@ -173,7 +173,7 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
         rand() % ((MAX_SIZE_RANDOM + 1) - MIN_SIZE_RANDOM) + MIN_SIZE_RANDOM,
         false, 0, false, 0.5, 0.5);
     game_save(g, SAVE_FILE_DEFAULT);
-    env->filePath = malloc((strlen(SAVE_FILE_DEFAULT)+1) * sizeof(char));
+    env->filePath = malloc((strlen(SAVE_FILE_DEFAULT) + 1) * sizeof(char));
     (strcpy(env->filePath, SAVE_FILE_DEFAULT));
   }
 
