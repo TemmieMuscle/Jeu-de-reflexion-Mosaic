@@ -12,6 +12,10 @@
 #include "game_tools.h"
 
 game game_load(char *filename) {
+  if (filename == NULL) {
+    fprintf(stderr, "NULL arg\n");
+    exit(EXIT_FAILURE);
+  }
   FILE *file = fopen(filename, "r");
 
   if (file == NULL) {
@@ -31,7 +35,7 @@ game game_load(char *filename) {
   // bool isColor;
   // char color;
   // char constraint;
-  game g;
+  game g = NULL;
   while ((c = fgetc(file)) != EOF) {
     count++;
     pos++;
