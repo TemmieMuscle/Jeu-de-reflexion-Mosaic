@@ -174,7 +174,7 @@ Env *init(SDL_Window *win, SDL_Renderer *ren, int argc, char *argv[]) {
         false, 0, false, 0.5, 0.5);
     game_save(g, SAVE_FILE_DEFAULT);
     env->filePath = malloc(strlen(SAVE_FILE_DEFAULT) * sizeof(char));
-    strcpy(env->filePath, SAVE_FILE_DEFAULT);
+    (strcpy(env->filePath, SAVE_FILE_DEFAULT));
   }
 
   env->gameInstance = g;
