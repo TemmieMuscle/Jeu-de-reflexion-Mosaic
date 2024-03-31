@@ -53,7 +53,9 @@ int main(int argc, char *argv[]) {
   while (game_won(g) == false) {
     printf("\n");
     printf("? [<h> for help]\n>");
-    scanf(" %c", &userInput);
+    if (scanf(" %c", &userInput) == EOF) {
+      printf("can't read text input\n");
+    }
     printf("\n");
 
     if (userInput == 'h' || userInput == 'H') {
@@ -67,13 +69,17 @@ int main(int argc, char *argv[]) {
       game_redo(g);
     } else if (userInput == 's' || userInput == 'S') {
       printf("action : save\n");
-      scanf("%s", file);
+      if (scanf("%s", file) == EOF) {
+        printf("cant read safe file\n");
+      }
       game_save(g, file);
     } else if (userInput == 'r' || userInput == 'R') {
       printf("action : restart\n");
       game_restart(g);
     } else if (userInput == 'w' || userInput == 'W') {
-      scanf("%d %d", &i, &j);
+      if (scanf("%d %d", &i, &j) == EOF) {
+        printf("cant read move data\n");
+      }
       if (i >= game_nb_rows(g) || i < 0 || j < 0 || j >= game_nb_cols(g)) {
         printf("action out of the grid - ERROR\n");
         game_delete(g);
@@ -82,7 +88,9 @@ int main(int argc, char *argv[]) {
       printf("action: play move 'w' in square (%d,%d)\n", i, j);
       game_play_move(g, i, j, WHITE);
     } else if (userInput == 'b' || userInput == 'B') {
-      scanf("%d %d", &i, &j);
+      if (scanf("%d %d", &i, &j) == EOF) {
+        printf("cant read move data\n");
+      }
       if (i >= game_nb_rows(g) || i < 0 || j < 0 || j >= game_nb_cols(g)) {
         printf("action out of the grid - ERROR\n");
         game_delete(g);
@@ -91,7 +99,9 @@ int main(int argc, char *argv[]) {
       printf("action: play move 'b' in square (%d,%d)\n", i, j);
       game_play_move(g, i, j, BLACK);
     } else if (userInput == 'e' || userInput == 'E') {
-      scanf("%d %d", &i, &j);
+      if (scanf("%d %d", &i, &j) == EOF) {
+        printf("cant read move data\n");
+      }
       if (i >= game_nb_rows(g) || i < 0 || j < 0 || j >= game_nb_cols(g)) {
         printf("action out of the grid - ERROR\n");
         game_delete(g);

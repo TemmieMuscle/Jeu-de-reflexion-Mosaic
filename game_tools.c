@@ -97,6 +97,10 @@ game game_load(char *filename) {
 }
 
 void game_save(cgame g, char *filename) {
+  if (g == NULL || filename == NULL) {
+    fprintf(stderr, "NULL arg");
+    exit(EXIT_FAILURE);
+  }
   FILE *resultat = fopen(filename, "w");
   if (resultat == NULL) {
     fprintf(stderr, "Création du fichier save ratée\n");
@@ -142,6 +146,10 @@ void game_save(cgame g, char *filename) {
 
 void genGames(game g, bool version, int pos, int *compteur, int size) {
   // stop recursive calls in case of the end of the "word"
+  if (g == NULL || compteur == NULL) {
+    fprintf(stderr, "NULL arg");
+    exit(EXIT_FAILURE);
+  }
   if (pos == size) {
     if (game_won(g) == true) {
       (*compteur)++;
@@ -165,6 +173,10 @@ void genGames(game g, bool version, int pos, int *compteur, int size) {
 }
 
 bool game_solve(game g) {
+  if (g == NULL) {
+    fprintf(stderr, "NULL arg");
+    exit(EXIT_FAILURE);
+  }
   int comp = 0;
   genGames(g, true, 0, &comp, g->nbCols * g->nbRows);
   if (comp == 0) {
@@ -174,6 +186,10 @@ bool game_solve(game g) {
 }
 
 uint game_nb_solutions(cgame g) {
+  if (g == NULL) {
+    fprintf(stderr, "NULL game arg");
+    return EXIT_FAILURE;
+  }
   int comp = 0;
   game gameCopy = game_copy(g);
   genGames(gameCopy, false, 0, &comp, g->nbCols * g->nbRows);
