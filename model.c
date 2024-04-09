@@ -295,7 +295,7 @@ bool process(SDL_Window *win, SDL_Renderer *ren, Env *env, SDL_Event *e) {
       return true;
       break;
 
-    // Bind escape key to quit the program
+    // Bind escape key to quit the program testo
     case (SDL_KEYDOWN):
     case SDLK_ESCAPE:
       return true;
