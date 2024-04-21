@@ -4,11 +4,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include <emscripten.h>
+
 #include "game_ext.h"
 #include "game_struct.h"
 #include "queue.h"
 
-game game_new(constraint *constraints, color *colors) {
+EMSCRIPTEN_KEEPALIVE game game_new(constraint *constraints, color *colors) {
   if (constraints == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -28,7 +30,7 @@ game game_new(constraint *constraints, color *colors) {
   return newGame;
 }
 
-game game_new_empty(void) {
+EMSCRIPTEN_KEEPALIVE game game_new_empty(void) {
   game newGame = malloc(sizeof(struct game_s));
   if (newGame == NULL) {
     fprintf(stderr, "erreur d'allocation\n");
@@ -69,7 +71,7 @@ game game_new_empty(void) {
   return newGame;
 }
 
-game game_copy(cgame g) {
+EMSCRIPTEN_KEEPALIVE game game_copy(cgame g) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -87,7 +89,7 @@ game game_copy(cgame g) {
   return g2;
 }
 
-bool game_equal(cgame g1, cgame g2) {
+EMSCRIPTEN_KEEPALIVE bool game_equal(cgame g1, cgame g2) {
   if (g1 == NULL || g2 == NULL) {
     fprintf(stderr, "arguments invalides\n");
     exit(EXIT_FAILURE);
@@ -113,7 +115,7 @@ bool game_equal(cgame g1, cgame g2) {
   return true;
 }
 
-void game_delete(game g) {
+EMSCRIPTEN_KEEPALIVE void game_delete(game g) {
   if (g != NULL) {
     free(g->constraints);
     free(g->colors);
@@ -127,7 +129,7 @@ void game_delete(game g) {
   }
 }
 
-void game_set_constraint(game g, uint i, uint j, constraint n) {
+EMSCRIPTEN_KEEPALIVE void game_set_constraint(game g, uint i, uint j, constraint n) {
   if (g == NULL || i >= g->nbRows || j >= g->nbCols || n < -1 || n > 9) {
     fprintf(stderr, "Paramètres invalides pour game_set_constraint\n");
     exit(EXIT_FAILURE);
@@ -135,7 +137,7 @@ void game_set_constraint(game g, uint i, uint j, constraint n) {
   g->constraints[(i * game_nb_cols(g)) + j] = n;
 }
 
-color game_get_color(cgame g, uint i, uint j) {
+EMSCRIPTEN_KEEPALIVE color game_get_color(cgame g, uint i, uint j) {
   if (g == NULL) {
     fprintf(stderr, "arguments invalides\n");
     exit(EXIT_FAILURE);
@@ -147,7 +149,7 @@ color game_get_color(cgame g, uint i, uint j) {
   return g->colors[(i * game_nb_cols(g)) + j];
 }
 
-void game_set_color(game g, uint i, uint j, color c) {
+EMSCRIPTEN_KEEPALIVE void game_set_color(game g, uint i, uint j, color c) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -163,7 +165,7 @@ void game_set_color(game g, uint i, uint j, color c) {
   g->colors[(i * game_nb_cols(g)) + j] = c;
 }
 
-constraint game_get_constraint(cgame g, uint i, uint j) {
+EMSCRIPTEN_KEEPALIVE constraint game_get_constraint(cgame g, uint i, uint j) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -175,7 +177,7 @@ constraint game_get_constraint(cgame g, uint i, uint j) {
   return g->constraints[(i * game_nb_cols(g)) + j];
 }
 
-bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
+EMSCRIPTEN_KEEPALIVE bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
                           uint *pj_next) {
   if (g == NULL || pi_next == NULL || pj_next == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
@@ -275,7 +277,7 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint *pi_next,
   return true;
 }
 
-status game_get_status(cgame g, uint i, uint j) {
+EMSCRIPTEN_KEEPALIVE status game_get_status(cgame g, uint i, uint j) {
   if (g == NULL) {
     fprintf(stderr, "un pointeur en arguments est NULL\n");
     exit(EXIT_FAILURE);
@@ -304,7 +306,7 @@ status game_get_status(cgame g, uint i, uint j) {
   return UNSATISFIED;
 }
 
-int game_nb_neighbors(cgame g, uint i, uint j, color c) {
+EMSCRIPTEN_KEEPALIVE int game_nb_neighbors(cgame g, uint i, uint j, color c) {
   if (g == NULL) {
     fprintf(stderr, "arguments invalides\n");
     exit(EXIT_FAILURE);
@@ -363,7 +365,7 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c) {
   return count;
 }
 
-void game_play_move(game g, uint i, uint j, color c) {
+EMSCRIPTEN_KEEPALIVE void game_play_move(game g, uint i, uint j, color c) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -388,7 +390,7 @@ void game_play_move(game g, uint i, uint j, color c) {
   game_set_color(g, i, j, c);
 }
 
-bool game_won(cgame g) {
+EMSCRIPTEN_KEEPALIVE bool game_won(cgame g) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);
@@ -407,7 +409,7 @@ bool game_won(cgame g) {
   return true;
 }
 
-void game_restart(game g) {
+EMSCRIPTEN_KEEPALIVE void game_restart(game g) {
   if (g == NULL) {
     fprintf(stderr, "Pointeur NULL passé en argument\n");
     exit(EXIT_FAILURE);

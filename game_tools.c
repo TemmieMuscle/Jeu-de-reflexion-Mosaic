@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <emscripten.h>
 
 #include "game.h"
 #include "game_aux.h"
@@ -11,7 +12,7 @@
 #include "game_struct.h"
 #include "game_tools.h"
 
-game game_load(char *filename) {
+EMSCRIPTEN_KEEPALIVE game game_load(char *filename) {
   if (filename == NULL) {
     fprintf(stderr, "NULL arg\n");
     exit(EXIT_FAILURE);
@@ -100,7 +101,7 @@ game game_load(char *filename) {
   return g;
 }
 
-void game_save(cgame g, char *filename) {
+EMSCRIPTEN_KEEPALIVE void game_save(cgame g, char *filename) {
   if (g == NULL || filename == NULL) {
     fprintf(stderr, "NULL arg");
     exit(EXIT_FAILURE);
@@ -148,7 +149,7 @@ void game_save(cgame g, char *filename) {
   fclose(resultat);
 }
 
-void genGames(game g, bool version, int pos, int *compteur, int size) {
+EMSCRIPTEN_KEEPALIVE void genGames(game g, bool version, int pos, int *compteur, int size) {
   // stop recursive calls in case of the end of the "word"
   if (g == NULL || compteur == NULL) {
     fprintf(stderr, "NULL arg");
@@ -176,7 +177,7 @@ void genGames(game g, bool version, int pos, int *compteur, int size) {
   genGames(g, version, pos + 1, compteur, size);
 }
 
-bool game_solve(game g) {
+EMSCRIPTEN_KEEPALIVE bool game_solve(game g) {
   if (g == NULL) {
     fprintf(stderr, "NULL arg");
     exit(EXIT_FAILURE);
@@ -189,7 +190,7 @@ bool game_solve(game g) {
   return true;
 }
 
-uint game_nb_solutions(cgame g) {
+EMSCRIPTEN_KEEPALIVE uint game_nb_solutions(cgame g) {
   if (g == NULL) {
     fprintf(stderr, "NULL game arg");
     return EXIT_FAILURE;
@@ -201,7 +202,7 @@ uint game_nb_solutions(cgame g) {
   return comp;
 }
 
-game game_random(uint nb_rows, uint nb_cols, bool wrapping, neighbourhood neigh,
+EMSCRIPTEN_KEEPALIVE game game_random(uint nb_rows, uint nb_cols, bool wrapping, neighbourhood neigh,
                  bool with_solution, float black_rate, float constraint_rate) {
   assert(black_rate >= 0.0f && black_rate <= 1.0f);
   assert(constraint_rate >= 0.0f && constraint_rate <= 1.0f);

@@ -1,11 +1,12 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <emscripten.h>
 
 #include "game.h"
 #include "game_struct.h"
 
-void game_print(cgame g) {
+EMSCRIPTEN_KEEPALIVE void game_print(cgame g) {
   /*
   Print the game g in argument
   */
@@ -67,7 +68,7 @@ Return the default game (see in the documentation)
 Create 2 arrays "constraints" and "colors" who contains these colors and
 constraints Use game_new fonction
 */
-game game_default(void) {
+EMSCRIPTEN_KEEPALIVE game game_default(void) {
   constraint constraints[25] = {0,
                                 UNCONSTRAINED,
                                 UNCONSTRAINED,
@@ -101,7 +102,7 @@ game game_default(void) {
   return newgame;
 }
 
-game game_default_solution(void) {
+EMSCRIPTEN_KEEPALIVE game game_default_solution(void) {
   game g = game_default();
   color colorS[25] = {WHITE, WHITE, BLACK, WHITE, WHITE, WHITE, WHITE,
                       BLACK, WHITE, BLACK, BLACK, BLACK, BLACK, WHITE,
