@@ -9,6 +9,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <emscripten.h>
 
 #include "game.h"
 #include "game_private.h"
@@ -19,7 +20,7 @@
 /*                                 GAME EXT                                   */
 /* ************************************************************************** */
 
-game game_new_ext(uint nb_rows, uint nb_cols, constraint* constraints,
+EMSCRIPTEN_KEEPALIVE game game_new_ext(uint nb_rows, uint nb_cols, constraint* constraints,
                   color* colors, bool wrapping, neighbourhood neigh)
 {
   game g = game_new_empty_ext(nb_rows, nb_cols, wrapping, neigh);
@@ -40,7 +41,7 @@ game game_new_ext(uint nb_rows, uint nb_cols, constraint* constraints,
 
 /* ************************************************************************** */
 
-game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
+EMSCRIPTEN_KEEPALIVE game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
                         neighbourhood neigh)
 {
   game g = (game)malloc(sizeof(struct game_s));
@@ -68,23 +69,23 @@ game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
 
 /* ************************************************************************** */
 
-uint game_nb_rows(cgame g) { return g->nb_rows; }
+EMSCRIPTEN_KEEPALIVE uint game_nb_rows(cgame g) { return g->nb_rows; }
 
 /* ************************************************************************** */
 
-uint game_nb_cols(cgame g) { return g->nb_cols; }
+EMSCRIPTEN_KEEPALIVE uint game_nb_cols(cgame g) { return g->nb_cols; }
 
 /* ************************************************************************** */
 
-bool game_is_wrapping(cgame g) { return g->wrapping; }
+EMSCRIPTEN_KEEPALIVE bool game_is_wrapping(cgame g) { return g->wrapping; }
 
 /* ************************************************************************** */
 
-neighbourhood game_get_neighbourhood(cgame g) { return g->neigh; }
+EMSCRIPTEN_KEEPALIVE neighbourhood game_get_neighbourhood(cgame g) { return g->neigh; }
 
 /* ************************************************************************** */
 
-void game_undo(game g)
+EMSCRIPTEN_KEEPALIVE void game_undo(game g)
 {
   assert(g);
   if (_stack_is_empty(g->undo_stack)) return;
@@ -95,7 +96,7 @@ void game_undo(game g)
 
 /* ************************************************************************** */
 
-void game_redo(game g)
+EMSCRIPTEN_KEEPALIVE void game_redo(game g)
 {
   assert(g);
   if (_stack_is_empty(g->redo_stack)) return;

@@ -3,14 +3,13 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <emscripten.h>
 
 #include "game.h"
 #include "game_aux.h"
 #include "game_struct.h"
 #include "queue.c"
 
-EMSCRIPTEN_KEEPALIVE game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
+game game_new_ext(uint nb_rows, uint nb_cols, constraint *constraints,
                   color *colors, bool wrapping, neighbourhood neigh) {
   /*
   Creates a new game with all the new specifications of the 2th version,
@@ -46,7 +45,7 @@ EMSCRIPTEN_KEEPALIVE game game_new_ext(uint nb_rows, uint nb_cols, constraint *c
   return newGame;
 }
 
-EMSCRIPTEN_KEEPALIVE game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
+game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wrapping,
                         neighbourhood neigh) {
   /*
   Creates a new game, dynamically allocate, pointed by a "newGame" variable
@@ -97,7 +96,7 @@ EMSCRIPTEN_KEEPALIVE game game_new_empty_ext(uint nb_rows, uint nb_cols, bool wr
   return newGame;
 }
 
-EMSCRIPTEN_KEEPALIVE uint game_nb_rows(cgame g) {
+uint game_nb_rows(cgame g) {
   /*
   Return number of rows of a game g
   */
@@ -107,7 +106,7 @@ EMSCRIPTEN_KEEPALIVE uint game_nb_rows(cgame g) {
   return g->nbRows;
 }
 
-EMSCRIPTEN_KEEPALIVE uint game_nb_cols(cgame g) {
+uint game_nb_cols(cgame g) {
   /*
   Return number of columns of a game g
   */
@@ -117,7 +116,7 @@ EMSCRIPTEN_KEEPALIVE uint game_nb_cols(cgame g) {
   return g->nbCols;
 }
 
-EMSCRIPTEN_KEEPALIVE bool game_is_wrapping(cgame g) {
+bool game_is_wrapping(cgame g) {
   /*
   Return the wrapping of the game g
   */
@@ -127,7 +126,7 @@ EMSCRIPTEN_KEEPALIVE bool game_is_wrapping(cgame g) {
   return g->isWrapping;
 }
 
-EMSCRIPTEN_KEEPALIVE neighbourhood game_get_neighbourhood(cgame g) {
+neighbourhood game_get_neighbourhood(cgame g) {
   /*
   Return the neighbourhood type of a game
   */
@@ -137,7 +136,7 @@ EMSCRIPTEN_KEEPALIVE neighbourhood game_get_neighbourhood(cgame g) {
   return g->neighbourhoodType;
 }
 
-EMSCRIPTEN_KEEPALIVE void game_undo(game g) {
+void game_undo(game g) {
   /*
   Undo the last move played.
   */
@@ -164,7 +163,7 @@ EMSCRIPTEN_KEEPALIVE void game_undo(game g) {
   }
 }
 
-EMSCRIPTEN_KEEPALIVE void game_redo(game g) {
+void game_redo(game g) {
   /*
   Redoes thes last moves, which has been undone by undo.
   */

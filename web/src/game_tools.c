@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <emscripten.h>
 
 #include "game.h"
 #include "game_aux.h"
@@ -22,14 +23,14 @@
 /*                               LOAD & SAVE                                  */
 /* ************************************************************************** */
 
-game game_load(char *filename)
+EMSCRIPTEN_KEEPALIVE game game_load(char *filename)
 {
   return NULL; // use your own implementation
 }
 
 /* ************************************************************************** */
 
-void game_save(cgame g, char *filename)
+EMSCRIPTEN_KEEPALIVE void game_save(cgame g, char *filename)
 {
   // use your own implementation
 }
@@ -38,7 +39,7 @@ void game_save(cgame g, char *filename)
 /*                                  SOLVER                                    */
 /* ************************************************************************** */
 
-bool game_solve(game g)
+EMSCRIPTEN_KEEPALIVE bool game_solve(game g)
 {
   // use your own implementation
   return false;
@@ -46,7 +47,7 @@ bool game_solve(game g)
 
 /* ************************************************************************** */
 
-uint game_nb_solutions(cgame g)
+EMSCRIPTEN_KEEPALIVE uint game_nb_solutions(cgame g)
 {
   // use your own implementation
   return 0;
@@ -56,7 +57,7 @@ uint game_nb_solutions(cgame g)
 /*                             Random Game Generator                          */
 /* ************************************************************************** */
 
-game game_random(uint nb_rows, uint nb_cols, bool wrapping, neighbourhood neigh,
+EMSCRIPTEN_KEEPALIVE game game_random(uint nb_rows, uint nb_cols, bool wrapping, neighbourhood neigh,
                  bool with_solution, float black_rate, float constraint_rate)
 {
   assert(black_rate >= 0.0f && black_rate <= 1.0f);

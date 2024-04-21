@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <emscripten.h>
 
 #include "game_ext.h"
 #include "game_private.h"
@@ -36,7 +37,7 @@ direction* DIR_ARRAYS[] = {[FULL] = FULL_DIR,
 /*                                 GAME BASIC                                 */
 /* ************************************************************************** */
 
-game game_new(constraint* constraints, color* colors)
+EMSCRIPTEN_KEEPALIVE game game_new(constraint* constraints, color* colors)
 {
   return game_new_ext(DEFAULT_SIZE, DEFAULT_SIZE, constraints, colors, false,
                       FULL);
@@ -44,14 +45,14 @@ game game_new(constraint* constraints, color* colors)
 
 /* ************************************************************************** */
 
-game game_new_empty(void)
+EMSCRIPTEN_KEEPALIVE game game_new_empty(void)
 {
   return game_new_empty_ext(DEFAULT_SIZE, DEFAULT_SIZE, false, FULL);
 }
 
 /* ************************************************************************** */
 
-game game_copy(cgame g)
+EMSCRIPTEN_KEEPALIVE game game_copy(cgame g)
 {
   game gg = game_new_empty_ext(g->nb_rows, g->nb_cols, g->wrapping, g->neigh);
   memcpy(gg->squares, g->squares, g->nb_rows * g->nb_cols * sizeof(square));
@@ -60,7 +61,7 @@ game game_copy(cgame g)
 
 /* ************************************************************************** */
 
-bool game_equal(cgame g1, cgame g2)
+EMSCRIPTEN_KEEPALIVE bool game_equal(cgame g1, cgame g2)
 {
   assert(g1 && g2);
 
@@ -84,7 +85,7 @@ bool game_equal(cgame g1, cgame g2)
 
 /* ************************************************************************** */
 
-void game_delete(game g)
+EMSCRIPTEN_KEEPALIVE void game_delete(game g)
 {
   if (!g) return;
   free(g->squares);
@@ -95,7 +96,7 @@ void game_delete(game g)
 
 /* ************************************************************************** */
 
-void game_set_constraint(game g, uint i, uint j, constraint n)
+EMSCRIPTEN_KEEPALIVE void game_set_constraint(game g, uint i, uint j, constraint n)
 {
   assert(g);
   assert(i < g->nb_rows);
@@ -106,7 +107,7 @@ void game_set_constraint(game g, uint i, uint j, constraint n)
 
 /* ************************************************************************** */
 
-void game_set_color(game g, uint i, uint j, color c)
+EMSCRIPTEN_KEEPALIVE void game_set_color(game g, uint i, uint j, color c)
 {
   assert(g);
   assert(i < g->nb_rows);
@@ -117,7 +118,7 @@ void game_set_color(game g, uint i, uint j, color c)
 
 /* ************************************************************************** */
 
-constraint game_get_constraint(cgame g, uint i, uint j)
+EMSCRIPTEN_KEEPALIVE constraint game_get_constraint(cgame g, uint i, uint j)
 {
   assert(g);
   assert(i < g->nb_rows);
@@ -127,7 +128,7 @@ constraint game_get_constraint(cgame g, uint i, uint j)
 
 /* ************************************************************************** */
 
-color game_get_color(cgame g, uint i, uint j)
+EMSCRIPTEN_KEEPALIVE color game_get_color(cgame g, uint i, uint j)
 {
   assert(g);
   assert(i < g->nb_rows);
@@ -137,7 +138,7 @@ color game_get_color(cgame g, uint i, uint j)
 
 /* ************************************************************************** */
 
-status game_get_status(cgame g, uint i, uint j)
+EMSCRIPTEN_KEEPALIVE status game_get_status(cgame g, uint i, uint j)
 {
   assert(g);
   assert(i < g->nb_rows);
@@ -172,7 +173,7 @@ status game_get_status(cgame g, uint i, uint j)
 
 /* ************************************************************************** */
 
-bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint* pi_next,
+EMSCRIPTEN_KEEPALIVE bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint* pi_next,
                           uint* pj_next)
 {
   assert(g);
@@ -204,7 +205,7 @@ bool game_get_next_square(cgame g, uint i, uint j, direction dir, uint* pi_next,
 
 /* ************************************************************************** */
 
-int game_nb_neighbors(cgame g, uint i, uint j, color c)
+EMSCRIPTEN_KEEPALIVE int game_nb_neighbors(cgame g, uint i, uint j, color c)
 {
   assert(g);
   assert(i < g->nb_rows);
@@ -225,7 +226,7 @@ int game_nb_neighbors(cgame g, uint i, uint j, color c)
 
 /* ************************************************************************** */
 
-void game_play_move(game g, uint i, uint j, color c)
+EMSCRIPTEN_KEEPALIVE void game_play_move(game g, uint i, uint j, color c)
 {
   assert(g);
   assert(i < g->nb_rows);
@@ -243,7 +244,7 @@ void game_play_move(game g, uint i, uint j, color c)
 
 /* ************************************************************************** */
 
-bool game_won(cgame g)
+EMSCRIPTEN_KEEPALIVE bool game_won(cgame g)
 {
   assert(g);
   assert(g);
@@ -256,7 +257,7 @@ bool game_won(cgame g)
 
 /* ************************************************************************** */
 
-void game_restart(game g)
+EMSCRIPTEN_KEEPALIVE void game_restart(game g)
 {
   assert(g);
 

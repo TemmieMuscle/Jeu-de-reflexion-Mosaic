@@ -9,6 +9,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <emscripten.h>
 
 #include "game.h"
 #include "game_ext.h"
@@ -19,7 +20,7 @@
 /*                             STACK ROUTINES                                 */
 /* ************************************************************************** */
 
-void _stack_push_move(queue* q, move m)
+EMSCRIPTEN_KEEPALIVE void _stack_push_move(queue* q, move m)
 {
   assert(q);
   move* pm = malloc(sizeof(move));
@@ -30,7 +31,7 @@ void _stack_push_move(queue* q, move m)
 
 /* ************************************************************************** */
 
-move _stack_pop_move(queue* q)
+EMSCRIPTEN_KEEPALIVE move _stack_pop_move(queue* q)
 {
   assert(q);
   move* pm = queue_pop_head(q);
@@ -42,7 +43,7 @@ move _stack_pop_move(queue* q)
 
 /* ************************************************************************** */
 
-bool _stack_is_empty(queue* q)
+EMSCRIPTEN_KEEPALIVE bool _stack_is_empty(queue* q)
 {
   assert(q);
   return queue_is_empty(q);
@@ -50,7 +51,7 @@ bool _stack_is_empty(queue* q)
 
 /* ************************************************************************** */
 
-void _stack_clear(queue* q)
+EMSCRIPTEN_KEEPALIVE void _stack_clear(queue* q)
 {
   assert(q);
   queue_clear_full(q, free);
@@ -61,7 +62,7 @@ void _stack_clear(queue* q)
 /*                                  AUXILIARY                                 */
 /* ************************************************************************** */
 
-constraint _str2constraint(char c)
+EMSCRIPTEN_KEEPALIVE constraint _str2constraint(char c)
 {
   if (c == '-') return -1;
   if (c >= '0' && c <= '9') return c - '0';
@@ -70,7 +71,7 @@ constraint _str2constraint(char c)
 
 /* ************************************************************************** */
 
-color _str2color(char c)
+EMSCRIPTEN_KEEPALIVE color _str2color(char c)
 {
   if (c == 'e') return EMPTY;
   if (c == 'w') return WHITE;
@@ -80,7 +81,7 @@ color _str2color(char c)
 
 /* ************************************************************************** */
 
-char _color2str(color c)
+EMSCRIPTEN_KEEPALIVE char _color2str(color c)
 {
   char str_col[3] = {'e', 'w', 'b'};
   return str_col[c];
@@ -88,7 +89,7 @@ char _color2str(color c)
 
 /* ************************************************************************** */
 
-char _constraint2str(constraint n)
+EMSCRIPTEN_KEEPALIVE char _constraint2str(constraint n)
 {
   if (n == -1) return '-';
   if (n >= 0 && n <= 9) return '0' + n;
@@ -97,15 +98,15 @@ char _constraint2str(constraint n)
 
 /* ************************************************************************** */
 
-char* col2str[3] = {" ", "□", "■"};
+EMSCRIPTEN_KEEPALIVE char* col2str[3] = {" ", "□", "■"};
 // char *col2str[3] = {" ", "Ⓤ", "🅤"};
-char* num2str[3][10] = {
+EMSCRIPTEN_KEEPALIVE char* num2str[3][10] = {
     {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"},     // empty
     {"🄋", "➀", "➁", "➂", "➃", "➄", "➅", "➆", "➇", "➈"},  // white
     {"⓿", "❶", "❷", "❸", "❹", "❺", "❻", "❼", "❽", "❾"},     // black
 };
 
-char* _square2str(constraint n, color c)
+EMSCRIPTEN_KEEPALIVE char* _square2str(constraint n, color c)
 {
   if (n == UNCONSTRAINED)
     return col2str[c];
@@ -117,7 +118,7 @@ char* _square2str(constraint n, color c)
 /*                             WATERMARK                                      */
 /* ************************************************************************** */
 
-void __attribute__((constructor)) watermark()
+EMSCRIPTEN_KEEPALIVE void __attribute__((constructor)) watermark()
 {
   fprintf(stderr, "Copyright: Mosaic Game by University of Bordeaux, 2023.\n");
   system("date >> watermark");

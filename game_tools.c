@@ -4,7 +4,6 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <emscripten.h>
 
 #include "game.h"
 #include "game_aux.h"
@@ -12,7 +11,7 @@
 #include "game_struct.h"
 #include "game_tools.h"
 
-EMSCRIPTEN_KEEPALIVE game game_load(char *filename) {
+game game_load(char *filename) {
   if (filename == NULL) {
     fprintf(stderr, "NULL arg\n");
     exit(EXIT_FAILURE);
@@ -101,7 +100,7 @@ EMSCRIPTEN_KEEPALIVE game game_load(char *filename) {
   return g;
 }
 
-EMSCRIPTEN_KEEPALIVE void game_save(cgame g, char *filename) {
+void game_save(cgame g, char *filename) {
   if (g == NULL || filename == NULL) {
     fprintf(stderr, "NULL arg");
     exit(EXIT_FAILURE);
@@ -149,7 +148,7 @@ EMSCRIPTEN_KEEPALIVE void game_save(cgame g, char *filename) {
   fclose(resultat);
 }
 
-EMSCRIPTEN_KEEPALIVE void genGames(game g, bool version, int pos, int *compteur, int size) {
+void genGames(game g, bool version, int pos, int *compteur, int size) {
   // stop recursive calls in case of the end of the "word"
   if (g == NULL || compteur == NULL) {
     fprintf(stderr, "NULL arg");
@@ -177,7 +176,7 @@ EMSCRIPTEN_KEEPALIVE void genGames(game g, bool version, int pos, int *compteur,
   genGames(g, version, pos + 1, compteur, size);
 }
 
-EMSCRIPTEN_KEEPALIVE bool game_solve(game g) {
+bool game_solve(game g) {
   if (g == NULL) {
     fprintf(stderr, "NULL arg");
     exit(EXIT_FAILURE);
@@ -190,7 +189,7 @@ EMSCRIPTEN_KEEPALIVE bool game_solve(game g) {
   return true;
 }
 
-EMSCRIPTEN_KEEPALIVE uint game_nb_solutions(cgame g) {
+uint game_nb_solutions(cgame g) {
   if (g == NULL) {
     fprintf(stderr, "NULL game arg");
     return EXIT_FAILURE;
@@ -202,7 +201,7 @@ EMSCRIPTEN_KEEPALIVE uint game_nb_solutions(cgame g) {
   return comp;
 }
 
-EMSCRIPTEN_KEEPALIVE game game_random(uint nb_rows, uint nb_cols, bool wrapping, neighbourhood neigh,
+game game_random(uint nb_rows, uint nb_cols, bool wrapping, neighbourhood neigh,
                  bool with_solution, float black_rate, float constraint_rate) {
   assert(black_rate >= 0.0f && black_rate <= 1.0f);
   assert(constraint_rate >= 0.0f && constraint_rate <= 1.0f);

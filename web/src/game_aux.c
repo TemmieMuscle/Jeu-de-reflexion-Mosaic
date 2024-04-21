@@ -9,6 +9,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <emscripten.h>
 
 #include "game.h"
 #include "game_ext.h"
@@ -26,7 +27,7 @@
 /* ************************************************************************** */
 
 /* default grid (numbers) */
-static int grid_default_num[] = {
+EMSCRIPTEN_KEEPALIVE static int grid_default_num[] = {
     0, U, U, 3, U, /* row 0 */
     U, 5, U, U, U, /* row 1 */
     U, U, 4, U, 1, /* row 2 */
@@ -37,7 +38,7 @@ static int grid_default_num[] = {
 /* ************************************************************************** */
 
 /* default grid (color solution) */
-static color grid_default_col[] = {
+EMSCRIPTEN_KEEPALIVE static color grid_default_col[] = {
     W, W, B, W, W, /* row 0 */
     W, W, B, W, B, /* row 1 */
     B, B, B, W, W, /* row 2 */
@@ -47,18 +48,18 @@ static color grid_default_col[] = {
 
 /* ************************************************************************** */
 
-game game_default(void) { return game_new(grid_default_num, NULL); }
+EMSCRIPTEN_KEEPALIVE game game_default(void) { return game_new(grid_default_num, NULL); }
 
 /* ************************************************************************** */
 
-game game_default_solution(void)
+EMSCRIPTEN_KEEPALIVE game game_default_solution(void)
 {
   return game_new(grid_default_num, grid_default_col);
 }
 
 /* ************************************************************************** */
 
-void game_print(cgame g)
+EMSCRIPTEN_KEEPALIVE void game_print(cgame g)
 {
   assert(g);
   printf("     ");
